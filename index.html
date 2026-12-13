@@ -7690,7 +7690,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const rows = tb.k === key && Array.isArray(tb.list) ? tb.list : [];
     let last = "";
     if (lbData.at) { const d = vnDate(Date.parse(lbData.at) || 0); last = " · lần cuối " + d.toISOString().slice(11, 16); }
-    $("lbWhen").textContent = (lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) + "/" + key.slice(0, 4) : "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4)) + " · giờ Việt Nam · cập nhật khoảng 15 phút một lần" + last;
+    $("lbWhen").textContent = (lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) + "/" + key.slice(0, 4) : "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4)) + " · giờ Việt Nam · cập nhật khoảng 30 phút một lần" + last;
     box.innerHTML = "";
     if (!rows.length) { box.textContent = "Chưa có ai trên bảng. Hãy là người đầu tiên!"; return; }
     rows.slice(0, 50).forEach(function (e, i) {

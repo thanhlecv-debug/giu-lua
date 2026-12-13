@@ -47,6 +47,6 @@ Chọn khăn, nón, kính, lông chim… dưới phần chọn nhân vật để
 
 ## Bảng xếp hạng ngày và tuần
 - Hết mỗi ván, game gửi điểm cao nhất của bạn (tên tự đặt, nhân vật, phụ kiện, vùng, số ngày, điểm). Chế độ bé không tính điểm.
-- GitHub Action trong kho (`.github/workflows/leaderboard.yml`) chạy khoảng 15 phút một lần, gộp điểm vào `leaderboard.json`. Bảng **Hôm nay** làm mới lúc 0 giờ, bảng **Tuần này** làm mới sáng thứ Hai, theo giờ Việt Nam.
+- GitHub Action trong kho (`.github/workflows/leaderboard.yml`) chạy khoảng 30 phút một lần, gộp điểm vào `leaderboard.json`. Bảng **Hôm nay** làm mới lúc 0 giờ, bảng **Tuần này** làm mới sáng thứ Hai, theo giờ Việt Nam.
 - Bảng chỉ để vui: máy chủ trung gian không có đăng nhập nên ai rành kỹ thuật vẫn có thể gửi điểm giả. Script chỉ loại các điểm vượt mức có thể đạt được.
 
