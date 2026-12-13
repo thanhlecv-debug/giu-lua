@@ -854,6 +854,9 @@ body.kid .tb[data-act="bag"] { display: none; }
   #chatDock { position: fixed; left: max(10px, env(safe-area-inset-left)); top: 12px; z-index: 45; pointer-events: none; }
   #chatDock > * { pointer-events: auto; }
   #chatDock.under { z-index: 28; }
+  .handoffList { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .handoffBtn { display: flex; align-items: center; gap: 10px; text-align: left; font-weight: 700; font-size: 16px; padding: 6px 12px 6px 6px; }
+  .handoffBtn canvas { width: 44px; height: 50px; border-radius: 10px; background: rgba(255,255,255,0.08); }
   #btnChat { position: relative; width: 46px; height: 46px; border-radius: 50%; padding: 0; font-size: 22px; background: rgba(14,20,28,0.78); border: 1px solid rgba(255,255,255,0.25); }
   #chatBadge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #ff5a4a; color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; }
   #chatBadge.hidden, #chatPanel.hidden, #chatInputRow.hidden, #btnMic.hidden, #btnVoiceMute.hidden { display: none; }
@@ -869,6 +872,35 @@ body.kid .tb[data-act="bag"] { display: none; }
   .micRow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
   #btnMic { min-height: 40px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
   #btnMic.rec { background: #d9433a; color: #fff; animation: micPulse 0.8s ease-in-out infinite alternate; }
+  #btnMic { width: 100%; min-height: 48px; font-size: 16px; font-weight: 700; }
+  .micRow { flex-wrap: wrap; }
+  #talkWrap { position: fixed; left: 50%; top: 57%; transform: translateX(-50%); width: min(420px, 92vw); z-index: 26; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #talkBar, #chatFeed { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  #talkBar.hidden, #chatFeed.hidden, #micFab.hidden, #micFabHint.hidden { display: none; }
+  .talkCard { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 12px 6px 6px; border-radius: 16px; background: rgba(12,18,26,0.9); border: 2px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.45); animation: talkIn .2s ease; }
+  .talkPic { width: 44px; height: 50px; border-radius: 12px; background: rgba(255,255,255,0.08); flex: 0 0 auto; }
+  .talkBody { min-width: 0; text-align: left; }
+  .talkName { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .talkText { color: #f3f6ee; font-size: 15px; line-height: 1.3; margin-top: 2px; word-break: break-word; }
+  .talkWave { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
+  .talkWave i { display: block; width: 4px; height: 6px; border-radius: 2px; animation: wave .6s ease-in-out infinite alternate; }
+  @keyframes wave { from { height: 4px; } to { height: 18px; } }
+  @keyframes talkIn { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+  .feedRow { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px 4px 4px; border-radius: 14px; background: rgba(12,18,26,0.78); color: #f1f4ec; font-size: 14px; line-height: 1.25; text-shadow: 0 1px 2px #000; animation: talkIn .2s ease; word-break: break-word; text-align: left; }
+  .feedRow.sys { padding: 5px 12px; background: rgba(60,46,10,0.88); color: #ffe7a3; font-weight: 700; }
+  .feedPic { width: 26px; height: 29px; border-radius: 8px; flex: 0 0 auto; }
+  #micFab { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: 300px; width: 74px; height: 74px; border-radius: 50%; padding: 0; z-index: 27; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 30px; line-height: 1; color: #fff; border: 3px solid rgba(255,255,255,0.85); background: radial-gradient(circle at 35% 30%, #5ec46a, #2e8a3d); box-shadow: 0 6px 18px rgba(0,0,0,0.45); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; --p: 0deg; }
+  #micFab .micIc { pointer-events: none; }
+  #micFabSec { font-size: 13px; font-weight: 800; pointer-events: none; min-height: 0; }
+  #micFab.rec { background: conic-gradient(#ffd447 var(--p), transparent 0) , radial-gradient(circle at 35% 30%, #ff6b5c, #c52f25); border-color: #fff; animation: micPulse 0.8s ease-in-out infinite alternate; }
+  #micFab.rec { background: radial-gradient(circle at 35% 30%, #ff6b5c, #c52f25); box-shadow: 0 0 0 4px rgba(255,212,71,0.95), 0 6px 18px rgba(0,0,0,0.45); }
+  #micFabHint { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: 382px; max-width: 220px; padding: 6px 10px; border-radius: 12px; background: rgba(12,18,26,0.9); color: #fff; font-size: 13px; font-weight: 700; z-index: 27; pointer-events: none; text-align: center; }
+  @media (orientation: landscape) and (max-height: 560px) {
+    #micFab { right: auto; left: calc(50% + 130px); bottom: 12px; width: 66px; height: 66px; font-size: 26px; }
+    #micFabHint { right: auto; left: calc(50% + 30px); bottom: 86px; }
+    #talkWrap { top: auto; bottom: 10px; width: min(380px, 46vw); left: 50%; transform: translateX(-62%); }
+  }
+  body.chatting #chatFeed { display: none; }
   @keyframes micPulse { from { box-shadow: 0 0 0 0 rgba(255,90,74,0.7); } to { box-shadow: 0 0 0 10px rgba(255,90,74,0); } }
   .chatNote { font-size: 11px; color: #9aa79a; line-height: 1.35; }
   body.kid #chatDock .chatNote { display: none; }
@@ -993,6 +1025,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <button id="btnFull">⛶ Toàn màn hình</button>
       <button id="btnJoyToggle">🕹 Joystick</button>
       <button id="btnChestHud" class="hidden">📦 Rương chung</button>
+      <button id="btnHandoff" class="hidden">👑 Trao chủ phòng</button>
       <button id="btnLeaveMp" class="hidden">🚪 Rời phòng</button>
       <button id="btnHomeHud">🏠 Về màn hình đầu</button>
       <button id="btnResetHud">↻ Chơi lại từ đầu</button>
@@ -1126,13 +1159,16 @@ body.kid .tb[data-act="bag"] { display: none; }
   </div>
 
   <!-- Trò chuyện trong phòng (chơi chung) -->
+  <div id="talkWrap"><div id="talkBar" class="hidden"></div><div id="chatFeed" class="hidden"></div></div>
+  <button id="micFab" class="hidden" aria-label="Bấm giữ để nói, hoặc chạm một lần để bắt đầu và chạm lần nữa để gửi"><span class="micIc">🎙</span><span id="micFabSec"></span></button>
+  <div id="micFabHint" class="hidden"></div>
   <div id="chatDock" class="hidden">
     <button id="btnChat" aria-label="Trò chuyện">💬<span id="chatBadge" class="hidden">0</span></button>
     <div id="chatPanel" class="hidden">
       <div class="chatHead"><b>💬 Trò chuyện</b><button id="btnVoiceMute" aria-label="Bật tắt nghe giọng nói">🔊</button><button id="btnChatClose" aria-label="Đóng">✕</button></div>
       <div id="chatLog"></div>
       <div id="chatInputRow"><input id="chatInput" maxlength="80" placeholder="Nhắn ngắn…" autocomplete="off" enterkeyhint="send"><button id="btnChatSend">Gửi</button></div>
-      <div class="micRow"><button id="btnMic">🎙 Giữ để nói</button><span id="micHint" class="small"></span></div>
+      <div class="micRow"><button id="btnMic">🎙 Giữ để nói · hoặc chạm 1 lần</button><span id="micHint" class="small"></span></div>
       <div id="chatQuick"></div>
       <div id="chatEmotes"></div>
       <div class="chatNote">Tin nhắn và giọng nói đi qua máy chủ công cộng, không mã hoá: ai biết mã phòng có thể đọc và nghe. Đừng gửi thông tin riêng tư.</div>
@@ -1317,6 +1353,16 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div id="petList" class="petList"></div>
       <p class="small">Mỗi loài có một con đồng hành. Ba chấm vàng trên đầu thú cho biết bạn đã dụ được mấy lần. Chỉ thuần hoá được khi chơi một mình.</p>
       <button id="btnPetClose" class="primary">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Trao quyền chủ phòng -->
+  <div id="handoffModal" class="overlay hidden">
+    <div class="card">
+      <h2>👑 Trao chủ phòng</h2>
+      <p class="small">Chọn người làm chủ phòng. Bản đồ, kho chung, thú và ngày giờ được giữ nguyên, mọi người chơi tiếp bình thường.</p>
+      <div id="handoffList" class="handoffList"></div>
+      <button id="btnHandoffClose" class="primary">Đóng</button>
     </div>
   </div>
 
@@ -5942,6 +5988,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     drawGoalArrow(camX, camY);
     drawMissionArrow(camX, camY);
     drawBubble(p, camX, camY);
+    drawTalkRings(camX, camY, performance.now());
     drawChatBubbles(camX, camY, dt);
     if (s.event && s.event.id === "fog") {
       // Sương mù: màn hình mờ dần ra ngoài, quanh nhân vật vẫn rõ
@@ -6106,9 +6153,9 @@ body.kid .tb[data-act="bag"] { display: none; }
         mpDetach();
         lastMp = null;
       } else if (mp.isHost) {
-        // Chủ phòng kết thúc ván: báo cho khách rồi đóng phòng
-        mpPub({ t: "end", w: win });
-        mpLeave();
+        // Chủ phòng thắng: báo cả phòng. Chủ phòng gục ngã: trao phòng cho người khác chơi tiếp
+        if (win) { mpPub({ t: "end", w: win }); mpDetach(); }
+        else mpLeave();
       } else {
         // Khách gục ngã: rời phòng, vẫn có thể "Chơi lại" để vào lại
         mpLeave();
@@ -8070,6 +8117,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     chatLog.push({ id: id, n: name, x: text, me: !!(mp && id === mp.id) });
     if (chatLog.length > 30) chatLog.shift();
     chatShowBubble(id, text);
+    feedPush(id, text);
     if (!chatOpen && !(mp && id === mp.id)) chatUnread++;
     renderChat();
   }
@@ -8126,7 +8174,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (!chatLog.length) log.textContent = "Chưa có tin nhắn. Chạm câu nói nhanh để gửi.";
     log.scrollTop = log.scrollHeight;
     $("chatInputRow").classList.toggle("hidden", !!KID);
-    $("btnMic").classList.toggle("hidden", !!KID || !voiceSupported());
+    $("btnMic").classList.toggle("hidden", !!KID || !micAvailable());
     $("btnVoiceMute").classList.toggle("hidden", !!KID);
     $("btnVoiceMute").textContent = voiceOn ? "🔊" : "🔇";
     $("btnVoiceMute").title = voiceOn ? "Đang nghe giọng nói. Chạm để tắt" : "Đã tắt nghe giọng nói. Chạm để bật";
@@ -8163,14 +8211,25 @@ body.kid .tb[data-act="bag"] { display: none; }
       try { localStorage.setItem("gl_voice", voiceOn ? "1" : "0"); } catch (err) { /* bỏ qua */ }
       renderChat();
     });
-    const mic = $("btnMic");
-    const start = function (ev) { ev.preventDefault(); voiceStart(); };
-    const stop = function (ev) { ev.preventDefault(); voiceStop(); };
-    mic.addEventListener("pointerdown", start);
-    mic.addEventListener("pointerup", stop);
-    mic.addEventListener("pointercancel", stop);
-    mic.addEventListener("pointerleave", stop);
-    mic.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+    // Nút nói: giữ để nói (thả tay để gửi) hoặc chạm một lần để bắt đầu, chạm lần nữa để gửi
+    micEls().forEach(function (mic) {
+      mic.addEventListener("pointerdown", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (micActive()) { voiceStop(); return; }
+        recDownT = nowS(); recTap = false;
+        voiceStart();
+      });
+      const up = function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (!micActive() || recTap) return;
+        if (nowS() - recDownT >= 0.45) voiceStop();
+        else { recTap = true; micHint("Đang nghe… chạm lần nữa để gửi"); }
+      };
+      mic.addEventListener("pointerup", up);
+      mic.addEventListener("pointercancel", up);
+      mic.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+      mic.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+    });
   }
   // Bong bóng chữ trên đầu nhân vật
   function drawChatBubbles(camX, camY, dt) {
@@ -8217,73 +8276,286 @@ body.kid .tb[data-act="bag"] { display: none; }
     }
   }
 
-  // Tin nhắn giọng: bấm giữ nút 🎙 để nói, tối đa 5 giây
-  let rec = null, recChunks = [], recT0 = 0, recTimer = null, recStream = null;
+  // Tin nhắn giọng: bấm giữ để nói, hoặc chạm một lần để bắt đầu và chạm lần nữa để gửi (tối đa 8 giây)
+  const VOICE_MAX = 8;
+  let rec = null, recChunks = [], recT0 = 0, recTimer = null, recStream = null, recTick = null, recDownT = 0, recTap = false, recPending = false;
   const VOICE_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
   function voiceSupported() {
     return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   }
+  function srSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  function micAvailable() { return voiceSupported() || srSupported(); }
+  function micEls() { return [$("btnMic"), $("micFab")].filter(Boolean); }
+  function micActive() { return recPending || !!rec || !!sr; }
+  function micHint(t) { $("micHint").textContent = t; const f = $("micFabHint"); if (f) { f.textContent = t; f.classList.toggle("hidden", !t); } }
+  function micUi(on) {
+    micEls().forEach(function (b) { b.classList.toggle("rec", !!on); });
+    const sec = on ? Math.max(0, Math.min(VOICE_MAX, nowS() - recT0)) : 0;
+    const left = Math.max(0, Math.ceil(VOICE_MAX - sec));
+    const fs = $("micFabSec"); if (fs) fs.textContent = on ? left + "s" : "";
+    const fb = $("micFab"); if (fb) fb.style.setProperty("--p", on ? (sec / VOICE_MAX * 360).toFixed(0) + "deg" : "0deg");
+    $("btnMic").textContent = on ? "⏺ Đang ghi · còn " + left + " giây" : "🎙 Giữ để nói · hoặc chạm 1 lần";
+  }
+  // Âm báo và rung nhẹ khi bắt đầu, khi gửi
+  let cueCtx = null;
+  function micCue(kind) {
+    try { if (navigator.vibrate) navigator.vibrate(kind === "send" ? [18, 50, 18] : kind === "start" ? 28 : 10); } catch (e) { /* bỏ qua */ }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!cueCtx) cueCtx = new AC();
+      if (cueCtx.state === "suspended") cueCtx.resume();
+      const o = cueCtx.createOscillator(), g = cueCtx.createGain(), t = cueCtx.currentTime;
+      o.type = "sine";
+      o.frequency.setValueAtTime(kind === "send" ? 880 : kind === "start" ? 620 : 320, t);
+      if (kind === "send") o.frequency.linearRampToValueAtTime(1180, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      o.connect(g); g.connect(cueCtx.destination); o.start(t); o.stop(t + 0.12);
+    } catch (e) { /* bỏ qua */ }
+  }
+  // Chuyển giọng nói sang chữ tiếng Việt bằng nhận dạng giọng nói có sẵn của trình duyệt
+  let sr = null, srText = "", srDone = null;
+  function srStart() {
+    if (!srSupported()) return;
+    try {
+      const C = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = new C();
+      r.lang = "vi-VN"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+      srText = "";
+      r.onresult = function (ev) {
+        let t = "";
+        for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + " ";
+        srText = chatClean(t);
+        if (mp) talkSet(mp.id, VOICE_MAX + 1, srText);
+      };
+      r.onerror = function () { /* không nhận dạng được: chỉ gửi giọng */ };
+      r.onend = function () { if (sr === r) sr = null; const f = srDone; srDone = null; if (f) f(); };
+      sr = r;
+      r.start();
+    } catch (e) { sr = null; }
+  }
+  function srFinish(cb) {
+    if (!sr) { cb(); return; }
+    let called = false;
+    const go = function () { if (called) return; called = true; cb(); };
+    srDone = go;
+    try { sr.stop(); } catch (e) { sr = null; go(); }
+    setTimeout(function () { sr = null; go(); }, 1400);
+  }
   function voiceStart() {
-    if (KID || rec || !chatActive()) return;
-    if (!voiceSupported()) { toast("Máy này chưa hỗ trợ ghi âm trong trình duyệt."); return; }
-    $("btnMic").classList.add("rec");
-    $("micHint").textContent = "Đang nghe… thả tay để gửi (tối đa 5 giây)";
+    if (KID || micActive() || !chatActive()) return;
+    if (!micAvailable()) { toast("Máy này chưa hỗ trợ ghi âm trong trình duyệt."); return; }
+    recPending = true; recT0 = nowS(); recChunks = []; srText = "";
+    micUi(true);
+    micHint(recTap ? "Đang nghe… chạm lần nữa để gửi" : "Đang nghe… thả tay để gửi");
+    micCue("start");
+    mpPub({ t: "vt", on: 1 });
+    talkSet(mp.id, VOICE_MAX + 1, "");
+    clearInterval(recTick);
+    recTick = setInterval(function () { if (micActive()) micUi(true); }, 200);
+    recTimer = setTimeout(function () { voiceStop(); }, VOICE_MAX * 1000);
+    srStart();
+    if (!voiceSupported()) { recPending = false; return; }   // chỉ có chuyển chữ
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
-      if (!$("btnMic").classList.contains("rec")) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      if (!recPending) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      recPending = false;
       recStream = stream;
       const type = VOICE_TYPES.find(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || "";
       try { rec = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 }); }
       catch (e) { rec = new MediaRecorder(stream); }
-      recChunks = [];
       rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
       rec.onstop = voiceSend;
-      recT0 = nowS();
       rec.start();
-      recTimer = setTimeout(voiceStop, 5000);
     }, function () {
-      $("btnMic").classList.remove("rec");
-      $("micHint").textContent = "Chưa được dùng micro. Hãy cho phép micro trong trình duyệt rồi thử lại.";
+      recPending = false;
+      if (sr) return;   // vẫn còn chuyển chữ
+      voiceReset();
+      micHint("Chưa được dùng micro. Hãy cho phép micro trong trình duyệt rồi thử lại.");
     });
   }
+  function voiceReset() {
+    clearTimeout(recTimer); clearInterval(recTick);
+    recPending = false; recTap = false;
+    micUi(false);
+    if (mp) { talkSet(mp.id, 0); mpPub({ t: "vt", on: 0 }); }
+  }
   function voiceStop() {
-    $("btnMic").classList.remove("rec");
     clearTimeout(recTimer);
-    if (rec && rec.state === "recording") { try { rec.stop(); } catch (e) { /* bỏ qua */ } }
-    else $("micHint").textContent = "";
+    if (rec && rec.state === "recording") { try { rec.stop(); } catch (e) { voiceSend(); } return; }
+    if (recPending) { recPending = false; voiceReset(); micHint(""); try { if (sr) sr.abort(); } catch (e) { /* bỏ qua */ } sr = null; return; }
+    if (sr) { voiceSend(); return; }
+    voiceReset();
   }
   function voiceSend() {
     const r = rec;
     rec = null;
     if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
     const dur = nowS() - recT0;
-    if (dur < 0.4 || !recChunks.length) { $("micHint").textContent = "Giữ nút lâu hơn một chút để nói."; return; }
-    const type = (r && r.mimeType) || recChunks[0].type || "audio/webm";
-    const blob = new Blob(recChunks, { type: type });
-    const fr = new FileReader();
-    fr.onload = function () {
-      const s = String(fr.result || "");
-      const i = s.indexOf(",");
-      const b64 = i >= 0 ? s.slice(i + 1) : "";
-      if (!b64 || b64.length > 70000) { $("micHint").textContent = "Tin nhắn giọng dài quá, hãy nói ngắn hơn."; return; }
-      mpPub({ t: "voice", a: b64, mt: type.split(";")[0], d: Math.round(Math.min(5, dur) * 10) / 10 });
-      chatAdd(mp.id, "🎙️ (" + Math.max(1, Math.round(dur)) + " giây)");
-      $("micHint").textContent = "Đã gửi tin nhắn giọng.";
-    };
-    fr.readAsDataURL(blob);
+    voiceReset();
+    srFinish(function () {
+      const tx = chatClean(srText);
+      if (dur < 0.4 || (!recChunks.length && !tx)) { micHint("Giữ nút lâu hơn một chút, hoặc chạm một lần rồi nói."); return; }
+      const d = Math.round(Math.min(VOICE_MAX, dur) * 10) / 10;
+      const done = function (b64, mt) {
+        mpPub({ t: "voice", a: b64, mt: mt, d: d, tx: tx });
+        chatAdd(mp.id, "🎙️ " + (tx ? "“" + tx + "”" : "(" + Math.max(1, Math.round(dur)) + " giây)"));
+        micHint("Đã gửi" + (tx ? "" : " tin nhắn giọng") + ".");
+        micCue("send");
+        setTimeout(function () { if (!micActive()) micHint(""); }, 2500);
+      };
+      if (!recChunks.length) { done("", ""); return; }
+      const type = (r && r.mimeType) || recChunks[0].type || "audio/webm";
+      const blob = new Blob(recChunks, { type: type });
+      const fr = new FileReader();
+      fr.onload = function () {
+        const s = String(fr.result || "");
+        const i = s.indexOf(",");
+        const b64 = i >= 0 ? s.slice(i + 1) : "";
+        if (!b64 || b64.length > 110000) { micHint("Tin nhắn giọng dài quá, hãy nói ngắn hơn."); return; }
+        done(b64, type.split(";")[0]);
+      };
+      fr.readAsDataURL(blob);
+    });
   }
   function voiceRecv(m) {
     const mt = typeof m.mt === "string" ? m.mt : "";
-    if (!/^audio\/(webm|mp4|ogg|mpeg|aac)$/.test(mt)) return;
-    if (typeof m.a !== "string" || m.a.length > 70000 || !/^[A-Za-z0-9+/=]+$/.test(m.a)) return;
-    const d = Math.max(1, Math.min(5, Math.round(+m.d || 1)));
-    chatAdd(m.f, "🎙️ (" + d + " giây)" + (voiceOn && !KID ? "" : " · đang tắt nghe"));
-    if (!voiceOn || KID) return;
+    const hasA = typeof m.a === "string" && m.a.length > 0;
+    if (hasA && (!/^audio\/(webm|mp4|ogg|mpeg|aac)$/.test(mt) || m.a.length > 110000 || !/^[A-Za-z0-9+/=]+$/.test(m.a))) return;
+    const tx = chatClean(m.tx);
+    if (!hasA && !tx) return;
+    const d = Math.max(1, Math.min(VOICE_MAX, Math.round(+m.d || 1)));
+    const hear = voiceOn && !KID && hasA;
+    chatAdd(m.f, "🎙️ " + (tx ? "“" + tx + "”" : "(" + d + " giây)") + (hasA && !hear ? " · đang tắt nghe" : ""));
+    talkSet(m.f, hear ? d + 0.4 : 0, tx);
+    if (!hear) return;
     try {
       const au = new Audio("data:" + mt + ";base64," + m.a);
       au.volume = 1;
+      au.onended = function () { talkSet(m.f, 0); };
       const p = au.play();
       if (p && p.catch) p.catch(function () { /* trình duyệt chặn tự phát */ });
     } catch (e) { /* bỏ qua */ }
+  }
+  function gamePausedUi() { return $("hud").classList.contains("menu") || !!document.querySelector(".overlay:not(.hidden):not(#lobbyScreen)"); }
+  // ----- Ai đang nói: thẻ nổi giữa màn hình, vòng sáng quanh nhân vật, tin nhắn gần nhất -----
+  const talking = {};
+  let feed = [];
+  const portraitCache = {};
+  function portraitOf(ch) {
+    if (!portraitCache[ch]) { const cv = document.createElement("canvas"); cv.width = 64; cv.height = 72; drawPortrait(cv, validChar(ch), 0); portraitCache[ch] = cv; }
+    return portraitCache[ch];
+  }
+  function whoOf(id) {
+    if (mp && id === mp.id) return { n: "Bạn", c: state ? state.char : selectedChar };
+    const e = rosterEntry(id);
+    return { n: mpClean(e && e.n, "Bạn chơi"), c: e ? e.c : CHARS[0].id };
+  }
+  function talkSet(id, sec, text) {
+    if (!id) return;
+    if (!sec) { delete talking[id]; renderTalk(); return; }
+    const t = talking[id] || {};
+    t.until = nowS() + sec;
+    if (text !== undefined) t.text = text;
+    talking[id] = t;
+    renderTalk();
+  }
+  function isTalking(id) { const t = talking[id]; return !!t && t.until > nowS(); }
+  function talkRecv(m) {
+    if (!rosterEntry(m.f)) return;
+    talkSet(m.f, m.on ? VOICE_MAX + 2 : 0, m.on ? "" : undefined);
+  }
+  function feedPush(id, text) {
+    feed.push({ id: id, x: text, t: nowS() });
+    if (feed.length > 3) feed.shift();
+    renderFeed();
+  }
+  function renderTalk() {
+    const box = $("talkBar");
+    if (!box) return;
+    const now = nowS();
+    const ids = Object.keys(talking).filter(function (id) { return talking[id].until > now; });
+    box.classList.toggle("hidden", !ids.length || !chatActive());
+    const key = ids.map(function (id) { return id + ":" + (talking[id].text || ""); }).join("|");
+    if (box._k === key) return;
+    box._k = key;
+    box.innerHTML = "";
+    ids.slice(0, 3).forEach(function (id) {
+      const w = whoOf(id);
+      const card = document.createElement("div");
+      card.className = "talkCard";
+      card.style.borderColor = colorOf(id);
+      const pic = document.createElement("canvas"); pic.width = 64; pic.height = 72; pic.className = "talkPic";
+      pic.getContext("2d").drawImage(portraitOf(w.c), 0, 0);
+      pic.style.boxShadow = "0 0 0 3px " + colorOf(id);
+      const body = document.createElement("div"); body.className = "talkBody";
+      const nm = document.createElement("div"); nm.className = "talkName"; nm.style.color = colorOf(id);
+      nm.textContent = (mp && id === mp.id ? "🎙 Bạn đang nói" : "🔊 " + w.n + " đang nói");
+      const wave = document.createElement("div"); wave.className = "talkWave";
+      for (let i = 0; i < 5; i++) { const b = document.createElement("i"); b.style.animationDelay = (i * 0.12) + "s"; b.style.background = colorOf(id); wave.appendChild(b); }
+      nm.appendChild(wave);
+      body.appendChild(nm);
+      if (talking[id].text) { const tx = document.createElement("div"); tx.className = "talkText"; tx.textContent = "“" + talking[id].text + "”"; body.appendChild(tx); }
+      card.appendChild(pic); card.appendChild(body);
+      box.appendChild(card);
+    });
+  }
+  function renderFeed() {
+    const box = $("chatFeed");
+    if (!box) return;
+    const now = nowS();
+    feed = feed.filter(function (f) { return now - f.t < 6; });
+    const show = chatActive() && !chatOpen && screen === "play" && feed.length > 0;
+    box.classList.toggle("hidden", !show);
+    if (!show) { box._k = ""; return; }
+    const key = feed.map(function (f) { return f.t; }).join(",");
+    if (box._k === key) return;
+    box._k = key;
+    box.innerHTML = "";
+    feed.forEach(function (f) {
+      const row = document.createElement("div");
+      row.className = "feedRow";
+      if (f.id === "") { row.classList.add("sys"); row.textContent = f.x; box.appendChild(row); return; }
+      const w = whoOf(f.id);
+      const pic = document.createElement("canvas"); pic.width = 64; pic.height = 72; pic.className = "feedPic";
+      pic.getContext("2d").drawImage(portraitOf(w.c), 0, 0);
+      const b = document.createElement("b"); b.textContent = w.n + ": "; b.style.color = colorOf(f.id);
+      row.appendChild(pic); row.appendChild(b); row.appendChild(document.createTextNode(f.x));
+      box.appendChild(row);
+    });
+  }
+  // Dòng thông báo của phòng (đổi chủ phòng, người vào lại)
+  function chatSys(text) {
+    chatLog.push({ id: "", n: "📢", x: text, me: false });
+    if (chatLog.length > 30) chatLog.shift();
+    feedPush("", "📢 " + text);
+    renderChat();
+  }
+  // Vòng sáng nhấp nháy quanh người đang nói
+  function drawTalkRings(camX, camY, now) {
+    if (!state || !mp) return;
+    for (const id in talking) {
+      if (!isTalking(id)) continue;
+      let wx, wy;
+      if (id === mp.id) { wx = state.player.x; wy = state.player.y; }
+      else if (state.remotes && state.remotes[id]) { wx = state.remotes[id].x; wy = state.remotes[id].y; }
+      else continue;
+      const sx = (wx * TILE - camX) * ZOOM, sy = (wy * TILE - camY) * ZOOM;
+      const ph = (now / 1000) * 6;
+      ctx.save();
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.strokeStyle = colorOf(id);
+      for (let k = 0; k < 2; k++) {
+        const f = ((ph / 6 + k * 0.5) % 1);
+        ctx.globalAlpha = 0.75 * (1 - f);
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(sx, sy + 4 * ZOOM, (14 + f * 22) * ZOOM * 0.6, (6 + f * 9) * ZOOM * 0.6, 0, 0, PI2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.font = "700 " + Math.round(18) + "px 'Segoe UI', Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(id === mp.id ? "🎙️" : "🔊", sx + 22, sy - 40 * ZOOM + Math.sin(ph) * 2);
+      ctx.restore();
+    }
   }
 
   // ----- Bản đồ nhỏ và bản đồ lớn -----
@@ -8753,6 +9025,314 @@ body.kid .tb[data-act="bag"] { display: none; }
     g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText(MAP_EMBLEM[m.id] || "🔥", bx, by + 1);
   }
+  // ===================== CHƠI CHUNG: CHUYỂN CHỦ PHÒNG =====================
+  // Thứ tự vào phòng: chủ phòng đứng đầu, người vào sớm nhất còn lại sẽ làm chủ phòng tiếp theo.
+  function mpOrderList() {
+    const m = mp;
+    if (!m) return [];
+    const base = m.started ? (m.order || []) : (m.rosterList || []).map(function (x) { return x && x.i; });
+    return base.filter(function (id) { return validId(id) && !(m.dead && m.dead[id]); });
+  }
+  function mpWho(id) {
+    if (mp && id === mp.id) return mp.name || "Bạn";
+    const e = rosterEntry(id);
+    return mpClean(e && e.n, "Bạn chơi");
+  }
+  function mpAnnounceHost(id) {
+    const me = mp;
+    if (!me) return;
+    const t = id === me.id ? "Bạn giờ là chủ phòng 👑" : mpWho(id) + " giờ là chủ phòng 👑";
+    toast(t);
+    chatSys(t);
+    refreshMpHud();
+    renderLobby();
+  }
+  function mpFreshCount() {
+    const s = state, now = nowS();
+    let n = 1;
+    if (s && s.remotes) for (const id in s.remotes) if (now - (s.remotes[id].seen || 0) < 4) n++;
+    return n;
+  }
+  // Cờ của chủ phòng gửi kèm snapshot để người kế nhiệm biết trùm đã ra hay chưa
+  function mpHostFlags() {
+    const s = state;
+    const o = { bs: s.bossSpawned ? 1 : 0 };
+    if (s.l2) { o.lb = s.l2.boss || {}; o.lw = s.l2.wave || {}; o.bi = s.l2.bossId || 0; }
+    return o;
+  }
+  function mpApplyHostFlags(h) {
+    const s = state;
+    if (!s || !h || typeof h !== "object") return;
+    s.bossSpawned = !!h.bs;
+    if (!s.l2) return;
+    const fix = function (o, max) {
+      const out = {};
+      if (o && typeof o === "object") for (const k in o) { const d = toInt(k, 1, TOTAL_DAYS), v = toInt(o[k], 0, max); if (d !== null && v !== null) out[d] = v; }
+      return out;
+    };
+    s.l2.boss = fix(h.lb, 2);
+    s.l2.wave = fix(h.lw, 1);
+    s.l2.bossId = toInt(h.bi, 0, 1e9) || null;
+  }
+  // Ghi nhớ ai từng ở trong phòng và thứ tự vào phòng (từ snapshot của chủ phòng)
+  function mpNotePlayers(pl) {
+    const m = mp;
+    if (!m || !Array.isArray(pl)) return;
+    m.ever = m.ever || {};
+    m.dead = m.dead || {};
+    const order = [];
+    for (const d of pl) {
+      if (!d || !validId(d.i)) continue;
+      m.ever[d.i] = 1;
+      delete m.dead[d.i];
+      order.push(d.i);
+    }
+    if (order.length) m.order = order;
+  }
+  // Khách trở thành chủ phòng: giữ nguyên bản đồ, kho, thú, ngày giờ đang có
+  function mpBecomeHost(oldId) {
+    const m = mp, s = state;
+    if (!m) return;
+    const now = nowS();
+    m.isHost = true;
+    m.hostId = m.id;
+    m.ep = (m.ep || 0) + 1;
+    m.waitHost = false;
+    m.dead = m.dead || {};
+    if (oldId) m.dead[oldId] = now;
+    if (!m.started) {
+      m.roster = {};
+      (m.rosterList || []).forEach(function (e) {
+        if (e && validId(e.i) && !m.dead[e.i]) m.roster[e.i] = { n: mpClean(e.n, "Khách"), c: validChar(e.c), q: validAcc(e.q), seen: now };
+      });
+      m.roster[m.id] = { n: m.name, c: selectedChar, q: myAcc, seen: now };
+      m.mapId = m.roomMap || $("mapSelect").value;
+      m.l2 = !!m.roomL2;
+      m.rosterT = 0;
+      lastMp = { host: true, code: m.code };
+      mpPub({ t: "host", ep: m.ep });
+      mpBroadcastRoster();
+      mpAnnounceHost(m.id);
+      return;
+    }
+    if (!s) return;
+    const rem = {};
+    const add = function (id) {
+      const r = s.remotes[id];
+      if (!r || rem[id] || id === oldId || m.dead[id]) return;
+      r.seen = now;
+      r.x = r.tx; r.y = r.ty;
+      rem[id] = r;
+    };
+    (m.order || []).forEach(add);
+    Object.keys(s.remotes).forEach(add);
+    s.remotes = rem;
+    let maxId = 0;
+    for (const a of s.animals) { if (a.tx !== undefined) { a.x = a.tx; a.y = a.ty; delete a.tx; delete a.ty; } maxId = Math.max(maxId, a.id || 0); }
+    for (const w of s.wolves) { if (w.tx !== undefined) { w.x = w.tx; w.y = w.ty; delete w.tx; delete w.ty; } if (!w.maxHp) w.maxHp = w.hp; maxId = Math.max(maxId, w.id || 0); }
+    uid = Math.max(uid, maxId) + 1000;
+    if (s.l2) {
+      s.l2.told = s.l2.told || {};
+      const day = dayInfo(s.time).day;
+      for (let d = 1; d <= day; d++) s.l2.told[d] = 1;
+      if (!s.l2.bossId) { const b = s.wolves.find(function (w) { return w.boss; }); if (b) s.l2.bossId = b.id; }
+    }
+    s.lastDay = dayInfo(s.time).day;
+    m.ever = m.ever || {};
+    m.ever[m.id] = 1;
+    m.snapT = 0;
+    m.syncT = MP.SYNC_DT;
+    mpPub({ t: "host", ep: m.ep });
+    mpPub(Object.assign({ t: "snap" }, mpSnapshot()));
+    mpPub({ t: "sync", g: s.grid.map(packCell), st: packStores() });
+    mpAnnounceHost(m.id);
+  }
+  // Chủ phòng thoát hoặc trao quyền: gửi kèm toàn bộ trạng thái để người kế nhiệm có bản mới nhất
+  function mpFullState() {
+    const s = state;
+    if (!mp.started || !s) return {};
+    return { s: mpSnapshot(), g: s.grid.map(packCell), st: packStores() };
+  }
+  function mpSuccessor() {
+    const me = mp;
+    const list = mpOrderList().filter(function (id) {
+      if (id === me.id) return false;
+      if (me.started) return !!(state && state.remotes[id]);
+      return !!(me.roster && me.roster[id]);
+    });
+    if (list.length) return list[0];
+    if (me.started && state) return Object.keys(state.remotes)[0] || null;
+    if (me.roster) return Object.keys(me.roster).filter(function (id) { return id !== me.id; })[0] || null;
+    return null;
+  }
+  function mpHandoff(id) {
+    const me = mp;
+    if (!me || !me.isHost || !me.started || !state || !state.remotes[id]) return;
+    mpPub(Object.assign({ t: "handoff", nh: id, ep: me.ep || 0 }, mpFullState()));
+    me.isHost = false;
+    me.hostId = id;
+    me.lastRx = nowS();
+    me.waitHost = true;
+    me.posT = 0;
+    toast("Đã trao quyền chủ phòng cho " + mpWho(id) + ".");
+    closeHandoff();
+    refreshMpHud();
+  }
+  // Áp trạng thái đầy đủ do chủ phòng cũ gửi
+  function mpApplyFull(m) {
+    if (!mp.started || !state) return;
+    if (Array.isArray(m.g)) mpApplyGrid(m.g);
+    if (m.st) applyStores(m.st);
+    if (m.s && typeof m.s === "object") { applyWorldSnap(m.s); mpNotePlayers(m.s.pl); mpApplyHostFlags(m.s.hx); }
+  }
+  // Bầu chủ phòng mới khi chủ phòng im lặng quá lâu
+  function mpElect(goneId) {
+    const me = mp;
+    if (!me || !me.joined) return;
+    const now = nowS();
+    me.dead = me.dead || {};
+    if (goneId) me.dead[goneId] = now;
+    if (state && goneId && state.remotes[goneId] && !me.isHost) delete state.remotes[goneId];
+    const cand = mpOrderList()[0] || me.id;
+    if (cand === me.id) { mpBecomeHost(goneId); return; }
+    me.hostId = cand;
+    me.lastRx = now;
+    me.waitHost = true;
+    const t = "Chủ phòng đã rời đi. Đang chờ " + mpWho(cand) + " làm chủ phòng…";
+    toast(t);
+    chatSys(t);
+  }
+  // Tin nhắn về chủ phòng: nhận quyền, chủ phòng rời đi, trao quyền, vào lại, hai chủ phòng cùng lúc
+  function mpHostMsg(m) {
+    const me = mp;
+    const now = nowS();
+    if (m.t === "host") {
+      const ep = toInt(m.ep, 0, 1e6) || 0;
+      if (me.isHost) {
+        if (ep > (me.ep || 0) || (ep === (me.ep || 0) && m.f < me.id)) mpDemote(m.f, ep);
+        return true;
+      }
+      if (ep >= (me.ep || 0) || me.waitHost || m.f === me.hostId) {
+        const changed = me.hostId !== m.f;
+        me.hostId = m.f; me.ep = ep; me.lastRx = now; me.waitHost = false;
+        if (me.dead) delete me.dead[m.f];
+        if (changed || me.announced !== m.f + ":" + ep) { me.announced = m.f + ":" + ep; mpAnnounceHost(m.f); }
+      }
+      return true;
+    }
+    if (m.t === "bye" || m.t === "handoff") {
+      if (me.isHost || m.f !== me.hostId) return true;
+      mpApplyFull(m);
+      me.dead = me.dead || {};
+      if (m.t === "bye") me.dead[m.f] = now;
+      if (m.t === "bye" && state && state.remotes[m.f]) delete state.remotes[m.f];
+      const nh = validId(m.nh) ? m.nh : null;
+      if (m.t === "handoff") me.ep = toInt(m.ep, 0, 1e6) || me.ep || 0;
+      if (nh === me.id) { mpBecomeHost(m.t === "bye" ? m.f : null); return true; }
+      if (nh) { me.hostId = nh; me.lastRx = now; me.waitHost = true; }
+      else mpElect(m.f);
+      if (m.t === "bye") chatSys(mpWho(m.f) + " (chủ phòng) đã rời phòng.");
+      return true;
+    }
+    if (m.t === "rejoin") {
+      if (!me.isHost || !me.started || !state) return true;
+      const s = state;
+      if (s.remotes[m.f]) { s.remotes[m.f].seen = now; return true; }
+      me.ever = me.ever || {};
+      if (!me.ever[m.f] || 1 + Object.keys(s.remotes).length >= MP.MAX_PLAYERS) return true;
+      let x = num(m.x), y = num(m.y);
+      if (x === null || y === null || x < 0.5 || y < 0.5 || x > MAP_W - 0.5 || y > MAP_H - 0.5 || blockedAt(x, y, PLAYER_R)) { x = s.player.x; y = s.player.y; }
+      const r = newRemote(m.f);
+      r.name = mpClean(m.n, "Khách"); r.char = validChar(m.c); r.acc = validAcc(m.q);
+      r.x = r.tx = x; r.y = r.ty = y; r.seen = now;
+      s.remotes[m.f] = r;
+      if (me.dead) delete me.dead[m.f];
+      me.snapT = 0;
+      mpPub({ t: "host", ep: me.ep || 0 });
+      mpPub({ t: "sync", to: m.f, g: s.grid.map(packCell), st: packStores() });
+      chatSys(r.name + " đã vào lại phòng.");
+      return true;
+    }
+    if (m.t === "snap" && me.started) {
+      const ep = toInt(m.ep, 0, 1e6) || 0;
+      if (me.isHost) {
+        // Hai chủ phòng (sau khi mất mạng tạm thời): bên ít người hơn nhường quyền
+        const theirs = toInt(m.np, 1, MP.MAX_PLAYERS) || (Array.isArray(m.pl) ? m.pl.length : 1);
+        const mine = mpFreshCount();
+        if (theirs > mine || (theirs === mine && (ep > (me.ep || 0) || (ep === (me.ep || 0) && m.f < me.id)))) mpDemote(m.f, ep);
+        return true;
+      }
+      if (m.f !== me.hostId && (ep > (me.ep || 0) || me.waitHost)) {
+        me.hostId = m.f; me.ep = ep; me.waitHost = false;
+        if (me.announced !== m.f + ":" + ep) { me.announced = m.f + ":" + ep; mpAnnounceHost(m.f); }
+      }
+      if (m.f === me.hostId && me.waitHost) {
+        me.waitHost = false; me.ep = Math.max(me.ep || 0, ep);
+        if (me.announced !== m.f + ":" + ep) { me.announced = m.f + ":" + ep; mpAnnounceHost(m.f); }
+      }
+      if (m.f === me.hostId && Array.isArray(m.pl) && !m.pl.some(function (d) { return d && d.i === me.id; })) mpRejoin();
+      return false;
+    }
+    return false;
+  }
+  function mpDemote(newHost, ep) {
+    const me = mp;
+    me.isHost = false;
+    me.hostId = newHost;
+    me.ep = ep;
+    me.lastRx = nowS();
+    me.waitHost = false;
+    me.posT = 0;
+    if (!me.started) { me.roster = null; return; }
+    toast("Phòng đã có chủ phòng khác: " + mpWho(newHost) + ". Bạn chơi tiếp cùng mọi người.");
+    mpRejoin();
+    refreshMpHud();
+  }
+  function mpRejoin() {
+    const me = mp, s = state;
+    if (!me || !s) return;
+    const now = nowS();
+    if (now - (me.rejoinT || 0) < 1) return;
+    me.rejoinT = now;
+    mpPub({ t: "rejoin", n: me.name, c: s.char, q: myAcc, x: r2(s.player.x), y: r2(s.player.y) });
+  }
+  // Khách mất tin của chủ phòng: nếu chính mình mất mạng thì chờ kết nối lại, nếu không thì bầu chủ phòng mới
+  function mpHostSilent() {
+    const me = mp;
+    const now = nowS();
+    if (!me.client || !me.client.connected) {
+      if (!me.offT) { me.offT = now; toast("Mất mạng, đang kết nối lại…"); }
+      if (now - me.offT > 90) return false;
+      return true;
+    }
+    if (me.offT) { me.offT = 0; me.lastRx = now; mpRejoin(); return true; }
+    mpElect(me.hostId);
+    return true;
+  }
+  // Bảng trao quyền chủ phòng
+  function openHandoff() {
+    const me = mp;
+    if (!me || !me.isHost || !me.started || !state) return;
+    const box = $("handoffList");
+    box.innerHTML = "";
+    const ids = Object.keys(state.remotes);
+    if (!ids.length) { box.textContent = "Chưa có ai khác trong phòng."; }
+    ids.forEach(function (id) {
+      const r = state.remotes[id];
+      const b = document.createElement("button");
+      b.className = "handoffBtn";
+      const cv = document.createElement("canvas"); cv.width = 64; cv.height = 72;
+      cv.getContext("2d").drawImage(portraitOf(r.char), 0, 0);
+      const nm = document.createElement("span"); nm.textContent = "👑 Trao cho " + mpClean(r.name, "Bạn chơi"); nm.style.color = colorOf(id);
+      b.appendChild(cv); b.appendChild(nm);
+      b.addEventListener("click", function () { mpHandoff(id); });
+      box.appendChild(b);
+    });
+    setMenu(false);
+    $("handoffModal").classList.remove("hidden");
+  }
+  function closeHandoff() { $("handoffModal").classList.add("hidden"); }
+
   function mpPub(obj) {
     const m = mp;
     if (!m || !m.client || !m.client.connected) return;
@@ -8778,6 +9358,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (m.to !== undefined && m.to !== me.id) return;
     if (me.probing) { if (m.t === "snap") me.collide = true; return; }
     if (m.t === "chat" || m.t === "voice") { chatRecv(m); return; }
+    if (m.t === "vt") { talkRecv(m); return; }
+    if (mpHostMsg(m)) return;
     if (me.isHost) mpHostRecv(m); else mpGuestRecv(m);
   }
 
@@ -8899,7 +9481,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       me.hbT = 2;
       mpPub({ t: "hb", n: me.name, c: selectedChar, q: myAcc });
     }
-    if (now - me.lastRx > MP.HOST_TIMEOUT) mpFail("Mất kết nối với chủ phòng.");
+    if (now - me.lastRx > MP.HOST_TIMEOUT && !mpHostSilent()) mpFail("Mất kết nối với chủ phòng.");
   }
 
   function mpStartGame() {
@@ -8930,6 +9512,10 @@ body.kid .tb[data-act="bag"] { display: none; }
       state.remotes[id] = r;
     }
     m.started = true;
+    m.ever = {};
+    ids.forEach(function (id) { m.ever[id] = 1; });
+    m.order = ids.slice();
+    m.ep = m.ep || 0;
     m.snapT = 0;
     m.syncT = MP.SYNC_DT;
     mpPub(Object.assign({ t: "start", seed: seed, map: mapId, g: state.grid.map(packCell), l2: m.l2 ? 1 : 0,
@@ -9007,12 +9593,18 @@ body.kid .tb[data-act="bag"] { display: none; }
     connToken++;
     const m = mp;
     if (!m) { refreshMpHud(); return; }
+    let byeMsg = null;
+    if (m.joined && m.isHost) {
+      // Chủ phòng rời đi: trao phòng cho người vào sớm nhất còn lại, mọi người chơi tiếp
+      const nh = mpSuccessor();
+      if (nh) byeMsg = Object.assign({ t: "bye", nh: nh, ep: m.ep || 0 }, mpFullState());
+    }
     mp = null;
     clearInterval(m.joinTimer);
     if (m.joined) {
       try {
         if (m.client.connected) {
-          m.client.publish(m.topic, JSON.stringify({ t: m.isHost ? "close" : "leave", r: m.code, f: m.id }), { qos: 0 });
+          m.client.publish(m.topic, JSON.stringify(byeMsg ? Object.assign(byeMsg, { r: m.code, f: m.id }) : { t: m.isHost ? "close" : "leave", r: m.code, f: m.id }), { qos: 0 });
         }
       } catch (e) { /* bỏ qua */ }
     }
@@ -9293,7 +9885,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     return {
       T: r2(s.time), k: s.weather.kind, kt: Math.round(s.weather.t),
       an: packAnimals(s.animals), wo: packWolves(s.wolves), pl: pl, ch: packChest(s.chest),
-      ev: eventWire(s.event)
+      ev: eventWire(s.event),
+      ep: mp.ep || 0, np: mpFreshCount(), hx: mpHostFlags()
     };
   }
 
@@ -9317,6 +9910,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (Array.isArray(w.pl)) applyRemotes(w.pl);
     if (w.ev !== undefined) setEvent(eventFromWire(w.ev));
     if (chestOpen()) renderChest();
+    mpNotePlayers(w.pl);
+    mpApplyHostFlags(w.hx);
   }
 
   // Giữ lại đối tượng cũ theo id để nội suy mượt, chỉ nhận loại đã biết
@@ -9448,15 +10043,23 @@ body.kid .tb[data-act="bag"] { display: none; }
           m.syncT = MP.SYNC_DT;
           mpPub({ t: "sync", g: s.grid.map(packCell), st: packStores() });
         }
+      } else {
+        m.snapT = (m.snapT || 0) - dt;
+        if (m.snapT <= 0) { m.snapT = 2; mpPub(Object.assign({ t: "snap" }, mpSnapshot())); }
       }
       return true;
     }
     if (now - m.lastRx > MP.HOST_TIMEOUT) {
-      mpDetach();
-      showScreen("start");
-      mpSetStatus("Mất kết nối với chủ phòng.");
-      return false;
+      if (mpHostSilent()) {
+        if (m.isHost) return true;
+      } else {
+        mpDetach();
+        showScreen("start");
+        mpSetStatus("Mất kết nối với chủ phòng.");
+        return false;
+      }
     }
+    if (m.waitHost) return true;
     m.posT -= dt;
     if (m.posT <= 0) {
       m.posT = MP.POS_DT;
@@ -9560,8 +10163,9 @@ body.kid .tb[data-act="bag"] { display: none; }
     $("mpInfo").classList.toggle("hidden", !on);
     $("btnLeaveMp").classList.toggle("hidden", !on);
     $("btnChestHud").classList.toggle("hidden", !(on && state && state.chest));
+    $("btnHandoff").classList.toggle("hidden", !(on && m.isHost && state && Object.keys(state.remotes).length > 0));
     if (!on) { mpHudText = ""; return; }
-    const txt = "Phòng " + m.code + " · " + (m.isHost ? "Chủ phòng" : "Khách") + " · " +
+    const txt = "Phòng " + m.code + " · " + (m.isHost ? "👑 Bạn là chủ phòng" : (m.waitHost ? "Đang đổi chủ phòng…" : "👑 " + mpWho(m.hostId))) + " · " +
       (1 + Object.keys(state.remotes).length) + "/" + MP.MAX_PLAYERS + " người";
     if (txt !== mpHudText) {
       mpHudText = txt;
@@ -9597,6 +10201,8 @@ body.kid .tb[data-act="bag"] { display: none; }
       mpSetStatus("Đã rời phòng.");
     });
     bindButton("btnChestHud", openChest);
+    bindButton("btnHandoff", openHandoff);
+    bindButton("btnHandoffClose", closeHandoff);
     bindButton("btnChestClose", closeChest);
     bindButton("btnJoyToggle", function () {
       joyPref = !joyPref;
@@ -10272,7 +10878,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     get stashAt() { return stashAt; }, get KID() { return KID; }, serialize: serialize, deserialize: deserialize, get dbg() { return { screen: screen, paused: gamePaused(), hitStop: hitStop, guest: isGuest() }; },
     get mp() { return mp; }, stashMove: stashMove, stashTarget: stashTarget, guestHitWolf: guestHitWolf, attackWolf: attackWolf, lbRecord: lbRecord, dayKeyVN: dayKeyVN, weekKeyVN: weekKeyVN,
     lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss,
-    get chatLog() { return chatLog; }, chatSend: chatSend, toggleChat: toggleChat, openBigMap: openBigMap, openPets: openPets, get fps() { return fpsNow; }, setGfx: setGfx, get gfxLow() { return gfxLow; },
+    get chatLog() { return chatLog; }, get mp() { return mp; }, mpHandoff: mpHandoff, openHandoff: openHandoff, get talking() { return talking; }, chatSend: chatSend, toggleChat: toggleChat, openBigMap: openBigMap, openPets: openPets, get fps() { return fpsNow; }, setGfx: setGfx, get gfxLow() { return gfxLow; },
     curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet };
   // Vòng 7: nút và ô mới
   buildChatUI();
@@ -10299,6 +10905,11 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (!on && (chatLog.length || chatOpen)) { chatLog = []; chatOpen = false; chatUnread = 0; for (const k in chatBub) delete chatBub[k]; }
     if (on === $("chatDock").classList.contains("hidden")) renderChat();
     placeChatDock();
+    renderTalk(); renderFeed();
+    const fab = $("micFab");
+    const fabOn = chatActive() && screen === "play" && !KID && micAvailable() && !gamePausedUi();
+    fab.classList.toggle("hidden", !fabOn);
+    if (!fabOn && !$("micFabHint").classList.contains("hidden") && !micActive()) $("micFabHint").classList.add("hidden");
     // Khi đang mở bảng khác trong lúc chơi, khung chat lùi xuống dưới để không che
     const under = screen === "play" && ($("hud").classList.contains("menu") || !!document.querySelector(".overlay:not(.hidden):not(#lobbyScreen)"));
     $("chatDock").classList.toggle("under", under);
