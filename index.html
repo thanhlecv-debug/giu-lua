@@ -808,6 +808,24 @@ body.kid .tb[data-act="bag"] { display: none; }
   /* Màn ngang thấp: để cả khung cuộn, tránh danh sách lồng trong danh sách */
   @media (max-height: 500px) { .overlay .lbList, .overlay .lobbyList, .overlay .gearList, .overlay .progScroll { max-height: none; overflow: visible; } }
   </style>
+  <style>
+  /* Hai nút chính luôn ở đầu màn bắt đầu: Chơi riêng và Tạo phòng */
+  .startFoot { margin-top: 0; }
+  .startBtns { display: flex; gap: 8px; }
+  .startBtns button { flex: 1 1 0; min-width: 0; min-height: 52px; font-size: 18px; padding: 10px 8px; white-space: nowrap; }
+  #startScreen .startBtns #btnNew { width: auto; font-size: 18px; }
+  #mpStatusTop:empty { display: none; }
+  #mpStatusTop { margin-top: 6px; }
+  body.kid #btnHost { display: none !important; }
+  @media (max-width: 420px) { #startScreen .card { padding: 14px; } #startScreen .card h1 { font-size: 26px; } #startScreen .card h2 { margin: 2px 0 8px; font-size: 14px; letter-spacing: 4px; } }
+  @media (max-height: 500px) {
+    #startScreen .card { padding: 10px 14px; }
+    #startScreen .card h1 { font-size: 22px; display: inline-block; margin-right: 10px; }
+    #startScreen .card h2 { font-size: 13px; letter-spacing: 3px; display: inline-block; margin: 0 0 6px; }
+    .startBtns button { min-height: 44px; font-size: 16px; }
+    #startScreen .startBtns #btnNew { font-size: 16px; }
+  }
+  </style>
   <style>#btnJoyToggle{display:none !important}</style>
 </head>
 <body>
@@ -915,7 +933,11 @@ body.kid .tb[data-act="bag"] { display: none; }
       <h2>Hành trình sinh tồn</h2>
 
       <div class="startFoot">
-        <button id="btnNew" class="primary">▶ Bắt đầu mới</button>
+        <div class="startBtns">
+          <button id="btnNew" class="primary">▶ Chơi riêng</button>
+          <button id="btnHost" class="primary">🏠 Tạo phòng</button>
+        </div>
+        <div id="mpStatusTop" class="small"></div>
       </div>
 
       <div id="acctOut" class="acct">
@@ -980,9 +1002,6 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div class="mpBox mpSection">
         <div class="row">
           <input id="mpName" maxlength="16" placeholder="Tên hiển thị (tùy chọn)" autocomplete="off">
-        </div>
-        <div class="row">
-          <button id="btnHost" class="primary">🏠 Tạo phòng</button>
         </div>
         <div class="row">
           <input id="roomCode" inputmode="numeric" maxlength="5" placeholder="Mã phòng 4–5 số" autocomplete="off">
@@ -7317,7 +7336,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   }
   function mpId() { return Math.random().toString(36).slice(2, 8) || "a1"; }
   function mpCode() { return String(10000 + Math.floor(Math.random() * 90000)); }
-  function mpSetStatus(t) { $("mpStatus").textContent = t; }
+  function mpSetStatus(t) { $("mpStatus").textContent = t; const s = $("mpStatusTop"); if (s) s.textContent = t; }
   function mpNameInput(prefix) {
     const v = mpClean($("mpName").value, "");
     return v || prefix + " " + (100 + Math.floor(Math.random() * 900));
