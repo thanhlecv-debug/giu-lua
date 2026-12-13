@@ -3,7 +3,8 @@
 Trò chơi sinh tồn nhẹ nhàng chạy ngay trên trình duyệt, chơi được trên điện thoại và máy tính. Toàn bộ game nằm trong một tệp `index.html`, không cần cài đặt.
 
 ## Cách mở
-- Tải `index.html` về rồi mở bằng Chrome, Safari hoặc Edge.
+- Chơi online: https://thanhlecv-debug.github.io/giu-lua/ (khi GitHub Pages đã bật).
+- Hoặc tải `index.html` về rồi mở bằng Chrome, Safari hoặc Edge.
 - Trên điện thoại nên xoay ngang để có màn hình rộng hơn.
 
 ## Mục tiêu
@@ -34,3 +35,18 @@ Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống
 
 ## Chế độ bé
 Chỉ hiện đói và thể lực, túi không giới hạn, đồ ăn không hỏng, không thua.
+
+## Chơi chung (2–4 người)
+- Người tạo bấm **🏠 Tạo phòng**, rồi bấm **📤 Gửi link mời bạn** để gửi link có sẵn mã phòng qua Zalo, Messenger. Bạn bè mở link, chọn nhân vật, bấm **🔑 Nhập mã phòng**. Cũng có thể đọc mã 5 số cho nhau.
+- Vùng và cấp độ do chủ phòng chọn. Chơi chung được cả Cấp độ 2 nếu chủ phòng đã mở Cấp 2 ở vùng đó.
+- Lều, rương, kho thóc dựng ra là kho chung của cả phòng. Mỗi người có thể lực, thân nhiệt, túi đồ riêng. Ai cũng đánh được sói và trùm; hạ trùm thì cả phòng nhận Than Hồng và trang bị.
+- Phòng chơi đi qua máy chủ trung gian công khai, nên cần Internet. Không gửi thông tin cá nhân nào ngoài tên bạn tự đặt.
+
+## Phụ kiện
+Chọn khăn, nón, kính, lông chim… dưới phần chọn nhân vật để bạn bè nhận ra bạn trong phòng chơi và trên bảng xếp hạng.
+
+## Bảng xếp hạng ngày và tuần
+- Hết mỗi ván, game gửi điểm cao nhất của bạn (tên tự đặt, nhân vật, phụ kiện, vùng, số ngày, điểm). Chế độ bé không tính điểm.
+- GitHub Action trong kho (`.github/workflows/leaderboard.yml`) chạy khoảng 15 phút một lần, gộp điểm vào `leaderboard.json`. Bảng **Hôm nay** làm mới lúc 0 giờ, bảng **Tuần này** làm mới sáng thứ Hai, theo giờ Việt Nam.
+- Bảng chỉ để vui: máy chủ trung gian không có đăng nhập nên ai rành kỹ thuật vẫn có thể gửi điểm giả. Script chỉ loại các điểm vượt mức có thể đạt được.
+

@@ -537,6 +537,7 @@ textarea {
 .mpBox .row { margin: 6px 0; }
 .mpBox input,
 #roomCode,
+#lbName,
 #mpName {
   font-family: inherit;
   font-size: 14px;
@@ -782,7 +783,25 @@ body.kid .tb[data-act="bag"] { display: none; }
   body.kid .tbtns .tb.big { grid-column: 3; grid-row: 2; }
 }
 </style>
-  <style>.mpBox,#lobbyScreen,#chestModal,#tradeModal,#btnChestHud,#btnLeaveMp,#mpInfo,#btnHost,#btnJoin,#roomCode,#mpName,#mpStatus,#btnJoyToggle,.section-title.mp,.mpSection{display:none !important}</style>
+  <style>
+  .accList { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .accChip { padding: 6px 10px; border-radius: 999px; font-size: 13px; min-height: 34px; }
+  .accChip.on { outline: 2px solid #ffcf5a; background: rgba(255,207,90,0.18); }
+  .lbTabs { display: flex; gap: 8px; margin: 6px 0; }
+  .lbTab { flex: 1; }
+  .lbTab.on { outline: 2px solid #ffcf5a; background: rgba(255,207,90,0.18); }
+  .lbList { max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+  .lbRow { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,0.06); }
+  .lbRow.me { outline: 1px solid #ffcf5a; }
+  .lbRank { width: 28px; text-align: center; font-weight: 700; }
+  .lbWho { flex: 1; display: flex; flex-direction: column; min-width: 0; text-align: left; }
+  .lbWho b, .lbWho small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lbWho small { opacity: 0.75; }
+  .lbScore { font-weight: 700; color: #ffcf5a; }
+  .lbNameRow input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: inherit; font-size: 15px; }
+  #lbModal { z-index: 60; }
+  </style>
+  <style>#btnJoyToggle{display:none !important}</style>
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -914,6 +933,8 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div class="section-title">Chọn nhân vật</div>
       <div id="charList" class="charList"></div>
       <p id="charStory" class="story"></p>
+      <div class="section-title">Phụ kiện (để bạn bè nhận ra bạn)</div>
+      <div id="accList" class="accList"></div>
 
       <div class="row">
         <label class="small">Bản đồ:</label>
@@ -941,6 +962,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         <button id="btnProg">⭐ Cấp độ & nhiệm vụ</button>
         <button id="btnPrologue">📖 Mở đầu câu chuyện</button>
         <button id="btnGuide">🧭 Hướng dẫn sinh tồn</button>
+        <button id="btnLb">🏆 Bảng xếp hạng</button>
         <div class="row">
           <button id="btnFullStart">⛶ Toàn màn hình</button>
           <button id="btnSoundStart">🔊 Âm thanh: Bật</button>
@@ -1085,6 +1107,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div id="lobbyList" class="lobbyList"></div>
       <p id="lobbyHint" class="small"></p>
       <div class="menuBtns">
+        <button id="btnShareRoom">📤 Gửi link mời bạn</button>
         <button id="btnStartRoom" class="primary">▶ Bắt đầu trận</button>
         <button id="btnLeaveLobby" class="ghost">🚪 Rời phòng</button>
       </div>
@@ -1111,6 +1134,20 @@ body.kid .tb[data-act="bag"] { display: none; }
     </div>
   </div>
 
+  <!-- Bảng xếp hạng ngày / tuần -->
+  <div id="lbModal" class="overlay hidden">
+    <div class="card wide">
+      <h3>🏆 Bảng xếp hạng</h3>
+      <div class="lbTabs"><button class="lbTab on" data-tab="day">Hôm nay</button><button class="lbTab" data-tab="week">Tuần này</button></div>
+      <p id="lbWhen" class="small"></p>
+      <div id="lbList" class="lbList"></div>
+      <p id="lbMe" class="small"></p>
+      <div class="row lbNameRow"><input id="lbName" maxlength="16" placeholder="Tên trên bảng xếp hạng" autocomplete="off"></div>
+      <p class="small">Chỉ ghi tên bạn tự đặt, nhân vật, phụ kiện, vùng và điểm. Bảng tự làm mới mỗi ngày và mỗi thứ Hai (giờ Việt Nam).</p>
+      <button id="btnLbClose" class="ghost">Đóng</button>
+    </div>
+  </div>
+
   <!-- Màn hình thắng / thua -->
   <div id="endScreen" class="overlay hidden">
     <div class="card">
@@ -1121,6 +1158,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div class="menuBtns">
         <button id="btnNext" class="primary hidden">Đi tiếp ➜</button>
         <button id="btnRestart" class="primary">Chơi lại</button>
+        <button id="btnLbEnd">🏆 Bảng xếp hạng</button>
         <button id="btnMenu">Về màn hình bắt đầu</button>
       </div>
     </div>
@@ -1453,6 +1491,174 @@ body.kid .tb[data-act="bag"] { display: none; }
   const SMAudio = window.SMAudio;
   const SMFX = window.SMFX;
   const SMEvents = window.SMEvents;
+  // ===================== MQTT tối giản qua WebSocket (MQTT 3.1.1, QoS 0) =====================
+  // Thay cho thư viện MQTT.js để file một tệp chơi chung được mà không cần tải thêm gì.
+  function miniMqtt() {
+    const te = new TextEncoder();
+    function u8(arr) { return arr instanceof Uint8Array ? arr : new Uint8Array(arr); }
+    function cat(parts) {
+      let n = 0;
+      for (const p of parts) n += p.length;
+      const out = new Uint8Array(n);
+      let o = 0;
+      for (const p of parts) { out.set(p, o); o += p.length; }
+      return out;
+    }
+    function varLen(n) {
+      const a = [];
+      do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; a.push(d); } while (n > 0);
+      return u8(a);
+    }
+    function strF(s) { const b = te.encode(s); return cat([u8([b.length >> 8, b.length & 255]), b]); }
+    function pkt(type, flags, body) { return cat([u8([(type << 4) | flags]), varLen(body.length), body]); }
+
+    function Client(url, opts) {
+      this.url = url;
+      this.opts = opts || {};
+      this.connected = false;
+      this.ls = {};
+      this.subs = {};
+      this.cbs = {};
+      this.pid = 1;
+      this.ended = false;
+      this.buf = new Uint8Array(0);
+      this._open();
+    }
+    Client.prototype.on = function (ev, fn) { (this.ls[ev] = this.ls[ev] || []).push(fn); return this; };
+    Client.prototype.once = function (ev, fn) {
+      const self = this;
+      const w = function () { self.off(ev, w); fn.apply(null, arguments); };
+      return this.on(ev, w);
+    };
+    Client.prototype.off = function (ev, fn) { const a = this.ls[ev]; if (a) { const i = a.indexOf(fn); if (i >= 0) a.splice(i, 1); } return this; };
+    Client.prototype.removeAllListeners = function (ev) { if (ev) delete this.ls[ev]; else this.ls = {}; return this; };
+    Client.prototype._emit = function (ev) {
+      const args = Array.prototype.slice.call(arguments, 1);
+      const a = (this.ls[ev] || []).slice();
+      for (const f of a) { try { f.apply(null, args); } catch (e) { console.error(e); } }
+    };
+    Client.prototype._send = function (b) { try { if (this.ws && this.ws.readyState === 1) this.ws.send(b); } catch (e) { /* bỏ qua */ } };
+    Client.prototype._open = function () {
+      const self = this;
+      let ws;
+      try { ws = new WebSocket(this.url, ["mqtt"]); } catch (e) { setTimeout(function () { self._emit("error", e); }, 0); return; }
+      ws.binaryType = "arraybuffer";
+      this.ws = ws;
+      this.buf = new Uint8Array(0);
+      ws.onopen = function () {
+        const ka = self.opts.keepalive || 30;
+        const id = String(self.opts.clientId || "c" + Math.random().toString(36).slice(2, 10));
+        const body = cat([strF("MQTT"), u8([4, 0x02, ka >> 8, ka & 255]), strF(id)]);
+        self._send(pkt(1, 0, body));
+      };
+      ws.onmessage = function (ev) {
+        if (!(ev.data instanceof ArrayBuffer)) return;
+        self.buf = cat([self.buf, new Uint8Array(ev.data)]);
+        self._parse();
+      };
+      ws.onerror = function (e) { self._emit("error", e || new Error("ws")); };
+      ws.onclose = function () {
+        const was = self.connected;
+        self.connected = false;
+        clearInterval(self.pingT);
+        if (was) self._emit("close");
+        if (!self.ended && self.opts.reconnectPeriod && self.everConnected) {
+          setTimeout(function () { if (!self.ended) self._open(); }, self.opts.reconnectPeriod);
+        }
+      };
+    };
+    Client.prototype._parse = function () {
+      for (;;) {
+        const b = this.buf;
+        if (b.length < 2) return;
+        let mul = 1, len = 0, i = 1, d;
+        do {
+          if (i >= b.length) return;
+          d = b[i++];
+          len += (d & 127) * mul;
+          mul *= 128;
+          if (i > 5) { this.buf = new Uint8Array(0); return; }
+        } while (d & 128);
+        if (b.length < i + len) return;
+        const type = b[0] >> 4, flags = b[0] & 15;
+        const body = b.subarray(i, i + len);
+        this.buf = b.slice(i + len);
+        this._packet(type, flags, body);
+      }
+    };
+    Client.prototype._packet = function (type, flags, body) {
+      const self = this;
+      if (type === 2) {   // CONNACK
+        if (body[1] !== 0) { this._emit("error", new Error("connack " + body[1])); return; }
+        const re = this.everConnected;
+        this.connected = true;
+        this.everConnected = true;
+        clearInterval(this.pingT);
+        this.pingT = setInterval(function () { self._send(u8([0xC0, 0])); }, (this.opts.keepalive || 30) * 800);
+        if (re) for (const t in this.subs) this._sub(t, null);
+        this._emit(re ? "reconnect" : "connect");
+      } else if (type === 3) {   // PUBLISH
+        const tl = (body[0] << 8) | body[1];
+        const topic = new TextDecoder().decode(body.subarray(2, 2 + tl));
+        let o = 2 + tl;
+        const qos = (flags >> 1) & 3;
+        if (qos > 0) {
+          const id = (body[o] << 8) | body[o + 1];
+          o += 2;
+          if (qos === 1) this._send(u8([0x40, 2, id >> 8, id & 255]));
+        }
+        this._emit("message", topic, body.slice(o));
+      } else if (type === 9) {   // SUBACK
+        const id = (body[0] << 8) | body[1];
+        const cb = this.cbs[id];
+        delete this.cbs[id];
+        if (cb) cb(body[2] === 0x80 ? new Error("suback") : null);
+      }
+    };
+    Client.prototype._nextId = function () { this.pid = this.pid % 65535 + 1; return this.pid; };
+    Client.prototype._sub = function (topic, cb) {
+      const id = this._nextId();
+      if (cb) this.cbs[id] = cb;
+      this._send(pkt(8, 2, cat([u8([id >> 8, id & 255]), strF(topic), u8([0])])));
+    };
+    Client.prototype.subscribe = function (topic, opts, cb) {
+      if (typeof opts === "function") { cb = opts; }
+      this.subs[topic] = 1;
+      this._sub(topic, cb || null);
+      return this;
+    };
+    Client.prototype.unsubscribe = function (topic) {
+      delete this.subs[topic];
+      const id = this._nextId();
+      this._send(pkt(10, 2, cat([u8([id >> 8, id & 255]), strF(topic)])));
+      return this;
+    };
+    Client.prototype.publish = function (topic, msg, opts) {
+      const pay = typeof msg === "string" ? te.encode(msg) : u8(msg);
+      this._send(pkt(3, opts && opts.retain ? 1 : 0, cat([strF(topic), pay])));
+      return this;
+    };
+    Client.prototype.end = function () {
+      this.ended = true;
+      clearInterval(this.pingT);
+      this._send(u8([0xE0, 0]));
+      this.connected = false;
+      try { if (this.ws) this.ws.close(); } catch (e) { /* bỏ qua */ }
+      return this;
+    };
+    return { connect: function (url, opts) { return new Client(url, opts); } };
+  }
+  const mqtt = (typeof window.mqtt !== "undefined" && window.mqtt && typeof window.mqtt.connect === "function") ? window.mqtt : miniMqtt();
+  // Chế độ thử (?dev&broker=ws://...): dùng máy chủ phòng riêng
+  (function () {
+    const q = location.search;
+    const mm = /[?&]dev\b/.test(q) && /[?&]broker=([^&]+)/.exec(q);
+    if (mm) {
+      const u = decodeURIComponent(mm[1]);
+      if (/^wss?:\/\/[a-z0-9.\-:\/]+$/i.test(u)) MP.BROKERS = [u];
+    }
+  })();
+
 
   // Tám vùng theo thứ tự chinh phục: 5 vùng cổ tích Việt Nam, 3 vùng hiện đại. tk = loại cây, mods = luật riêng của vùng
   const MAPS = [
@@ -2642,6 +2848,7 @@ body.kid .tb[data-act="bag"] { display: none; }
           s.stats.kills += 3;
           const gid = BOSS_GEAR[bd];
           const g = gearById(gid);
+          if (mp && mp.started) mpPub({ t: "bossdown", d: Number(bd) });
           const isNew = grantGear(gid, s.player.x * TILE, s.player.y * TILE - 30);
           spawnParticles(s.player.x * TILE, s.player.y * TILE - 10, 24, { col: "#ffd36b", size: 3, up: 160, sx: 160, life: 1.1 });
           showDialog([["narr", "Trùm đã gục ngã! +3 🔥 Than Hồng."]].concat(isNew ? [["narr", "Nó để lại " + g.name + ". " + g.lore]] : []));
@@ -5026,7 +5233,8 @@ body.kid .tb[data-act="bag"] { display: none; }
   // Người chơi khác: vẽ như nhân vật của mình, kèm tên phía trên
   function drawRemote(r, now) {
     drawPlayer(r, now, r.char, r.axe, r.spear);
-    drawNameTag(r.x, r.y, r.name);
+    drawAcc(r.x, r.y, r.acc);
+    drawNameTag(r.x, r.y, (r.z ? "💤 " : "") + r.name);
   }
 
   // Thú hoang có thể thuần hóa và thú cưng: vẽ đơn giản bằng hình khối
@@ -5520,6 +5728,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     }
     list.push({ y: p.y, f: function () {
       drawPlayer(p, now, s.char, s.inv.axe, s.inv.spear);
+      drawAcc(p.x, p.y, myAcc);
       if (mp) drawNameTag(p.x, p.y, mp.name);
     } });
     list.sort(function (a, b) { return a.y - b.y; });
@@ -5682,6 +5891,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (rankIdx(grade) > rankIdx(prog.life.bestGrade)) prog.life.bestGrade = grade;
     addXp(xpGain);
     checkMissions();
+    const lbE = lbRecord(win);
     if (win && !mp) {
       if (s.l2) {
         prog.cleared2 = prog.cleared2 || {};
@@ -5710,7 +5920,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         : "Bạn đã gục ngã vào ngày " + day + " vì " + (s.cause || "kiệt sức") + ".";
       Sound.play("lose");
     }
-    $("endGrade").textContent = "Xếp loại: " + grade + " · " + score + " điểm";
+    $("endGrade").textContent = "Xếp loại: " + grade + " · " + score + " điểm" + (lbE ? " · đã gửi lên 🏆 bảng xếp hạng" : "");
     $("endStats").textContent = "Đã thu thập: " + s.stats.wood + " gỗ · " + s.stats.stone + " đá · " + s.stats.berries + " quả · " + s.stats.kills + " con thú · +" + xpGain + " XP";
 
     if (mp) {
@@ -5917,7 +6127,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   function attackWolf(w) {
     const s = state;
     const p = s.player;
-    if (isGuest()) { toast("Chỉ chủ phòng hoặc người chơi một mình mới đánh được sói."); return; }
+    if (isGuest()) { guestHitWolf(w); return; }
     p.actionCD = s.inv.spear ? 0.45 : 0.6;
     survUse(4, false);
     if (!w.maxHp) w.maxHp = w.hp;
@@ -6390,7 +6600,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   // ===================== NHIỀU NGƯỜI CHƠI (MQTT qua WSS) =====================
   // Chủ phòng là nguồn chuẩn cho thú, sói, thời gian, thời tiết và rương chung.
   // Mỗi người tự mô phỏng nhân vật của mình; thay đổi ô bản đồ được gửi cho cả phòng.
-  const CHEST_ITEMS = ["wood", "stone", "berries", "meat", "hide", "brick"];
+  const CHEST_ITEMS = ["wood", "stone", "berries", "meat", "hide", "brick", "fiber"];
   const ITEM_NAME = { wood: "Gỗ", stone: "Đá", berries: "Quả", meat: "Thịt", hide: "Da", brick: "Gạch" };
   const KIND_CODE = { "": 0, tent: 1, wood: 2, brick: 3, wall: 4, chest: 5, granary: 6, kitchen: 7 };
   const KIND_NAME = ["", "tent", "wood", "brick", "wall", "chest", "granary", "kitchen"];
@@ -6560,7 +6770,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const msg = Object.keys(lost).map(function (k) { return lost[k] + " " + ITEM[k][1].toLowerCase(); }).join(", ");
     if (msg) toast("🤢 Đồ ăn trong túi đã hỏng: " + msg + ". Nướng lên hoặc cất kho thóc để giữ lâu hơn.");
     let inStore = 0;
-    for (const b of s.builds) {
+    if (!isGuest()) for (const b of s.builds) {
       if (b.kind !== "tent" && b.kind !== "chest") continue;
       const c = tileAt(b.x, b.y);
       if (!c || !c.store) continue;
@@ -6573,6 +6783,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     }
     s.sv.piles = s.sv.piles.filter(function (pl) { return Object.keys(pl.items).some(function (k) { return pl.items[k] > 0; }); });
     if (inStore) tip("spoilStore", "🤢 " + inStore + " món ăn cất ngoài kho thóc đã hỏng.", 30);
+    if (inStore && mp && mp.isHost && mp.started) mpPub({ t: "stall", st: packStores() });
   }
 
   // ---------- Thể lực ----------
@@ -6735,7 +6946,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const sh = shelterAt(p.x, p.y);
     const out = !sh;
     s.sv.sleep = { t: 0, out: out, kind: sh, night: info.night > 0.4, ambushAt: 0 };
-    if (out && info.night > 0.3 && MOD.wolf > 0 && !KID && !nearFire(p.x, p.y, FIRE_SAFE_R) && Math.random() < 0.6) s.sv.sleep.ambushAt = 1.5 + Math.random() * 2.5;
+    if (out && !mp && info.night > 0.3 && MOD.wolf > 0 && !KID && !nearFire(p.x, p.y, FIRE_SAFE_R) && Math.random() < 0.6) s.sv.sleep.ambushAt = 1.5 + Math.random() * 2.5;
     $("sleepBadge").classList.remove("hidden");
     Sound.play("pick");
     toast(out
@@ -6985,9 +7196,9 @@ body.kid .tb[data-act="bag"] { display: none; }
       };
       if (tg && tg.holder) {
         const foodOnly = kind === "granary" && FOODS.indexOf(k) < 0;
-        if (kind !== "pile" && k !== "water" && k !== "rawwater") add("⬇ Cất", function () { moveItem(tg.holder, tg.cap, k, inv[k], 1, kind === "granary"); }, foodOnly || !(inv[k] > 0));
+        if (kind !== "pile" && k !== "water" && k !== "rawwater") add("⬇ Cất", function () { stashMove(tg, k, inv[k], 1); }, foodOnly || !(inv[k] > 0));
         add("⬆ Lấy", function () {
-          const got = moveItem(tg.holder, 0, k, tg.holder.items[k] || 0, -1);
+          const got = stashMove(tg, k, tg.holder.items[k] || 0, -1);
           if (!got && (tg.holder.items[k] || 0) > 0) tip("bagfullT", "🎒 Túi đã đầy.", 2);
         }, !((tg.holder.items[k] || 0) > 0));
       } else if (kind === "bag") {
@@ -7018,8 +7229,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     for (const k of keys) {
       if (dir > 0) {
         if (tg.kind === "granary" && FOODS.indexOf(k) < 0) continue;
-        if (inv[k] > 0) n += moveItem(tg.holder, tg.cap, k, inv[k], 1, tg.kind === "granary");
-      } else if ((tg.holder.items[k] || 0) > 0) n += moveItem(tg.holder, 0, k, tg.holder.items[k], -1);
+        if (inv[k] > 0) n += stashMove(tg, k, inv[k], 1);
+      } else if ((tg.holder.items[k] || 0) > 0) n += stashMove(tg, k, tg.holder.items[k], -1);
     }
     if (!n) tip("stashnone", dir > 0 ? "Không còn chỗ hoặc không có gì để cất." : "Túi đầy hoặc kho trống.", 2);
     renderStash();
@@ -7123,11 +7334,15 @@ body.kid .tb[data-act="bag"] { display: none; }
     });
   }
   function packWolves(list) {
-    return list.map(function (w) { return { i: w.id, x: r2(w.x), y: r2(w.y), fx: r1(w.fx), fy: r1(w.fy) }; });
+    return list.map(function (w) {
+      const o = { i: w.id, x: r2(w.x), y: r2(w.y), fx: r1(w.fx), fy: r1(w.fy), h: Math.max(0, Math.ceil(w.hp)) };
+      if (w.boss) { o.b = 1; o.tr = w.tier || 1; o.nm = w.name; o.mh = w.maxHp || w.hp; }
+      return o;
+    });
   }
   function packChest(c) { return c ? CHEST_ITEMS.map(function (k) { return c.inv[k]; }) : []; }
   function makeChest() {
-    return { x: SPAWN_X + 2, y: SPAWN_Y, inv: { wood: 0, stone: 0, berries: 0, meat: 0, hide: 0, brick: 0 } };
+    return { x: SPAWN_X + 2, y: SPAWN_Y, inv: { wood: 0, stone: 0, berries: 0, meat: 0, hide: 0, brick: 0, fiber: 0 } };
   }
   function newRemote(id) {
     return {
@@ -7177,6 +7392,322 @@ body.kid .tb[data-act="bag"] { display: none; }
     next();
   }
 
+  // ===================== CHƠI CHUNG: KHO CHUNG, ĐÁNH SÓI, TRÙM =====================
+  // Kho (lều, rương, kho thóc) dùng chung cả phòng; chủ phòng giữ số liệu chuẩn.
+  function cellIdx(tx, ty) { return ty * MAP_W + tx; }
+  function storeCell(idx) {
+    const s = state;
+    const i = toInt(idx, 0, s.grid.length - 1);
+    if (i === null) return null;
+    const c = s.grid[i];
+    if (!c || c.t !== T.BUILD || !STORE_CAP[c.kind]) return null;
+    return c;
+  }
+  function cleanItems(o) {
+    const out = {};
+    if (!o || typeof o !== "object") return out;
+    for (const k of BAG_ITEMS) { const v = toInt(o[k], 0, 99999); if (v) out[k] = v; }
+    return out;
+  }
+  function mpStoreSend(idx) {
+    if (!mp || !mp.isHost || !mp.started) return;
+    const c = storeCell(idx);
+    if (!c) return;
+    mpPub({ t: "sto", c: idx, it: cleanItems(storeOf(c).items) });
+  }
+  function packStores() {
+    const out = {};
+    for (const b of state.builds) {
+      if (!STORE_CAP[b.kind]) continue;
+      const c = tileAt(b.x, b.y);
+      if (c && c.store) out[cellIdx(b.x, b.y)] = cleanItems(c.store.items);
+    }
+    return out;
+  }
+  function applyStores(o) {
+    if (!o || typeof o !== "object") return;
+    for (const key in o) {
+      const c = storeCell(Number(key));
+      if (c) storeOf(c).items = cleanItems(o[key]);
+    }
+    if (stashOpen()) renderStash();
+  }
+  // Mở kho bằng nút: khách gửi yêu cầu cho chủ phòng, chủ phòng làm ngay
+  function stashMove(tg, k, n, dir) {
+    const shared = mp && mp.started && stashAt && stashAt.x != null && tg.kind !== "pile";
+    if (!shared) return moveItem(tg.holder, tg.cap, k, n, dir, tg.kind === "granary");
+    const idx = cellIdx(stashAt.x, stashAt.y);
+    if (isGuest()) {
+      if (dir > 0) {
+        const m = moveItem(tg.holder, tg.cap, k, n, 1, tg.kind === "granary");
+        if (m) mpPub({ t: "sput", c: idx, k: k, n: m });
+        return m;
+      }
+      const want = Math.min(n, tg.holder.items[k] || 0, bagRoom(k));
+      if (want > 0) mpPub({ t: "stake", c: idx, k: k, n: want });
+      return want;
+    }
+    const m = moveItem(tg.holder, tg.cap, k, n, dir, tg.kind === "granary");
+    if (m) mpStoreSend(idx);
+    return m;
+  }
+  // Chủ phòng nhận yêu cầu kho, đánh sói của khách
+  function mpHostExtra(m) {
+    const s = state;
+    const r = s.remotes[m.f];
+    if (!r) return false;
+    if (m.t === "sput" || m.t === "stake") {
+      const c = storeCell(m.c);
+      const n = toInt(m.n, 1, 999);
+      if (!c || n === null || BAG_ITEMS.indexOf(m.k) < 0) return true;
+      const st = storeOf(c);
+      if (m.t === "sput") {
+        let used = 0;
+        for (const q in st.items) used += Math.ceil((st.items[q] || 0) / STACK);
+        const have = st.items[m.k] || 0;
+        const partial = have % STACK ? STACK - (have % STACK) : 0;
+        const room = partial + Math.max(0, STORE_CAP[c.kind] - used) * STACK;
+        const ok = c.kind === "granary" && FOODS.indexOf(m.k) < 0 ? 0 : Math.min(n, room);
+        if (ok > 0) {
+          st.items[m.k] = have + ok;
+          if (FOODS.indexOf(m.k) >= 0) (st.fresh[m.k] = st.fresh[m.k] || []).push(c.kind === "granary" ? [ok, 0, 1] : [ok, s.time]);
+        }
+        if (n - ok > 0) mpPub({ t: "sgr", to: m.f, k: m.k, n: n - ok });
+      } else {
+        const g = Math.min(n, st.items[m.k] || 0);
+        if (g > 0) {
+          st.items[m.k] -= g;
+          const f = st.fresh[m.k] || [];
+          let left = g;
+          while (left > 0 && f.length) { const b = f[0]; const q = Math.min(left, b[0]); b[0] -= q; left -= q; if (b[0] <= 0) f.shift(); }
+          mpPub({ t: "sgr", to: m.f, k: m.k, n: g });
+        }
+      }
+      mpStoreSend(toInt(m.c, 0, s.grid.length - 1));
+      if (stashOpen()) renderStash();
+      return true;
+    }
+    if (m.t === "whit") {
+      const id = toInt(m.i, 1, 1e9), d = toInt(m.d, 1, 12);
+      if (id === null || d === null) return true;
+      const w = s.wolves.find(function (x) { return x.id === id; });
+      if (!w || Math.hypot(w.x - r.tx, w.y - r.ty) > 2.6) return true;
+      if (!w.maxHp) w.maxHp = w.hp;
+      w.hp -= d;
+      w.flashT = 0.18;
+      if (w.hp <= 0) {
+        s.wolves = s.wolves.filter(function (x) { return x !== w; });
+        mpPub({ t: "wdown", to: m.f, b: w.boss ? 1 : 0 });
+      }
+      return true;
+    }
+    return false;
+  }
+  // Khách nhận số liệu kho, đồ được trả, trùm bị hạ
+  function mpGuestExtra(m) {
+    const s = state;
+    if (!s) return false;
+    if (m.t === "sto") {
+      const c = storeCell(m.c);
+      if (c) { storeOf(c).items = cleanItems(m.it); if (stashOpen()) renderStash(); }
+      return true;
+    }
+    if (m.t === "stall") { applyStores(m.st); return true; }
+    if (m.t === "sgr") {
+      const n = toInt(m.n, 1, 999);
+      if (n !== null && BAG_ITEMS.indexOf(m.k) >= 0) { s.inv[m.k] = (s.inv[m.k] || 0) + n; if (stashOpen()) renderStash(); }
+      return true;
+    }
+    if (m.t === "wdown") {
+      s.stats.kills += m.b ? 3 : 1;
+      prog.life.kills++;
+      toast(m.b ? "Bạn đã hạ trùm!" : "Đã hạ một con sói.");
+      return true;
+    }
+    if (m.t === "bossdown") {
+      const d = toInt(m.d, 10, 30);
+      if (d === null || !BOSS_GEAR[d] || !s.l2) return true;
+      s.l2.boss = s.l2.boss || {};
+      if (s.l2.boss[d] === 2) return true;
+      s.l2.boss[d] = 2;
+      prog.embers = (prog.embers || 0) + 3;
+      const g = gearById(BOSS_GEAR[d]);
+      const isNew = grantGear(BOSS_GEAR[d], s.player.x * TILE, s.player.y * TILE - 30);
+      saveProg();
+      showDialog([["narr", "Cả nhóm đã hạ trùm! +3 🔥 Than Hồng."]].concat(isNew ? [["narr", "Nó để lại " + g.name + ". " + g.lore]] : []));
+      return true;
+    }
+    return false;
+  }
+  // Khách đánh sói: báo chủ phòng, hiệu ứng tại chỗ
+  function guestHitWolf(w) {
+    const s = state, p = s.player;
+    p.actionCD = s.inv.spear ? 0.45 : 0.6;
+    survUse(4, false);
+    toolWear("spear");
+    const d = (s.inv.spear ? 2 : 1) + huntBonus() + (typeof gearBonus === "function" ? gearBonus("atk") : 0);
+    mpPub({ t: "whit", i: w.id, d: Math.min(12, Math.max(1, Math.round(d))) });
+    w.flashT = 0.18;
+    hitFeel(w, d, w.boss ? 0.15 : 0.55);
+    Sound.play("hit");
+  }
+
+  // ===================== PHỤ KIỆN: phân biệt người chơi =====================
+  const ACCS = [
+    { id: "none", i: "", n: "Không" },
+    { id: "khan", i: "🧣", n: "Khăn đỏ" },
+    { id: "non", i: "👒", n: "Nón hoa" },
+    { id: "long", i: "🪶", n: "Lông chim" },
+    { id: "kinh", i: "🕶️", n: "Kính râm" },
+    { id: "hoa", i: "🌸", n: "Vòng hoa" },
+    { id: "sao", i: "⭐", n: "Huy hiệu" },
+    { id: "chuong", i: "🔔", n: "Chuông" }
+  ];
+  const ACC_STORE = "gl_acc";
+  let myAcc = "none";
+  try { const v = localStorage.getItem(ACC_STORE); if (ACCS.some(function (a) { return a.id === v; })) myAcc = v; } catch (e) { /* bỏ qua */ }
+  function accIcon(id) { const a = ACCS.find(function (x) { return x.id === id; }); return a ? a.i : ""; }
+  function validAcc(id) { return ACCS.some(function (a) { return a.id === id; }) ? id : "none"; }
+  function drawAcc(x, y, id) {
+    const ic = accIcon(id);
+    if (!ic) return;
+    ctx.save();
+    ctx.font = "13px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ic, x * TILE + 10, y * TILE - 16);
+    ctx.restore();
+  }
+  function buildAccList() {
+    const box = $("accList");
+    if (!box) return;
+    box.innerHTML = "";
+    for (const a of ACCS) {
+      const b = document.createElement("button");
+      b.className = "accChip" + (a.id === myAcc ? " on" : "");
+      b.textContent = (a.i ? a.i + " " : "") + a.n;
+      b.addEventListener("click", function () {
+        myAcc = a.id;
+        try { localStorage.setItem(ACC_STORE, myAcc); } catch (e) { /* bỏ qua */ }
+        buildAccList();
+      });
+      box.appendChild(b);
+    }
+  }
+
+  // ===================== BẢNG XẾP HẠNG NGÀY / TUẦN =====================
+  // Điểm gửi lên máy chủ phòng chơi (tin giữ lại, mỗi người một mục); GitHub Action gộp vào leaderboard.json.
+  const LB = {
+    TOPIC: MP.NS + "/lb/",
+    URLS: ["leaderboard.json", "https://raw.githubusercontent.com/thanhlecv-debug/giu-lua/main/leaderboard.json"],
+    KEY: "gl_lb_me",
+    PID: "gl_pid",
+    NAME: "gl_lbname"
+  };
+  function vnDate(ms) { return new Date((ms || Date.now()) + 7 * 3600 * 1000); }
+  function dayKeyVN(ms) { return vnDate(ms).toISOString().slice(0, 10); }
+  function weekKeyVN(ms) {
+    const d = vnDate(ms);
+    const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    const dow = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - dow);
+    const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil(((t - y0) / 86400000 + 1) / 7);
+    return t.getUTCFullYear() + "-W" + (wk < 10 ? "0" : "") + wk;
+  }
+  function lbPid() {
+    let id = "";
+    try { id = localStorage.getItem(LB.PID) || ""; } catch (e) { /* bỏ qua */ }
+    if (!/^[a-z0-9]{8,16}$/.test(id)) {
+      id = (Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6)).replace(/[^a-z0-9]/g, "").slice(0, 12);
+      if (id.length < 8) id += "a1b2c3d4";
+      try { localStorage.setItem(LB.PID, id); } catch (e) { /* bỏ qua */ }
+    }
+    return id;
+  }
+  function lbName() {
+    let n = "";
+    try { n = localStorage.getItem(LB.NAME) || ""; } catch (e) { /* bỏ qua */ }
+    if (!n && $("mpName")) n = $("mpName").value;
+    return mpClean(n, "Người chơi " + lbPid().slice(0, 3).toUpperCase());
+  }
+  // Ghi điểm khi hết ván: giữ điểm cao nhất của ngày và của tuần
+  function lbRecord(win) {
+    const s = state;
+    if (!s || KID) return null;
+    const score = scoreOf(win);
+    const days = win ? TOTAL_DAYS : dayInfo(s.time).day;
+    const e = { n: lbName(), c: s.char, a: myAcc, m: s.mapId, l2: s.l2 ? 1 : 0, d: days, s: score, w: win ? 1 : 0, mp: mp ? 1 : 0, t: Date.now() };
+    let me = {};
+    try { me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; } catch (err) { me = {}; }
+    const dk = dayKeyVN(), wk = weekKeyVN();
+    if (!me.day || me.day.k !== dk || me.day.s < score) me.day = Object.assign({ k: dk }, e);
+    if (!me.week || me.week.k !== wk || me.week.s < score) me.week = Object.assign({ k: wk }, e);
+    me.day.n = me.week.n = e.n; me.day.a = me.week.a = e.a;
+    try { localStorage.setItem(LB.KEY, JSON.stringify(me)); } catch (err) { /* bỏ qua */ }
+    lbPublish(me);
+    return e;
+  }
+  function lbPublish(me) {
+    if (typeof WebSocket === "undefined") return;
+    const payload = JSON.stringify({ v: 1, id: lbPid(), day: me.day, week: me.week });
+    mpConnect(function (client) {
+      client.publish(LB.TOPIC + lbPid(), payload, { qos: 0, retain: true });
+      setTimeout(function () { try { client.end(true); } catch (e) { /* bỏ qua */ } }, 800);
+    }, function () { /* không có mạng: điểm vẫn giữ trong máy, lần sau gửi lại */ });
+  }
+  let lbData = null, lbTab = "day";
+  function lbFetch(done) {
+    let i = 0;
+    const next = function () {
+      if (i >= LB.URLS.length) { done(null); return; }
+      const u = LB.URLS[i++];
+      if (!/^https?:/.test(location.protocol) && !/^https:/.test(u)) { next(); return; }
+      fetch(u + (u.indexOf("?") < 0 ? "?t=" : "&t=") + Math.floor(Date.now() / 60000), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) { if (j && typeof j === "object") done(j); else next(); })
+        .catch(next);
+    };
+    next();
+  }
+  function openLb() {
+    $("lbModal").classList.remove("hidden");
+    const nm = $("lbName");
+    nm.value = lbName();
+    renderLb();
+    $("lbList").textContent = "Đang tải bảng xếp hạng…";
+    lbFetch(function (j) { lbData = j; renderLb(); });
+  }
+  function renderLb() {
+    const box = $("lbList");
+    document.querySelectorAll(".lbTab").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === lbTab); });
+    let me = {};
+    try { me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; } catch (e) { me = {}; }
+    const key = lbTab === "day" ? dayKeyVN() : weekKeyVN();
+    const mine = me[lbTab] && me[lbTab].k === key ? me[lbTab] : null;
+    $("lbMe").textContent = mine ? "Điểm cao nhất của bạn " + (lbTab === "day" ? "hôm nay" : "tuần này") + ": " + mine.s + " (" + mapById(mine.m).name + ", " + mine.d + " ngày)" : "Bạn chưa có điểm " + (lbTab === "day" ? "hôm nay" : "tuần này") + ". Chơi hết một ván để lên bảng.";
+    if (!lbData) { if (box.textContent.indexOf("Đang tải") < 0) box.textContent = "Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online."; return; }
+    const tb = lbData[lbTab] || {};
+    const rows = tb.k === key && Array.isArray(tb.list) ? tb.list : [];
+    let last = "";
+    if (lbData.at) { const d = vnDate(Date.parse(lbData.at) || 0); last = " · lần cuối " + d.toISOString().slice(11, 16); }
+    $("lbWhen").textContent = (lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) + "/" + key.slice(0, 4) : "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4)) + " · giờ Việt Nam · cập nhật khoảng 15 phút một lần" + last;
+    box.innerHTML = "";
+    if (!rows.length) { box.textContent = "Chưa có ai trên bảng. Hãy là người đầu tiên!"; return; }
+    rows.slice(0, 50).forEach(function (e, i) {
+      const row = document.createElement("div");
+      row.className = "lbRow" + (e.id === lbPid() ? " me" : "");
+      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+      const ch = CHAR_CARD[validChar(e.c)] || { icon: "🙂" };
+      const rank = document.createElement("span"); rank.className = "lbRank"; rank.textContent = medal;
+      const who = document.createElement("span"); who.className = "lbWho";
+      const b = document.createElement("b"); b.textContent = ch.icon + accIcon(validAcc(e.a)) + " " + mpClean(e.n, "Người chơi");
+      const sm = document.createElement("small"); sm.textContent = charById(validChar(e.c)).name + " · " + mapById(e.m).name + (e.l2 ? " · Cấp 2" : "") + " · " + (toInt(e.d, 0, 99) || 0) + " ngày" + (e.w ? " · thắng" : "");
+      who.appendChild(b); who.appendChild(sm);
+      const sc = document.createElement("span"); sc.className = "lbScore"; sc.textContent = String(toInt(e.s, 0, 1e7) || 0);
+      row.appendChild(rank); row.appendChild(who); row.appendChild(sc);
+      box.appendChild(row);
+    });
+  }
   function mpPub(obj) {
     const m = mp;
     if (!m || !m.client || !m.client.connected) return;
@@ -7251,8 +7782,9 @@ body.kid .tb[data-act="bag"] { display: none; }
     m.joined = true;
     m.hostId = m.id;
     m.mapId = $("mapSelect").value;
+    m.l2 = !!(L2 && prog.cleared && prog.cleared[m.mapId]);
     m.roster = {};
-    m.roster[m.id] = { n: m.name, c: selectedChar, seen: nowS() };
+    m.roster[m.id] = { n: m.name, c: selectedChar, q: myAcc, seen: nowS() };
     m.rosterT = 1.5;
     m.hbT = 0;
     lastMp = { host: true, code: m.code };
@@ -7265,9 +7797,10 @@ body.kid .tb[data-act="bag"] { display: none; }
   function mpBroadcastRoster() {
     const m = mp;
     m.rosterList = Object.keys(m.roster).map(function (id) {
-      return { i: id, n: m.roster[id].n, c: m.roster[id].c };
+      return { i: id, n: m.roster[id].n, c: m.roster[id].c, q: m.roster[id].q || "none" };
     });
-    mpPub({ t: "roster", list: m.rosterList });
+    m.roomMap = m.mapId; m.roomL2 = m.l2;
+    mpPub({ t: "roster", list: m.rosterList, map: m.mapId, l2: m.l2 ? 1 : 0 });
     renderLobby();
   }
 
@@ -7285,9 +7818,11 @@ body.kid .tb[data-act="bag"] { display: none; }
       }
       const name = mpClean(m.n, "Khách");
       const ch = validChar(m.c);
-      const changed = e.n !== name || e.c !== ch;
+      const acc = validAcc(m.q);
+      const changed = e.n !== name || e.c !== ch || e.q !== acc;
       e.n = name;
       e.c = ch;
+      e.q = acc;
       e.seen = nowS();
       if (added || changed) mpBroadcastRoster();
       return;
@@ -7316,7 +7851,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     me.hbT -= dt;
     if (me.hbT <= 0) {
       me.hbT = 2;
-      mpPub({ t: "hb", n: me.name, c: selectedChar });
+      mpPub({ t: "hb", n: me.name, c: selectedChar, q: myAcc });
     }
     if (now - me.lastRx > MP.HOST_TIMEOUT) mpFail("Mất kết nối với chủ phòng.");
   }
@@ -7328,11 +7863,14 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (ids.length < 2) { toast("Cần ít nhất 2 người để bắt đầu."); return; }
     const mapId = m.mapId || $("mapSelect").value;
     const seed = Math.floor(Math.random() * 1e9) + 1;
-    applyMode(false);
+    applyMode(!!m.l2);
     setMap(mapId);
     state = newState(seed, mapId, selectedChar, null);
     state.builds = [];
     state.chest = makeChest();
+    state.l2 = m.l2 ? { boss: {}, wave: {}, told: {}, shrines: [] } : null;
+    setupL2();
+    survInit(state);
     refreshFires();
     seedAnimals();
     const now = nowS();
@@ -7341,13 +7879,15 @@ body.kid .tb[data-act="bag"] { display: none; }
       const r = newRemote(id);
       r.name = m.roster[id].n;
       r.char = m.roster[id].c;
+      r.acc = m.roster[id].q || "none";
       r.seen = now;
       state.remotes[id] = r;
     }
     m.started = true;
     m.snapT = 0;
     m.syncT = MP.SYNC_DT;
-    mpPub(Object.assign({ t: "start", seed: seed, map: mapId, g: state.grid.map(packCell) }, mpSnapshot()));
+    mpPub(Object.assign({ t: "start", seed: seed, map: mapId, g: state.grid.map(packCell), l2: m.l2 ? 1 : 0,
+      sh: state.l2 ? state.l2.shrines.map(function (o) { return [o.x, o.y, o.gear]; }) : null }, mpSnapshot()));
     SMFX.clear();
     showScreen("play");
     toast("Trận bắt đầu với " + ids.length + " người!");
@@ -7369,10 +7909,10 @@ body.kid .tb[data-act="bag"] { display: none; }
       const row = document.createElement("div");
       row.className = "lobbyRow";
       const name = mpClean(p.n, "Khách");
-      row.textContent = (p.i === m.hostId ? "👑 " : "") + name + (p.i === m.id ? " (bạn)" : "") + " · " + charById(validChar(p.c)).name;
+      row.textContent = (p.i === m.hostId ? "👑 " : "") + ((CHAR_CARD[validChar(p.c)] || {}).icon || "") + accIcon(validAcc(p.q)) + " " + name + (p.i === m.id ? " (bạn)" : "") + " · " + charById(validChar(p.c)).name;
       box.appendChild(row);
     }
-    $("lobbyCount").textContent = list.length + "/" + MP.MAX_PLAYERS + " người";
+    $("lobbyCount").textContent = list.length + "/" + MP.MAX_PLAYERS + " người" + (m.roomMap ? " · " + mapById(m.roomMap).name + (m.roomL2 ? " · Cấp 2 (30 ngày)" : " · Cấp 1 (7 ngày)") : "");
     $("btnStartRoom").classList.toggle("hidden", !m.isHost);
     $("btnStartRoom").disabled = list.length < 2;
     $("lobbyHint").textContent = m.isHost
@@ -7402,7 +7942,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         m.hbT = 0;
         m.rosterList = [];
         m.joinTries = 1;
-        mpPub({ t: "join", n: m.name, c: selectedChar });
+        mpPub({ t: "join", n: m.name, c: selectedChar, q: myAcc });
         m.joinTimer = setInterval(function () {
           if (mp !== m || m.joined) { clearInterval(m.joinTimer); return; }
           if (m.joinTries >= 10) {
@@ -7411,7 +7951,7 @@ body.kid .tb[data-act="bag"] { display: none; }
             return;
           }
           m.joinTries++;
-          mpPub({ t: "join", n: m.name, c: selectedChar });
+          mpPub({ t: "join", n: m.name, c: selectedChar, q: myAcc });
         }, 1000);
       });
     }, mpSetStatus);
@@ -7457,6 +7997,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   function mpHostRecv(m) {
     const s = state;
     if (!mp.started || !s) { mpLobbyRecv(m); return; }
+    if (mpHostExtra(m)) return;
     switch (m.t) {
       case "join":
         // Trận đã bắt đầu: không nhận thêm người
@@ -7487,6 +8028,8 @@ body.kid .tb[data-act="bag"] { display: none; }
         r.moving = !!m.mv;
         r.axe = !!m.a;
         r.spear = !!m.s;
+        r.acc = validAcc(m.q);
+        r.z = !!m.z;
         r.seen = nowS();
         return;
       }
@@ -7541,6 +8084,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         me.lastRx = nowS();
         me.hbT = 0;
         me.rosterList = m.list;
+        if (typeof m.map === "string" && mapById(m.map).id === m.map) { me.roomMap = m.map; me.roomL2 = !!m.l2; }
         clearInterval(me.joinTimer);
         showLobby();
         toast("Đã vào phòng " + me.code + ". Chờ chủ phòng bắt đầu.");
@@ -7555,9 +8099,14 @@ body.kid .tb[data-act="bag"] { display: none; }
     // Các tin còn lại chỉ nhận từ chủ phòng
     if (m.f !== me.hostId) return;
     me.lastRx = nowS();
+    if (me.started && mpGuestExtra(m)) return;
     switch (m.t) {
       case "roster":
-        if (Array.isArray(m.list) && !me.started) { me.rosterList = m.list; renderLobby(); }
+        if (Array.isArray(m.list) && !me.started) {
+          me.rosterList = m.list;
+          if (typeof m.map === "string" && mapById(m.map).id === m.map) { me.roomMap = m.map; me.roomL2 = !!m.l2; }
+          renderLobby();
+        }
         return;
       case "start":
         if (!me.started) mpApplyStart(m);
@@ -7567,6 +8116,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         return;
       case "sync":
         if (Array.isArray(m.g)) mpApplyGrid(m.g);
+        if (m.st) applyStores(m.st);
         return;
       case "hurt": {
         const a = num(m.a);
@@ -7626,18 +8176,28 @@ body.kid .tb[data-act="bag"] { display: none; }
     const me = mp;
     if (typeof w.map !== "string") return;
     const map = mapById(w.map);
-    if (map.id !== w.map || !Array.isArray(w.g) || w.g.length !== map.w * map.h) return;
+    if (map.id !== w.map || !Array.isArray(w.g)) return;
     const grid = [];
     for (const v of w.g) {
       const c = unpackCell(v);
       if (!c) return;
       grid.push(c);
     }
-    applyMode(false);
+    applyMode(!!w.l2);
     setMap(map.id);
+    if (grid.length !== MAP_W * MAP_H) { applyMode(false); setMap(map.id); return; }
     state = newState(toInt(w.seed, 1, 2e9) || 1, map.id, selectedChar, grid);
     state.builds = scanBuilds();
     state.chest = makeChest();
+    state.l2 = w.l2 ? { boss: {}, wave: {}, told: {}, shrines: [] } : null;
+    if (state.l2 && Array.isArray(w.sh)) {
+      for (const o of w.sh.slice(0, 3)) {
+        const x = toInt(o && o[0], 0, MAP_W - 1), y = toInt(o && o[1], 0, MAP_H - 1);
+        if (x === null || y === null || !gearById(o[2])) continue;
+        state.l2.shrines.push({ x: x, y: y, used: false, gear: o[2] });
+      }
+    }
+    survInit(state);
     refreshFires();
     applyWorldSnap(w);
     me.started = true;
@@ -7656,6 +8216,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     for (const v of arr) {
       const c = unpackCell(v);
       if (!c) return;
+      const o = s.grid[out.length];
+      if (o && o.store && o.t === T.BUILD && c.t === T.BUILD && o.kind === c.kind) c.store = o.store;
       out.push(c);
     }
     s.grid = out;
@@ -7669,6 +8231,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const cell = unpackCell(v);
     if (i === null || !cell) return;
     const old = s.grid[i];
+    if (old && old.store && old.t === T.BUILD && cell.t === T.BUILD && old.kind === cell.kind) cell.store = old.store;
     s.grid[i] = cell;
     if (old.t === T.BUILD || cell.t === T.BUILD) s.builds = scanBuilds();
   }
@@ -7684,10 +8247,10 @@ body.kid .tb[data-act="bag"] { display: none; }
   function mpSnapshot() {
     const s = state;
     const p = s.player;
-    const pl = [{ i: mp.id, n: mp.name, c: s.char, x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), m: p.moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0 }];
+    const pl = [{ i: mp.id, n: mp.name, c: s.char, x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), m: p.moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0 }];
     for (const id in s.remotes) {
       const r = s.remotes[id];
-      pl.push({ i: id, n: r.name, c: r.char, x: r2(r.tx), y: r2(r.ty), fx: r2(r.fx), fy: r2(r.fy), m: r.moving ? 1 : 0, a: r.axe ? 1 : 0, s: r.spear ? 1 : 0 });
+      pl.push({ i: id, n: r.name, c: r.char, x: r2(r.tx), y: r2(r.ty), fx: r2(r.fx), fy: r2(r.fy), m: r.moving ? 1 : 0, a: r.axe ? 1 : 0, s: r.spear ? 1 : 0, q: r.acc || "none", z: r.z ? 1 : 0 });
     }
     return {
       T: r2(s.time), k: s.weather.kind, kt: Math.round(s.weather.t),
@@ -7753,6 +8316,16 @@ body.kid .tb[data-act="bag"] { display: none; }
       w.ty = y;
       w.fx = num(d.fx) || 0;
       w.fy = num(d.fy) || 1;
+      const hp = toInt(d.h, 0, 999);
+      if (hp !== null) w.hp = hp;
+      if (d.b) {
+        w.boss = true; w.l2 = true;
+        w.tier = toInt(d.tr, 1, 3) || 1;
+        w.big = 1.6 + w.tier * 0.2;
+        w.name = mpClean(d.nm, "Trùm");
+        w.maxHp = toInt(d.mh, 1, 999) || w.maxHp || w.hp;
+        w.tint = (L2_TALES[state.mapId] || {}).tint || null;
+      }
       out.push(w);
     }
     return out;
@@ -7781,6 +8354,8 @@ body.kid .tb[data-act="bag"] { display: none; }
       r.moving = !!d.m;
       r.axe = !!d.a;
       r.spear = !!d.s;
+      r.acc = validAcc(d.q);
+      r.z = !!d.z;
       keep[d.i] = true;
     }
     for (const id in s.remotes) {
@@ -7833,7 +8408,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         m.syncT -= dt;
         if (m.syncT <= 0) {
           m.syncT = MP.SYNC_DT;
-          mpPub({ t: "sync", g: s.grid.map(packCell) });
+          mpPub({ t: "sync", g: s.grid.map(packCell), st: packStores() });
         }
       }
       return true;
@@ -7849,10 +8424,12 @@ body.kid .tb[data-act="bag"] { display: none; }
       m.posT = MP.POS_DT;
       const p = s.player;
       const moving = p.moving || p.dodgeT > 0;
-      if (moving || moving !== m.wasMoving || now - m.lastPos > 1) {
+      const zz = !!(s.sv && s.sv.sleep);
+      if (moving || moving !== m.wasMoving || zz !== !!m.wasZ || now - m.lastPos > 1) {
+        m.wasZ = zz;
         m.lastPos = now;
         m.wasMoving = moving;
-        mpPub({ t: "pos", x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), mv: moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0 });
+        mpPub({ t: "pos", x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), mv: moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0 });
       }
     }
     return true;
@@ -7990,6 +8567,41 @@ body.kid .tb[data-act="bag"] { display: none; }
       $("touch").classList.toggle("hidden", !(screen === "play" && joyOn()));
     });
     bindButton("btnStartRoom", mpStartGame);
+    bindButton("btnShareRoom", function () {
+      const m = mp;
+      if (!m) return;
+      const web = /^https?:$/.test(location.protocol);
+      const link = web ? location.origin + location.pathname + "?room=" + m.code : "";
+      const text = "Vào chơi Giữ Lửa cùng mình! Mã phòng: " + m.code + (link ? "\n" + link : "");
+      if (navigator.share && web) { navigator.share({ title: "Giữ Lửa", text: text, url: link }).catch(function () { /* bỏ qua */ }); return; }
+      const done = function () { toast(link ? "Đã chép link mời. Gửi cho bạn bè qua Zalo, Messenger…" : "Đã chép mã phòng " + m.code + "."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link || m.code).then(done, function () { toast("Mã phòng: " + m.code); });
+      else toast("Mã phòng: " + m.code);
+    });
+    bindButton("btnLb", openLb);
+    bindButton("btnLbEnd", openLb);
+    bindButton("btnLbClose", function () { $("lbModal").classList.add("hidden"); });
+    document.querySelectorAll(".lbTab").forEach(function (b) {
+      b.addEventListener("click", function () { lbTab = b.getAttribute("data-tab") === "week" ? "week" : "day"; renderLb(); });
+    });
+    $("lbName").addEventListener("input", function () {
+      const v = mpClean($("lbName").value, "");
+      try { localStorage.setItem(LB.NAME, v); } catch (e) { /* bỏ qua */ }
+      if (v && !$("mpName").value) $("mpName").value = v;
+    });
+    $("mpName").addEventListener("input", function () {
+      const v = mpClean($("mpName").value, "");
+      if (v) try { localStorage.setItem(LB.NAME, v); } catch (e) { /* bỏ qua */ }
+    });
+    try { const nm = localStorage.getItem(LB.NAME); if (nm && !$("mpName").value) $("mpName").value = mpClean(nm, ""); } catch (e) { /* bỏ qua */ }
+    buildAccList();
+    // Link mời ?room=12345: điền sẵn mã, đưa nút vào phòng lên trước
+    const rq = /[?&]room=(\d{4,5})\b/.exec(location.search);
+    if (rq) {
+      $("roomCode").value = rq[1];
+      mpSetStatus("Bạn được mời vào phòng " + rq[1] + ". Chọn nhân vật rồi bấm 🔑 Nhập mã phòng.");
+      setTimeout(function () { try { $("btnJoin").scrollIntoView({ block: "center" }); } catch (e) { /* bỏ qua */ } }, 300);
+    }
     bindButton("btnLeaveLobby", function () {
       mpLeave();
       showScreen("start");
@@ -8599,7 +9211,9 @@ body.kid .tb[data-act="bag"] { display: none; }
   if (/[?&]dev\b/.test(location.search)) window.__GL = { get s() { return state; }, spawnWolf: spawnWolf, spawnAnimal: typeof spawnAnimal === "function" ? spawnAnimal : null, setKid: setKid, T: T, ANIMALS: ANIMALS, get prog() { return prog; }, refreshModeUI: refreshModeUI, buildMapList: buildMapList, dayInfo: dayInfo, saveSlot: typeof saveToSlot === "function" ? saveToSlot : null, get L2() { return L2; }, get W() { return MAP_W; }, get TD() { return TOTAL_DAYS; }, get DL() { return DAY_LENGTH; },
     survSleep: survSleep, survWake: survWake, openStash: openStash, openBag: openBag, closeStash: closeStash, bagCap: bagCap, slotsOf: slotsOf,
     placeAt: placeAt, doEat: doEat, survAct: survAct, mapOpen: mapOpen, startNewGame: startNewGame, showMapCard: showMapCard, endGame: endGame,
-    get stashAt() { return stashAt; }, get KID() { return KID; }, serialize: serialize, deserialize: deserialize, get dbg() { return { screen: screen, paused: gamePaused(), hitStop: hitStop, guest: isGuest() }; } };
+    get stashAt() { return stashAt; }, get KID() { return KID; }, serialize: serialize, deserialize: deserialize, get dbg() { return { screen: screen, paused: gamePaused(), hitStop: hitStop, guest: isGuest() }; },
+    get mp() { return mp; }, stashMove: stashMove, stashTarget: stashTarget, guestHitWolf: guestHitWolf, attackWolf: attackWolf, lbRecord: lbRecord, dayKeyVN: dayKeyVN, weekKeyVN: weekKeyVN,
+    lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss };
   requestAnimationFrame(frame);
 })();
 
