@@ -3,10 +3,12 @@
 // Không cần khóa bí mật: chỉ đọc tin công khai (giữ lại) trên máy chủ phòng chơi.
 // Phần lõi giữa hai dấu "LÕI" được sinh từ parts/lbcore.js, giống hệt mã trong game.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const NS = "sm7d-k2v9q4";
 const BROKERS = (process.env.BROKER ? [process.env.BROKER] : ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"]);
 const OUT = process.env.OUT || "leaderboard.json";
+const CH_OUT = process.env.CH_OUT || "chars.json";
 const LISTEN_MS = +(process.env.LISTEN_MS || 6000);
 
 function vnDate(ms) { return new Date(ms + 7 * 3600 * 1000); }
@@ -50,7 +52,7 @@ function lbcEntry(id, e, key) {
   if (lbcInt(e.lv, 1, 999)) o.lv = e.lv;
   if (lbcWord(e.bd)) o.bd = lbcWord(e.bd);
   if (e.df === "h" || e.df === "x") o.df = e.df;
-  if (typeof e.lk === "string" && /^[0-9a-z]{8}$/.test(e.lk)) o.lk = e.lk;
+  if (typeof e.lk === "string" && /^[0-9a-z]{8,14}$/.test(e.lk)) o.lk = e.lk;
   return o;
 }
 // old: bảng cũ (leaderboard.json); msgs: [{id, day, week, ch}]; likes: [{id, wk, to, ku}]; rates: [{id, st, c, n, t}]
@@ -105,6 +107,32 @@ function lbcMerge(old, msgs, likes, rates, now, liveMark) {
 }
 // ===== HẾT LÕI =====
 export { lbcMerge, lbcEntry, lbcText };
+
+// ----- Nhân vật tự tạo: dữ liệu đã mã hoá bằng khoá suy từ tên đầy đủ (tên kèm 4 số). -----
+// Máy chủ chỉ giữ bản mã. Người tạo đầu tiên giữ chỗ; chỉ ai biết tên đầy đủ (gửi kèm "au") mới ghi đè được.
+const CH_MAX = 20000;
+function chSha(s) { return createHash("sha256").update(s).digest("hex"); }
+export function charMerge(old, msgs) {
+  const c = Object.assign({}, old && old.c && typeof old.c === "object" ? old.c : {});
+  for (const m of msgs || []) {
+    if (!m || m.v !== 1 || !/^[0-9a-f]{16}$/.test(m.id || "")) continue;
+    if (typeof m.iv !== "string" || !/^[A-Za-z0-9+/=]{12,24}$/.test(m.iv)) continue;
+    if (typeof m.ct !== "string" || !/^[A-Za-z0-9+/=]{24,900}$/.test(m.ct)) continue;
+    if (typeof m.au !== "string" || !/^[0-9a-f]{64}$/.test(m.au)) continue;
+    const t = Number.isInteger(m.t) && m.t > 0 && m.t < 4e12 ? m.t : 0;
+    const h = chSha(m.au).slice(0, 32);
+    const prev = c[m.id];
+    if (prev && prev.h !== h) continue;
+    if (prev && prev.t >= t) continue;
+    c[m.id] = { iv: m.iv, ct: m.ct, h: h, t: t };
+  }
+  const ids = Object.keys(c);
+  if (ids.length > CH_MAX) {
+    ids.sort(function (a, b) { return c[b].t - c[a].t; });
+    for (const id of ids.slice(CH_MAX)) delete c[id];
+  }
+  return { v: 1, c: c };
+}
 // Giữ tên cũ cho mã kiểm thử trước đây
 export const cleanEntry = lbcEntry;
 export function merge(old, msgs, now) { return lbcMerge(old, msgs, [], [], now, false); }
@@ -112,7 +140,7 @@ export function merge(old, msgs, now) { return lbcMerge(old, msgs, [], [], now, 
 function listen(url) {
   return new Promise((resolve) => {
     const M = miniMqtt();
-    const got = { lb: [], like: [], rate: [] };
+    const got = { lb: [], like: [], rate: [], char: [] };
     const c = M.connect(url, { clientId: "lb-" + Math.random().toString(36).slice(2, 10), keepalive: 30 });
     let done = false;
     const finish = (ok) => { if (done) return; done = true; c.end(true); resolve(ok ? got : null); };
@@ -120,10 +148,20 @@ function listen(url) {
     c.on("error", () => finish(false));
     c.once("connect", () => {
       clearTimeout(fail);
-      for (const k of ["lb", "like", "rate"]) c.subscribe(NS + "/" + k + "/+", { qos: 0 }, () => {});
+      for (const k of ["lb", "like", "rate", "char"]) c.subscribe(NS + "/" + k + "/+", { qos: 0 }, () => {});
       setTimeout(() => finish(true), LISTEN_MS);
     });
     c.on("message", (topic, payload) => {
+      const cm = /^[^/]+\/char\/([0-9a-f]{16})$/.exec(topic);
+      if (cm) {
+        try {
+          const txt = typeof payload === "string" ? payload : new TextDecoder().decode(payload);
+          if (txt.length > 2000) return;
+          const j = JSON.parse(txt);
+          if (j && j.id === cm[1]) got.char.push(j);
+        } catch (e) { /* bỏ qua */ }
+        return;
+      }
       const m = /^[^/]+\/(lb|like|rate)\/([a-z0-9]{8,16})$/.exec(topic);
       if (!m) return;
       try {
@@ -150,6 +188,12 @@ async function main() {
   const same = pick(old) === pick(next);
   console.log("Nhận " + got.lb.length + " điểm, " + got.like.length + " tim, " + got.rate.length + " phiếu · hôm nay " + next.day.list.length + " · tuần " + next.week.list.length + " · thử thách " + next.ch.list.length + (same ? " · không đổi" : ""));
   if (!same) writeFileSync(OUT, JSON.stringify(next) + "\n");
+  let oldC = null;
+  try { if (existsSync(CH_OUT)) oldC = JSON.parse(readFileSync(CH_OUT, "utf8")); } catch (e) { oldC = null; }
+  const nextC = charMerge(oldC, got.char);
+  const sameC = JSON.stringify(oldC) === JSON.stringify(nextC);
+  console.log("Nhân vật: nhận " + got.char.length + " · tổng " + Object.keys(nextC.c).length + (sameC ? " · không đổi" : ""));
+  if (!sameC) writeFileSync(CH_OUT, JSON.stringify(nextC) + "\n");
 }
 if (import.meta.url === "file://" + process.argv[1]) main();
 

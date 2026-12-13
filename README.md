@@ -10,6 +10,8 @@ Trò chơi sinh tồn nhẹ nhàng chạy ngay trên trình duyệt, chơi đư�
 ## Mục tiêu
 Sống sót đủ số ngày của vùng đã chọn (7 ngày ở Cấp 1). Thắng bản 7 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 30 ngày, bản đồ rộng hơn, đổi mùa và có trùm vào đêm 10, 20, 30. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
 
+Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 4, Cấp 2 sớm nhất ngày 15), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
+
 ## Thời lượng
 - Cấp 1 (7 ngày): khoảng 5 phút. Cấp 2 (30 ngày): khoảng 10 phút. 🎯 Thử thách hôm nay: khoảng 3 phút. Thời lượng ghi ngay trên nút.
 - Ngủ ban đêm thì thời gian trôi nhanh, nên ván thật thường ngắn hơn.
@@ -24,7 +26,9 @@ Sống sót đủ số ngày của vùng đã chọn (7 ngày ở Cấp 1). Th�
 ## Nhân vật và kỹ năng
 - 12 nhân vật, mỗi người có tính cách, câu nói riêng, một kỹ năng chủ động (nút tròn trên màn hình hoặc phím `F`, có thời gian hồi) và một kỹ năng bị động, kèm điểm mạnh, điểm yếu và vai trò khi chơi chung (Hậu cần, Chữa trị, Thợ săn, Trinh sát, Thợ xây).
 - Mới: 📡 **Khang, kỹ sư đo đạc** (đo GNSS, cắm mốc cho cả đội, thấy thú dữ trên bản đồ), **Khôi, học sinh** (chạy nước rút, ít mất sức), **Lan, học sinh** (khéo tay, chế tạo tiết kiệm, dễ thuần thú), **Minh, sinh viên** (băng bó, học nhanh, gợi ý nguồn nước).
-- ✨ **Tự tạo nhân vật**: chọn dáng, màu da, kiểu và màu tóc, áo, phụ kiện, tên, cùng một kỹ năng chủ động và một bị động. Nhân vật tự tạo hiện trong phòng chơi chung và trên bảng xếp hạng.
+- ✨ **Tự tạo nhân vật**: thẻ của bạn luôn đứng đầu danh sách, viền vàng, nổi hơn nhân vật có sẵn. Màn tạo mở toàn màn hình, xem trước ở 4 hướng. Chọn dáng, màu da, kiểu và màu tóc, màu mắt, gương mặt, áo, quần, giày, mũ, thứ trên đầu (vương miện, tai mèo, tai thỏ…), phụ kiện, thứ sau lưng (áo choàng, đôi cánh, đàn…), hào quang, cùng một kỹ năng chủ động và một bị động. Lưu được tới 8 nhân vật trên một máy.
+- 🔑 **Tên đầy đủ là khoá**: khi lưu, tên được gắn thêm 4 số, ví dụ `Lan #4821`. Ghi lại tên này; ở máy khác gõ đúng tên đó vào ô **📥 Lấy nhân vật** để lấy nhân vật về. Nhân vật được mã hoá bằng chính tên đầy đủ rồi lưu trong `chars.json` trên GitHub (GitHub Action gộp khoảng 5 phút một lần).
+- 📤 **Chia sẻ tạo hình**: gửi cho bạn một link hoặc mã `GL-…`. Người nhận chỉ chép được kiểu dáng để tạo nhân vật của riêng họ, không lấy được nhân vật của bạn.
 - Nhân vật vẽ kiểu chibi (đầu to, mắt long lanh, má hồng, có cử động và biểu cảm), tự thiết kế, không dùng hình có bản quyền.
 
 ## Năm chỉ số cần giữ
@@ -50,8 +54,11 @@ Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống
 - Điện thoại: cần gạt bên trái để đi, các nút bên phải: Làm việc, Ăn, Né, Làm (chế tạo), Ngủ, Túi.
 - Bàn phím: WASD hoặc mũi tên để đi, `E` làm việc, `Q` ăn, `Space` né, `C` chế tạo, `Z` ngủ, `B` túi đồ.
 
-## Chế độ bé
-Chỉ hiện đói và thể lực, túi không giới hạn, đồ ăn không hỏng, không thua.
+## Chế độ bé (cả khi chưa biết chữ)
+- Chỉ hiện đói và thể lực, túi không giới hạn, đồ ăn không hỏng, không thua, không ghi điểm.
+- Bàn tay 👆 nhún nhảy chỉ vào chỗ cần đến (bụi quả, cây, đá, bờ nước, lửa trại); chỗ ở xa thì có mũi tên lớn ở mép màn hình.
+- Nút cần bấm (✋ hoặc 🍖) sáng vàng và nháy. Viền màn hình xanh khi làm đúng, đỏ khi bị đau hoặc sói tới gần.
+- Game đọc to lời nhắc bằng giọng của máy (tiếng Việt hoặc tiếng Anh). Nút 🔊 bên trái để nghe lại.
 
 ## Chơi chung (2–4 người)
 - Người tạo bấm **🏠 Tạo phòng**, rồi bấm **📤 Gửi link mời bạn** để gửi link có sẵn mã phòng qua Zalo, Messenger. Bạn bè mở link, chọn nhân vật, bấm **🔑 Nhập mã phòng**. Cũng có thể đọc mã 5 số cho nhau.
@@ -71,7 +78,7 @@ Chỉ hiện đói và thể lực, túi không giới hạn, đồ ăn không h
 - **✨ Rương bí ẩn**: có ngày xuất hiện một rương phát sáng gần trại (đánh dấu sao trên bản đồ nhỏ).
 
 ## Ngày và đêm
-- Khoảng 18 giây trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
+- Trong khoảng một phần ba cuối ban ngày (6 đến 15 giây tuỳ độ dài ngày) trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
 - Sói đông dần theo ngày, từ ngày 3 có bầy nhỏ, từ ngày 2 có sói lang thang ban ngày ở vùng xa trại. Ngày 1 giữ nhẹ cho người mới.
 
 ## Điểm và xếp loại
@@ -92,9 +99,19 @@ Nhạc nền tự sáng tác bằng Web Audio (không dùng nhạc có bản quy
 - Chơi chung và bảng xếp hạng dùng máy chủ MQTT công cộng miễn phí: có lúc chậm hoặc mất kết nối, tin nhắn không mã hoá đầu cuối.
 - Chuyển giọng nói thành chữ dùng dịch vụ nhận dạng của trình duyệt (Google hoặc Apple xử lý), không có trên mọi trình duyệt.
 - Tiến trình, huy hiệu, quà ngày lưu trong trình duyệt; xoá dữ liệu trình duyệt là mất.
-- Bản tiếng Anh, chế độ cho trẻ chưa biết chữ, thú chibi và bản đồ nhiều cảnh hơn đang làm ở đợt sau.
+- Khoá nhân vật bằng tên đầy đủ chỉ để tránh nhầm, không phải bảo mật mạnh: kho và game công khai, ai biết tên đầy đủ (kể cả đoán được 4 số) đều lấy được và lưu đè được nhân vật đó. Đừng đặt tên bằng thông tin cá nhân.
+- Nhân vật vừa lưu có thể cần vài phút mới lấy được ở máy khác (chờ GitHub Action gộp). Nếu máy chủ trung gian còn giữ thì lấy được ngay.
+- Giọng đọc của chế độ bé dùng giọng có sẵn trong máy; máy không có giọng tiếng Việt thì có thể đọc sai dấu hoặc im lặng.
+- Ngôn ngữ: game tự chọn theo trình duyệt, đổi bằng nút 🇻🇳 / 🇬🇧 ở màn hình đầu. Tên người chơi không được dịch.
 
 Xem thêm: [So sánh với các game sinh tồn khác](docs/so-sanh.md).
 
 ## English (short)
-**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file). Survive 7 days (Level 2: 30 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10, daily challenge: about 3). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn. 12 chibi characters with active and passive skills, plus a character creator. Daily challenge, daily gifts, badges, live leaderboard (day/week/challenge), likes and star ratings. No ads, no purchases. Online: https://thanhlecv-debug.github.io/giu-lua/ . A full English interface is coming in the next update.
+**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 7 days (Level 2: 30 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
+
+- **Characters**: 12 chibi characters with active and passive skills, plus a creator with many options (eyes, face, shoes, hats, wings, capes, auras…). Your own characters come first in the list. When saved, a name gets 4 digits (e.g. `Lan #4821`); type that full name on another device to load it. **Share look** sends a link or `GL-…` code that only copies the look.
+- **Kid mode** works without reading: a bouncing hand points where to go, the button to press glows, prompts are read aloud (🔊 to hear again), and there is no losing.
+- Daily challenge, daily gifts, badges, live leaderboard (day/week/challenge), likes and star ratings. No ads, no purchases.
+- Known limits: the character lock is only there to avoid mix-ups, not strong security (the repo is public; anyone who knows a full name can load or overwrite it). Multiplayer and leaderboard use a free public MQTT broker.
+
+Online: https://thanhlecv-debug.github.io/giu-lua/
