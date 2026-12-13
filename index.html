@@ -826,6 +826,97 @@ body.kid .tb[data-act="bag"] { display: none; }
     #startScreen .startBtns #btnNew { font-size: 16px; }
   }
   </style>
+  <style>
+  /* Bản đồ nhỏ */
+  #hud .miniMap { display: block; width: 100%; max-width: 150px; aspect-ratio: 1 / 1; height: auto; margin: 6px auto 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation; }
+  @media (max-height: 500px) { #hud .miniMap { max-width: 86px; margin-top: 4px; } }
+  body.kid #hud .miniMap { max-width: 120px; }
+  .mapCard > button { flex: 0 0 44px; width: 44px; min-width: 44px; max-width: 44px; padding: 4px 0; }
+  .mapFrame { flex: 1 1 auto; max-width: 340px; }
+  .bigMapCard canvas { display: block; margin: 8px auto; border-radius: 12px; border: 2px solid rgba(255,255,255,0.25); background: #10161a; }
+  .mapLegend { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; font-size: 13px; margin: 6px 0 10px; }
+  .mlItem i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; border: 1px solid #000; vertical-align: -1px; }
+  /* Nhiệm vụ đang làm trên HUD */
+  .missionHud { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 5px 7px; border-radius: 10px; background: rgba(126,240,160,0.12); border: 1px solid rgba(126,240,160,0.35); cursor: pointer; font-size: 12px; }
+  .missionHud.hidden { display: none; }
+  .mhIc { font-size: 18px; } .mhMid { flex: 1; min-width: 0; } .mhName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+  .mhBar, .mBar { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 3px; }
+  .mhBar i, .mBar i { display: block; height: 100%; background: linear-gradient(90deg, #5fd97f, #c4f57a); border-radius: 4px; }
+  .mhTxt { font-size: 12px; color: #c4f57a; }
+  /* Thẻ nhiệm vụ */
+  .missionGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+  .missionHead { grid-column: 1 / -1; font-weight: 700; color: #ffe08a; }
+  .mCard { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+  .mCard.done { background: rgba(95,217,127,0.14); border-color: rgba(95,217,127,0.45); }
+  .mIc { font-size: 26px; width: 34px; text-align: center; } .mBody { flex: 1; min-width: 0; }
+  .mName { font-weight: 700; font-size: 14px; } .mMeta { font-size: 12px; color: #b9c6b4; margin-top: 3px; }
+  /* Chat */
+  #chatDock { position: fixed; left: max(10px, env(safe-area-inset-left)); top: 12px; z-index: 45; pointer-events: none; }
+  #chatDock > * { pointer-events: auto; }
+  #chatDock.under { z-index: 28; }
+  #btnChat { position: relative; width: 46px; height: 46px; border-radius: 50%; padding: 0; font-size: 22px; background: rgba(14,20,28,0.78); border: 1px solid rgba(255,255,255,0.25); }
+  #chatBadge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #ff5a4a; color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; }
+  #chatBadge.hidden, #chatPanel.hidden, #chatInputRow.hidden, #btnMic.hidden, #btnVoiceMute.hidden { display: none; }
+  #chatPanel { margin-top: 6px; width: min(330px, calc(100vw - 20px)); max-height: calc(100dvh - 130px); overflow-y: auto; padding: 8px; border-radius: 14px; background: rgba(14,20,28,0.93); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.45); text-align: left; }
+  .chatHead { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; } .chatHead b { flex: 1; }
+  .chatHead button { padding: 4px 10px; min-height: 34px; font-size: 16px; }
+  #chatLog { max-height: 112px; overflow-y: auto; font-size: 13px; line-height: 1.35; padding: 6px; border-radius: 10px; background: rgba(255,255,255,0.05); margin-bottom: 6px; word-break: break-word; color: #dfe7da; }
+  .chatRow.me { opacity: 0.85; }
+  #chatQuick, #chatEmotes { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .chatChip { padding: 6px 9px; min-height: 34px; font-size: 13px; border-radius: 16px; }
+  .chatEmo { padding: 4px 8px; min-height: 34px; font-size: 18px; border-radius: 12px; }
+  #chatInputRow { display: flex; gap: 6px; margin-bottom: 6px; } #chatInput { flex: 1; min-width: 0; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.35); color: #fff; }
+  .micRow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  #btnMic { min-height: 40px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  #btnMic.rec { background: #d9433a; color: #fff; animation: micPulse 0.8s ease-in-out infinite alternate; }
+  @keyframes micPulse { from { box-shadow: 0 0 0 0 rgba(255,90,74,0.7); } to { box-shadow: 0 0 0 10px rgba(255,90,74,0); } }
+  .chatNote { font-size: 11px; color: #9aa79a; line-height: 1.35; }
+  body.kid #chatDock .chatNote { display: none; }
+  @media (max-height: 500px) { #chatLog { max-height: 64px; } .chatChip { min-height: 30px; padding: 4px 8px; } #chatQuick, #chatEmotes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; } .chatChip { flex: 0 0 auto; } #chatPanel { width: min(380px, calc(100vw - 20px)); } }
+  /* Ô nhập mã phòng */
+  .joinBox { margin: 10px 0 4px; padding: 10px; border-radius: 14px; background: rgba(255,224,138,0.07); border: 1px solid rgba(255,224,138,0.3); }
+  .joinTitle { font-weight: 800; color: #ffe08a; margin-bottom: 8px; }
+  .codeWrap { position: relative; display: block; width: max-content; max-width: 100%; margin: 0 auto 8px; cursor: text; }
+  .codeBoxes { display: flex; gap: 8px; justify-content: center; }
+  .codeBoxes .cb { width: 46px; height: 58px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.35); font-size: 32px; font-weight: 800; line-height: 54px; text-align: center; color: #ffe08a; font-variant-numeric: tabular-nums; }
+  .codeBoxes .cb.fill { border-color: #ffd447; }
+  .codeBoxes .cb.on { border-color: #7ef0a0; box-shadow: 0 0 0 3px rgba(126,240,160,0.25); }
+  .codeWrap #roomCode { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.01; color: transparent; caret-color: transparent; background: transparent; border: 0; font-size: 16px; letter-spacing: 0; padding: 0; }
+  .joinBtns { display: flex; gap: 8px; } .joinBtns button { flex: 1; min-height: 46px; }
+  #btnJoin.ready { background: linear-gradient(180deg, #5cc46a, #3a9a4a); color: #fff; border-color: #8ef0a0; }
+  @media (max-width: 360px) { .codeBoxes .cb { width: 40px; height: 52px; font-size: 28px; line-height: 48px; } }
+  /* Phòng chờ có hình nhân vật */
+  .lobbyList.lobbyCards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 420px) { .lobbyList.lobbyCards { grid-template-columns: repeat(2, 1fr); } }
+  .lobbyCard { position: relative; padding: 6px 4px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); text-align: center; }
+  .lobbyCard.empty { opacity: 0.55; border-style: dashed; }
+  .lobbyCard canvas { width: 60px; height: 70px; display: block; margin: 0 auto; }
+  .lcName { font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lcChar { font-size: 11.5px; color: #b9c6b4; }
+  .lcWait { font-size: 30px; line-height: 70px; }
+  .podAcc { position: absolute; top: 4px; right: 6px; font-size: 18px; }
+  /* Bục xếp hạng */
+  .lbPodium { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin: 6px 0 10px; }
+  .lbPodium.hidden { display: none; }
+  .podCol { position: relative; flex: 1; max-width: 140px; text-align: center; }
+  .podCol canvas { width: 62px; height: 72px; display: block; margin: 0 auto -2px; }
+  .podName { font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .podScore { font-size: 13px; color: #ffe08a; font-weight: 700; }
+  .podStep { margin-top: 4px; border-radius: 10px 10px 4px 4px; font-weight: 800; padding-top: 6px; }
+  .podCol.p1 .podStep { height: 64px; background: linear-gradient(180deg, #ffd86a, #c99a2a); color: #3a2a00; }
+  .podCol.p2 .podStep { height: 46px; background: linear-gradient(180deg, #e4e8ee, #9aa3ad); color: #222; }
+  .podCol.p3 .podStep { height: 34px; background: linear-gradient(180deg, #f0b07a, #a9663a); color: #2a1300; }
+  .podCol.me .podName { color: #7ef0a0; } .podCol.empty canvas { display: none; }
+  /* Thú cưng */
+  .petSteps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin: 6px 0; }
+  .pStep { width: 116px; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; }
+  .pStep i { display: block; font-style: normal; font-size: 24px; margin-bottom: 4px; } .pArr { color: #ffe08a; }
+  .petCount { font-weight: 700; color: #ffe08a; }
+  .petList { display: grid; gap: 8px; margin: 6px 0 8px; }
+  .petCard { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); text-align: left; }
+  .petCard.own { background: rgba(95,217,127,0.13); border-color: rgba(95,217,127,0.45); }
+  .petCard canvas { width: 72px; height: 60px; flex: none; }
+  .petName { font-weight: 800; } .petWhat { font-size: 13px; color: #dfe7da; } .petNeed, .petState { font-size: 12px; color: #b9c6b4; margin-top: 2px; } .petCard.own .petState { color: #9be38a; }
+  .petChip { cursor: pointer; }
+  </style>
   <style>#btnJoyToggle{display:none !important}</style>
 </head>
 <body>
@@ -861,6 +952,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         <span class="val" id="valTemp">100</span>
       </div>
       <div class="inv" id="invList"></div>
+      <div id="missionHud" class="missionHud hidden" title="Nhiệm vụ đang làm: chạm để xem tất cả"><span id="mhIc" class="mhIc"></span><div class="mhMid"><div id="mhName" class="mhName"></div><div class="mhBar"><i id="mhFill"></i></div></div><b id="mhTxt" class="mhTxt"></b></div>
     </div>
 
     <div class="panel clock">
@@ -873,6 +965,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <div id="mapLabel" class="mapname"></div>
       <div id="eventLabel" class="mapname"></div>
       <div id="mpInfo" class="mapname hidden"></div>
+      <canvas id="miniMap" class="miniMap" width="200" height="200" aria-label="Bản đồ nhỏ, chạm để mở bản đồ lớn"></canvas>
     </div>
 
     <div class="panel help">
@@ -891,6 +984,9 @@ body.kid .tb[data-act="bag"] { display: none; }
       <button id="btnGearHud">🔥 Trang bị</button>
       <button id="btnBagHud">🎒 Túi đồ (B)</button>
       <button id="btnGuideHud">📖 Hướng dẫn sinh tồn</button>
+      <button id="btnMapHud">🗺 Bản đồ</button>
+      <button id="btnPetsHud">🐾 Thú cưng</button>
+      <button id="btnGfxHud">🎨 Đồ hoạ</button>
       <button id="btnSave">Lưu game</button>
       <button id="btnLoad">Tải game</button>
       <button id="btnSound">🔊 Âm thanh: Bật</button>
@@ -992,6 +1088,8 @@ body.kid .tb[data-act="bag"] { display: none; }
         <button id="btnPrologue">📖 Mở đầu câu chuyện</button>
         <button id="btnGuide">🧭 Hướng dẫn sinh tồn</button>
         <button id="btnLb">🏆 Bảng xếp hạng</button>
+        <button id="btnPets">🐾 Thú cưng & thuần hoá</button>
+        <button id="btnGfx">🎨 Đồ hoạ: Tự động</button>
         <div class="row">
           <button id="btnFullStart">⛶ Toàn màn hình</button>
           <button id="btnSoundStart">🔊 Âm thanh: Bật</button>
@@ -1003,9 +1101,14 @@ body.kid .tb[data-act="bag"] { display: none; }
         <div class="row">
           <input id="mpName" maxlength="16" placeholder="Tên hiển thị (tùy chọn)" autocomplete="off">
         </div>
-        <div class="row">
-          <input id="roomCode" inputmode="numeric" maxlength="5" placeholder="Mã phòng 4–5 số" autocomplete="off">
-          <button id="btnJoin">🔑 Nhập mã phòng</button>
+        <div class="joinBox">
+          <div class="joinTitle">🔑 Vào phòng của bạn bè</div>
+          <label class="codeWrap" for="roomCode">
+            <span id="codeBoxes" class="codeBoxes"><span class="cb"></span><span class="cb"></span><span class="cb"></span><span class="cb"></span><span class="cb"></span></span>
+            <input id="roomCode" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Mã phòng 4 đến 5 số">
+          </label>
+          <div class="joinBtns"><button id="btnPaste">📋 Dán mã</button><button id="btnJoin">🔑 Vào phòng</button></div>
+          <div class="small">Chủ phòng thấy mã ở phòng chờ, hoặc gửi bạn link mời.</div>
         </div>
         <div id="mpStatus" class="small"></div>
       </div>
@@ -1019,6 +1122,20 @@ body.kid .tb[data-act="bag"] { display: none; }
         <div>Ngày 1–2 làm quen · Ngày 3–5 khắc nghiệt · Ngày 6–7 càn quét · cuối ngày 7 đội cứu hộ đến</div>
         <div>Chơi một mình: ném thịt (E) 3 lần để thuần hóa thú hoang: chó, mèo, dê. Mỗi vùng mở khóa khi chinh phục vùng trước.</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Trò chuyện trong phòng (chơi chung) -->
+  <div id="chatDock" class="hidden">
+    <button id="btnChat" aria-label="Trò chuyện">💬<span id="chatBadge" class="hidden">0</span></button>
+    <div id="chatPanel" class="hidden">
+      <div class="chatHead"><b>💬 Trò chuyện</b><button id="btnVoiceMute" aria-label="Bật tắt nghe giọng nói">🔊</button><button id="btnChatClose" aria-label="Đóng">✕</button></div>
+      <div id="chatLog"></div>
+      <div id="chatInputRow"><input id="chatInput" maxlength="80" placeholder="Nhắn ngắn…" autocomplete="off" enterkeyhint="send"><button id="btnChatSend">Gửi</button></div>
+      <div class="micRow"><button id="btnMic">🎙 Giữ để nói</button><span id="micHint" class="small"></span></div>
+      <div id="chatQuick"></div>
+      <div id="chatEmotes"></div>
+      <div class="chatNote">Tin nhắn và giọng nói đi qua máy chủ công cộng, không mã hoá: ai biết mã phòng có thể đọc và nghe. Đừng gửi thông tin riêng tư.</div>
     </div>
   </div>
 
@@ -1060,6 +1177,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         <p>🎒 Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống đất. Đồ ăn hỏng sau 2 đến 3 ngày; nướng để được 5 ngày, hun khói hoặc cất kho thóc thì không hỏng.</p>
         <p>Chạm vào một thanh chỉ số trên màn hình để xem lại giải thích.</p>
       </div>
+      <button id="btnGuidePets">🐾 Xem cách thuần hoá thú bằng hình</button>
       <button id="btnGuideClose" class="primary">Đã hiểu</button>
     </div>
   </div>
@@ -1166,11 +1284,39 @@ body.kid .tb[data-act="bag"] { display: none; }
       <h3>🏆 Bảng xếp hạng</h3>
       <div class="lbTabs"><button class="lbTab on" data-tab="day">Hôm nay</button><button class="lbTab" data-tab="week">Tuần này</button></div>
       <p id="lbWhen" class="small"></p>
+      <div id="lbPodium" class="lbPodium hidden"></div>
       <div id="lbList" class="lbList"></div>
       <p id="lbMe" class="small"></p>
       <div class="row lbNameRow"><input id="lbName" maxlength="16" placeholder="Tên trên bảng xếp hạng" autocomplete="off"></div>
       <p class="small">Chỉ ghi tên bạn tự đặt, nhân vật, phụ kiện, vùng và điểm. Bảng tự làm mới mỗi ngày và mỗi thứ Hai (giờ Việt Nam).</p>
       <button id="btnLbClose" class="ghost">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Bản đồ lớn -->
+  <div id="bigMapModal" class="overlay hidden">
+    <div class="card wide bigMapCard">
+      <h3>🗺 Bản đồ</h3>
+      <canvas id="bigMap" width="400" height="400"></canvas>
+      <div id="bigMapLegend" class="mapLegend"></div>
+      <button id="btnBigMapClose" class="primary">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Thú cưng & thuần hoá -->
+  <div id="petModal" class="overlay hidden">
+    <div class="card wide">
+      <h3>🐾 Thuần hoá thú</h3>
+      <div class="petSteps">
+        <div class="pStep"><i>🏹</i><span>Săn thỏ, nai lấy 🍖 thịt</span></div><b class="pArr">➜</b>
+        <div class="pStep"><i>🔍</i><span>Tìm dấu 🐾 trên bản đồ nhỏ</span></div><b class="pArr">➜</b>
+        <div class="pStep"><i>✋</i><span>Đứng gần, bấm Làm việc (E) để ném thịt</span></div><b class="pArr">➜</b>
+        <div class="pStep"><i>🍖🍖🍖</i><span>Ném đủ 3 lần, thú đi theo bạn</span></div>
+      </div>
+      <p id="petCount" class="small petCount"></p>
+      <div id="petList" class="petList"></div>
+      <p class="small">Mỗi loài có một con đồng hành. Ba chấm vàng trên đầu thú cho biết bạn đã dụ được mấy lần. Chỉ thuần hoá được khi chơi một mình.</p>
+      <button id="btnPetClose" class="primary">Đóng</button>
     </div>
   </div>
 
@@ -2116,8 +2262,12 @@ body.kid .tb[data-act="bag"] { display: none; }
   const dctx = darkCanvas.getContext("2d");
   let VW = 0, VH = 0, DPR = 1, ZOOM = 1;
 
+  let gfxMode = "auto";
+  try { gfxMode = localStorage.getItem("gl_gfx") || "auto"; } catch (e) { gfxMode = "auto"; }
+  if (!/^(auto|high|low)$/.test(gfxMode)) gfxMode = "auto";
+  let gfxLow = gfxMode === "low";
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, gfxLow ? 1 : 2);
     VW = window.innerWidth;
     VH = window.innerHeight;
     canvas.width = Math.round(VW * DPR);
@@ -2588,14 +2738,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     $("progXpFill").style.width = (prog.xp % 100) + "%";
     $("progXpText").textContent = (prog.xp % 100) + "/100 XP";
     $("progPoints").textContent = "Điểm nâng cấp: " + pointsLeft();
-    const list = $("missionList");
-    list.innerHTML = "";
-    for (const m of MISSIONS) {
-      const row = document.createElement("div");
-      row.className = "mission" + (prog.done[m.id] ? " done" : "");
-      row.textContent = (prog.done[m.id] ? "✔ " : "○ ") + m.name + " · +" + m.reward + " XP";
-      list.appendChild(row);
-    }
+    renderMissionCards();
     const ul = $("upgList");
     ul.innerHTML = "";
     const u = upgOf(selectedChar);
@@ -5542,9 +5685,10 @@ body.kid .tb[data-act="bag"] { display: none; }
 
   function drawWaterTiles(x0, x1, y0, y1, now) {
     const s = state;
+    const glint = !gfxLow && dayInfo(s.time).night < 0.4 && !RULE.dark;
     for (let y = y0; y <= y1; y++) {
       for (let x = x0; x <= x1; x++) {
-        if (s.grid[y * MAP_W + x].t === T.WATER) drawWater(x * TILE, y * TILE, x, now);
+        if (s.grid[y * MAP_W + x].t === T.WATER) { drawWater(x * TILE, y * TILE, x, now); if (glint) waterGlint(x, y, now); }
       }
     }
   }
@@ -5586,7 +5730,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     dctx.globalCompositeOperation = "destination-out";
     cutLight(toDevX(p.x * TILE), toDevY(p.y * TILE), TILE * playerLightR() * Z);
     for (const f of state.fires) {
-      cutLight(toDevX((f.x + 0.5) * TILE), toDevY((f.y + 0.5) * TILE), TILE * (FIRE_LIGHT_R + (f.lv - 1) * 0.6) * Z);
+      cutLight(toDevX((f.x + 0.5) * TILE), toDevY((f.y + 0.5) * TILE), TILE * (FIRE_LIGHT_R + (f.lv - 1) * 0.6) * Z * fireFlick(f));
     }
     for (const b of state.builds) {
       if (b.kind === "tent" || b.kind === "wall" || b.kind === "chest" || b.kind === "granary") continue;
@@ -5602,8 +5746,9 @@ body.kid .tb[data-act="bag"] { display: none; }
     for (const f of glowList) {
       const gx = toDevX(f.torch ? p.x * TILE : (f.x + 0.5) * TILE);
       const gy = toDevY(f.torch ? p.y * TILE : (f.y + 0.5) * TILE);
-      const r = TILE * (f.torch ? 1.1 : 1.8 + 0.5 * ((f.lv || 1) - 1)) * Z;
-      const alpha = (f.torch ? 0.12 : 0.35) * info.night;
+      const fk = f.torch ? 1 : fireFlick(f);
+      const r = TILE * (f.torch ? 1.1 : 1.8 + 0.5 * ((f.lv || 1) - 1)) * Z * fk;
+      const alpha = (f.torch ? 0.12 : 0.35 * (0.85 + 0.6 * (fk - 1) * 5)) * info.night;
       const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, r);
       g.addColorStop(0, "rgba(255,150,60," + alpha.toFixed(3) + ")");
       g.addColorStop(1, "rgba(255,150,60,0)");
@@ -5717,7 +5862,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     for (const w of s.wolves) list.push({ y: w.y, f: function () { drawWolf(w, now, info.night); } });
     for (const a of s.animals) {
       const fn = a.kind === "rabbit" ? drawRabbit : a.kind === "deer" ? drawDeer : a.kind === "bear" ? drawBear : null;
-      list.push({ y: a.y, f: function () { if (fn) fn(a, now); else { if (Math.abs(a.fx || 0) > 0.2) a.face = a.fx < 0 ? -1 : 1; drawPetBody(a.x * TILE, a.y * TILE, a.kind, now, a.moving, a.face || 1, false); } } });
+      list.push({ y: a.y, f: function () { if (fn) fn(a, now); else { if (Math.abs(a.fx || 0) > 0.2) a.face = a.fx < 0 ? -1 : 1; drawPetBody(a.x * TILE, a.y * TILE, a.kind, now, a.moving, a.face || 1, false); drawTameHint(a, now); } } });
     }
     if (s.chest) {
       const chx = s.chest.x, chy = s.chest.y;
@@ -5793,8 +5938,11 @@ body.kid .tb[data-act="bag"] { display: none; }
       ctx.fillStyle = "rgba(30,90,160," + (0.16 + Math.sin(now * 2) * 0.03).toFixed(3) + ")";
       ctx.fillRect(0, 0, VW, VH);
     }
+    drawAmbient(dt || 0.016, info, camX, camY, now);
     drawGoalArrow(camX, camY);
+    drawMissionArrow(camX, camY);
     drawBubble(p, camX, camY);
+    drawChatBubbles(camX, camY, dt);
     if (s.event && s.event.id === "fog") {
       // Sương mù: màn hình mờ dần ra ngoài, quanh nhân vật vẫn rõ
       const fg = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * 0.2, VW / 2, VH / 2, Math.max(VW, VH) * 0.6);
@@ -5846,6 +5994,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (i.water + i.rawwater > 0) invHtml += chip(i.rawwater ? "🫗" : "💧", i.water + i.rawwater, "Nước trong bình (" + i.water + " sạch, " + i.rawwater + " sống)");
     for (const t in TOOL_ICON) if (i[t]) invHtml += '<span class="chip" title="' + TOOL_NAME[t] + '">' + TOOL_ICON[t] + (TOOL_DUR[t] && !KID && s.sv ? "<small>" + (s.sv.dur[t] || TOOL_DUR[t]) + "</small>" : "") + "</span>";
     invHtml += (typeof gearChips === "function" ? gearChips() : "");
+    invHtml += petChip();
     if (invHtml !== s._invHtml) { s._invHtml = invHtml; $("invList").innerHTML = invHtml; }
     $("dayLabel").textContent = (s.l2 ? "Cấp 2 · " + SEASONS[seasonOf(info.day)] + " · " : "") + "Ngày " + info.day + "/" + TOTAL_DAYS + " · " + SMEvents.phaseName[SMEvents.phaseOf(phaseDay(info.day))];
     $("timeLabel").textContent = pad(info.hh) + ":" + pad(info.mm) + " · " + (info.night > 0.5 ? "Ban đêm 🌙" : "Ban ngày ☀");
@@ -5862,6 +6011,9 @@ body.kid .tb[data-act="bag"] { display: none; }
     $("mapLabel").textContent = mapById(s.mapId).name + " · " + charById(s.char).name;
     const gl = KID ? kidGoal() : (gt ? "🎯 " + gt : "🎯 Sống sót đến ngày " + TOTAL_DAYS) + (typeof l2GoalText === "function" ? l2GoalText() : "");
     if ($("goalLine").textContent !== gl) $("goalLine").textContent = gl;
+    updateMissionHud();
+    updateMiniMap();
+    placeChatDock();
     $("eventLabel").textContent = eventLabelText();
     refreshMpHud();
     if (chestOpen() && !nearChest()) closeChest();
@@ -7711,15 +7863,18 @@ body.kid .tb[data-act="bag"] { display: none; }
     const key = lbTab === "day" ? dayKeyVN() : weekKeyVN();
     const mine = me[lbTab] && me[lbTab].k === key ? me[lbTab] : null;
     $("lbMe").textContent = mine ? "Điểm cao nhất của bạn " + (lbTab === "day" ? "hôm nay" : "tuần này") + ": " + mine.s + " (" + mapById(mine.m).name + ", " + mine.d + " ngày)" : "Bạn chưa có điểm " + (lbTab === "day" ? "hôm nay" : "tuần này") + ". Chơi hết một ván để lên bảng.";
-    if (!lbData) { if (box.textContent.indexOf("Đang tải") < 0) box.textContent = "Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online."; return; }
+    if (!lbData) { renderPodium([]); if (box.textContent.indexOf("Đang tải") < 0) box.textContent = "Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online."; return; }
     const tb = lbData[lbTab] || {};
     const rows = tb.k === key && Array.isArray(tb.list) ? tb.list : [];
     let last = "";
     if (lbData.at) { const d = vnDate(Date.parse(lbData.at) || 0); last = " · lần cuối " + d.toISOString().slice(11, 16); }
     $("lbWhen").textContent = (lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) + "/" + key.slice(0, 4) : "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4)) + " · giờ Việt Nam · cập nhật khoảng 30 phút một lần" + last;
     box.innerHTML = "";
+    renderPodium(rows);
     if (!rows.length) { box.textContent = "Chưa có ai trên bảng. Hãy là người đầu tiên!"; return; }
+    if (rows.length <= 3) { box.textContent = "Chơi thêm để vào top 4 trở đi!"; }
     rows.slice(0, 50).forEach(function (e, i) {
+      if (i < 3) return;
       const row = document.createElement("div");
       row.className = "lbRow" + (e.id === lbPid() ? " me" : "");
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
@@ -7733,6 +7888,870 @@ body.kid .tb[data-act="bag"] { display: none; }
       row.appendChild(rank); row.appendChild(who); row.appendChild(sc);
       box.appendChild(row);
     });
+  }
+  // ===================== VÒNG 7: GIAO TIẾP, BẢN ĐỒ NHỎ, TRỰC QUAN, ĐỒ HOẠ =====================
+
+  // ----- Chất lượng đồ hoạ: Tự động / Cao / Thấp -----
+  const GFX_NAMES = { auto: "Tự động", high: "Cao", low: "Thấp" };
+  let fpsAcc = 0, fpsN = 0, fpsLowT = 0, fpsNow = 60;
+  function setGfx(mode) {
+    gfxMode = GFX_NAMES[mode] ? mode : "auto";
+    try { localStorage.setItem("gl_gfx", gfxMode); } catch (e) { /* bỏ qua */ }
+    const was = gfxLow;
+    gfxLow = gfxMode === "low";
+    fpsLowT = 0;
+    if (was !== gfxLow) resize();
+    refreshGfxButtons();
+  }
+  function refreshGfxButtons() {
+    const t = "🎨 Đồ hoạ: " + GFX_NAMES[gfxMode] + (gfxMode === "auto" ? (gfxLow ? " (đang nhẹ)" : " (đang đẹp)") : "");
+    ["btnGfx", "btnGfxHud"].forEach(function (id) { const b = $(id); if (b) b.textContent = t; });
+  }
+  // Đo số khung hình; ở chế độ Tự động, máy chạy dưới 40 khung/giây quá 4 giây thì chuyển sang nhẹ
+  function fpsTrack(rawMs) {
+    if (!(rawMs > 0) || rawMs > 500) return;
+    fpsAcc += rawMs; fpsN++;
+    if (fpsAcc >= 1000) {
+      fpsNow = Math.round(fpsN * 1000 / fpsAcc);
+      fpsAcc = 0; fpsN = 0;
+      if (gfxMode === "auto" && screen === "play" && !gfxLow) {
+        fpsLowT = fpsNow < 40 ? fpsLowT + 1 : 0;
+        if (fpsLowT >= 4) { gfxLow = true; resize(); refreshGfxButtons(); toast("Máy hơi chậm: đã chuyển đồ hoạ sang chế độ nhẹ cho mượt."); }
+      }
+    }
+  }
+  function fireFlick(f) {
+    if (gfxLow) return 1;
+    const t = performance.now() / 1000;
+    return 1 + 0.05 * Math.sin(t * 11 + f.x * 3.1) + 0.035 * Math.sin(t * 17.3 + f.y * 5.7);
+  }
+
+  // ----- Hiệu ứng không khí: lá rơi, cát bay, tuyết, bụi hang, đom đóm, tàn lửa -----
+  const AMB_KIND = { nga_son: "petal", chu_xa: "sand", rung_gia: "leaf", tan_vien: "leaf", van_lang: "leaf", son_doong: "dust", da_lat: "mist", pho_bien: "spray" };
+  let amb = [], ambKind = "", embers = [];
+  function ambSpawn(kind, anywhere) {
+    const a = { k: kind, x: Math.random() * VW, y: anywhere ? Math.random() * VH : -10, r: Math.random() * PI2, s: 0.6 + Math.random() * 0.8, life: 0 };
+    if (kind === "sand") { a.x = anywhere ? a.x : -10; a.y = Math.random() * VH; }
+    if (kind === "dust" || kind === "fly" || kind === "mist") a.y = Math.random() * VH;
+    return a;
+  }
+  function drawAmbient(dt, info, camX, camY, now) {
+    if (gfxLow || !state) return;
+    const s = state;
+    let kind = AMB_KIND[s.mapId] || "leaf";
+    const cold = s.mapId === "da_lat" && info.night > 0.4;
+    const winter = !!s.l2 && seasonOf(info.day) === 2;
+    if (cold || winter) kind = "snow";
+    if (info.night > 0.55 && (kind === "leaf" || kind === "petal")) kind = "fly";
+    if (kind !== ambKind) { ambKind = kind; amb = []; }
+    const want = kind === "fly" ? 18 : kind === "mist" ? 10 : kind === "snow" ? 55 : kind === "sand" ? 40 : 24;
+    while (amb.length < want) amb.push(ambSpawn(kind, true));
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (let i = 0; i < amb.length; i++) {
+      const a = amb[i];
+      a.life += dt;
+      if (kind === "leaf" || kind === "petal") {
+        a.x += (18 + Math.sin(now * 0.7 + i) * 14) * a.s * dt; a.y += 26 * a.s * dt; a.r += dt * 2 * a.s;
+        ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.r);
+        ctx.fillStyle = kind === "leaf" ? (i % 3 ? "rgba(150,190,70,0.85)" : "rgba(205,150,60,0.85)") : "rgba(255,190,215,0.85)";
+        ctx.beginPath(); ctx.ellipse(0, 0, 4 * a.s, 2 * a.s, 0, 0, PI2); ctx.fill(); ctx.restore();
+      } else if (kind === "snow") {
+        a.x += Math.sin(now + i) * 12 * dt; a.y += 34 * a.s * dt;
+        ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.beginPath(); ctx.arc(a.x, a.y, 1.6 * a.s, 0, PI2); ctx.fill();
+      } else if (kind === "sand") {
+        a.x += 120 * a.s * dt; a.y += Math.sin(now * 2 + i) * 8 * dt;
+        ctx.fillStyle = "rgba(230,195,120,0.55)"; ctx.fillRect(a.x, a.y, 3 * a.s, 1.2);
+      } else if (kind === "dust") {
+        a.x += Math.sin(now * 0.4 + i) * 6 * dt; a.y -= 4 * dt;
+        ctx.fillStyle = "rgba(220,220,200," + (0.25 + 0.2 * Math.sin(now + i)).toFixed(2) + ")"; ctx.beginPath(); ctx.arc(a.x, a.y, 1.3, 0, PI2); ctx.fill();
+      } else if (kind === "mist") {
+        a.x += 10 * a.s * dt;
+        const g = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, 90 * a.s);
+        g.addColorStop(0, "rgba(225,235,240,0.10)"); g.addColorStop(1, "rgba(225,235,240,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(a.x, a.y, 90 * a.s, 0, PI2); ctx.fill();
+      } else if (kind === "spray") {
+        a.x += Math.sin(now * 0.5 + i) * 10 * dt; a.y += 14 * a.s * dt;
+        ctx.fillStyle = "rgba(210,235,255,0.5)"; ctx.beginPath(); ctx.arc(a.x, a.y, 1.4 * a.s, 0, PI2); ctx.fill();
+      } else if (kind === "fly") {
+        a.x += Math.sin(now * 0.9 + i * 1.7) * 14 * dt; a.y += Math.cos(now * 0.7 + i) * 10 * dt;
+        const al = 0.35 + 0.6 * Math.max(0, Math.sin(now * 2.2 + i * 2.3));
+        ctx.globalCompositeOperation = "lighter";
+        const g = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, 7);
+        g.addColorStop(0, "rgba(220,255,120," + al.toFixed(2) + ")"); g.addColorStop(1, "rgba(220,255,120,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, PI2); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+      }
+      if (a.x < -30 || a.x > VW + 30 || a.y < -30 || a.y > VH + 30 || a.life > 30) amb[i] = ambSpawn(kind, kind === "fly" || kind === "dust" || kind === "mist");
+    }
+    // Tàn lửa bay lên từ lửa trại
+    if (s.fires.length && embers.length < 40 && Math.random() < dt * 22) {
+      const f = s.fires[Math.floor(Math.random() * s.fires.length)];
+      const sx = ((f.x + 0.5) * TILE - camX) * ZOOM, sy = ((f.y + 0.3) * TILE - camY) * ZOOM;
+      if (sx > -40 && sx < VW + 40 && sy > -40 && sy < VH + 40) embers.push({ x: sx + (Math.random() - 0.5) * 12, y: sy, vx: (Math.random() - 0.5) * 16, vy: -30 - Math.random() * 30, l: 1.2 + Math.random() });
+    }
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = embers.length - 1; i >= 0; i--) {
+      const e = embers[i];
+      e.l -= dt; e.x += (e.vx + Math.sin(now * 3 + i) * 10) * dt; e.y += e.vy * dt;
+      if (e.l <= 0) { embers.splice(i, 1); continue; }
+      ctx.fillStyle = "rgba(255," + (150 + Math.round(80 * e.l / 2)) + ",60," + Math.min(1, e.l).toFixed(2) + ")";
+      ctx.fillRect(e.x, e.y, 2, 2);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    // Bầu trời bình minh / hoàng hôn: dải màu mềm từ trên xuống
+    const dusk = Math.max(0, 1 - Math.abs(info.p - 0.6) / 0.08), dawn = Math.max(0, 1 - Math.min(info.p, 1 - info.p) / 0.06);
+    if (dusk > 0.02 || dawn > 0.02) {
+      const g = ctx.createLinearGradient(0, 0, 0, VH);
+      const col = dusk > dawn ? "150,70,140" : "255,150,170";
+      const k = Math.max(dusk, dawn) * 0.22;
+      g.addColorStop(0, "rgba(" + col + "," + k.toFixed(3) + ")"); g.addColorStop(0.6, "rgba(" + col + ",0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    }
+    ctx.restore();
+  }
+  // Ánh nắng lấp lánh trên mặt nước (ban ngày)
+  function waterGlint(x, y, now) {
+    if (gfxLow) return;
+    const h = hash(x, y);
+    const ph = wrap(now * 0.6 + h * 7, 3);
+    if (ph > 0.5) return;
+    const a = Math.sin(ph / 0.5 * Math.PI) * 0.75;
+    const px = x * TILE + 6 + h * (TILE - 12), py = y * TILE + 6 + hash(y, x) * (TILE - 12);
+    ctx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
+    ctx.fillRect(px - 3, py, 6, 1.2); ctx.fillRect(px, py - 2, 1.2, 4.4);
+  }
+
+  // ----- Màu riêng từng người chơi (bản đồ nhỏ, bong bóng chat) -----
+  const P_COLS = ["#ffffff", "#4fc3f7", "#ff8a65", "#ba68c8", "#ffd54f"];
+  function playerIds() {
+    const m = mp;
+    if (!m) return [];
+    const ids = m.isHost && m.roster ? Object.keys(m.roster) : (m.rosterList || []).map(function (x) { return x.i; });
+    return ids.filter(function (x) { return typeof x === "string"; }).sort();
+  }
+  function colorOf(id) {
+    if (!mp || id === mp.id) return P_COLS[0];
+    const ids = playerIds().filter(function (x) { return x !== mp.id; });
+    const i = ids.indexOf(id);
+    return P_COLS[1 + ((i < 0 ? 0 : i) % 4)];
+  }
+  function rosterEntry(id) {
+    const m = mp;
+    if (!m) return null;
+    if (m.isHost && m.roster && m.roster[id]) return { n: m.roster[id].n, c: m.roster[id].c };
+    const e = (m.rosterList || []).find(function (x) { return x && x.i === id; });
+    if (e) return { n: e.n, c: e.c };
+    if (state && state.remotes && state.remotes[id]) return { n: state.remotes[id].name, c: state.remotes[id].char };
+    return null;
+  }
+
+  // ----- Chat chữ, câu nói nhanh, biểu cảm, tin nhắn giọng -----
+  const QUICK = ["👋 Lại đây!", "🪵 Cần gỗ", "🪨 Cần đá", "🍖 Cần thịt", "🐺 Sói kìa!", "🆘 Giúp với!", "🔥 Về lửa trại", "🙏 Cảm ơn", "👍 OK"];
+  const EMOTES = ["👍", "😂", "😮", "😢", "❤️", "🔥", "💪", "😴"];
+  const chatBub = {};
+  let chatLog = [], chatUnread = 0, chatSendT = 0, chatOpen = false;
+  const chatRx = {};
+  let voiceOn = true;
+  try { voiceOn = localStorage.getItem("gl_voice") !== "0"; } catch (e) { /* bỏ qua */ }
+  function chatClean(t) {
+    let s = String(t == null ? "" : t).replace(/[\u0000-\u001f\u007f​-‏‪-‮<>]/g, " ").replace(/\s+/g, " ").trim();
+    s = s.replace(/(https?:\/\/|www\.)\S*/gi, "🚫")
+      .replace(/\b[\w-]+(\.[\w-]+)*\.(com|net|org|vn|io|me|ly|gg|xyz|info|co|app|link|top|site|online|tk|ru|cn|be|to|biz|club|shop|live|tv|cc)\b\S*/gi, "🚫");
+    return s.slice(0, 80);
+  }
+  function chatActive() { return !!(mp && mp.joined); }
+  function chatShowBubble(id, text) {
+    chatBub[id] = { text: text, t: 4.5 };
+  }
+  function chatAdd(id, text) {
+    const e = id === (mp && mp.id) ? { n: (mp && mp.name) || "Bạn", c: state ? state.char : selectedChar } : rosterEntry(id);
+    const name = mpClean(e && e.n, "Bạn chơi");
+    chatLog.push({ id: id, n: name, x: text, me: !!(mp && id === mp.id) });
+    if (chatLog.length > 30) chatLog.shift();
+    chatShowBubble(id, text);
+    if (!chatOpen && !(mp && id === mp.id)) chatUnread++;
+    renderChat();
+  }
+  function chatSend(raw) {
+    if (!chatActive()) return;
+    const t = chatClean(raw);
+    if (!t) return;
+    const n = nowS();
+    if (n - chatSendT < 0.7) return;
+    chatSendT = n;
+    mpPub({ t: "chat", x: t });
+    chatAdd(mp.id, t);
+    Sound.play("pick");
+  }
+  function chatRecv(m) {
+    const me = mp;
+    if (!me || !me.joined) return;
+    if (!rosterEntry(m.f)) return;
+    const n = nowS();
+    const last = chatRx[m.f] || 0;
+    if (n - last < 0.5) return;   // chống gửi dồn
+    chatRx[m.f] = n;
+    if (m.t === "chat") {
+      const t = chatClean(m.x);
+      if (t) { chatAdd(m.f, t); Sound.play("pick"); }
+      return;
+    }
+    if (m.t === "voice") voiceRecv(m);
+  }
+  function renderChat() {
+    const dock = $("chatDock");
+    if (!dock) return;
+    const on = chatActive();
+    dock.classList.toggle("hidden", !on);
+    document.body.classList.toggle("chatting", on && chatOpen);
+    if (!on) return;
+    $("chatPanel").classList.toggle("hidden", !chatOpen);
+    const badge = $("chatBadge");
+    badge.textContent = chatUnread > 9 ? "9+" : String(chatUnread);
+    badge.classList.toggle("hidden", chatOpen || chatUnread <= 0);
+    if (!chatOpen) return;
+    const log = $("chatLog");
+    log.innerHTML = "";
+    chatLog.slice(-8).forEach(function (c) {
+      const row = document.createElement("div");
+      row.className = "chatRow" + (c.me ? " me" : "");
+      const b = document.createElement("b");
+      b.textContent = c.n + ": ";
+      b.style.color = colorOf(c.id);
+      row.appendChild(b);
+      row.appendChild(document.createTextNode(c.x));
+      log.appendChild(row);
+    });
+    if (!chatLog.length) log.textContent = "Chưa có tin nhắn. Chạm câu nói nhanh để gửi.";
+    log.scrollTop = log.scrollHeight;
+    $("chatInputRow").classList.toggle("hidden", !!KID);
+    $("btnMic").classList.toggle("hidden", !!KID || !voiceSupported());
+    $("btnVoiceMute").classList.toggle("hidden", !!KID);
+    $("btnVoiceMute").textContent = voiceOn ? "🔊" : "🔇";
+    $("btnVoiceMute").title = voiceOn ? "Đang nghe giọng nói. Chạm để tắt" : "Đã tắt nghe giọng nói. Chạm để bật";
+  }
+  function toggleChat(on) {
+    chatOpen = on == null ? !chatOpen : !!on;
+    if (chatOpen) chatUnread = 0;
+    renderChat();
+  }
+  function buildChatUI() {
+    const q = $("chatQuick");
+    QUICK.forEach(function (t) {
+      const b = document.createElement("button");
+      b.className = "chatChip"; b.textContent = t;
+      b.addEventListener("click", function () { chatSend(t); });
+      q.appendChild(b);
+    });
+    const e = $("chatEmotes");
+    EMOTES.forEach(function (t) {
+      const b = document.createElement("button");
+      b.className = "chatEmo"; b.textContent = t;
+      b.addEventListener("click", function () { chatSend(t); });
+      e.appendChild(b);
+    });
+    bindButton("btnChat", function () { toggleChat(); });
+    bindButton("btnChatClose", function () { toggleChat(false); });
+    bindButton("btnChatSend", function () { chatSend($("chatInput").value); $("chatInput").value = ""; });
+    $("chatInput").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { chatSend($("chatInput").value); $("chatInput").value = ""; ev.preventDefault(); }
+      if (ev.key === "Escape") { $("chatInput").blur(); toggleChat(false); }
+    });
+    bindButton("btnVoiceMute", function () {
+      voiceOn = !voiceOn;
+      try { localStorage.setItem("gl_voice", voiceOn ? "1" : "0"); } catch (err) { /* bỏ qua */ }
+      renderChat();
+    });
+    const mic = $("btnMic");
+    const start = function (ev) { ev.preventDefault(); voiceStart(); };
+    const stop = function (ev) { ev.preventDefault(); voiceStop(); };
+    mic.addEventListener("pointerdown", start);
+    mic.addEventListener("pointerup", stop);
+    mic.addEventListener("pointercancel", stop);
+    mic.addEventListener("pointerleave", stop);
+    mic.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+  }
+  // Bong bóng chữ trên đầu nhân vật
+  function drawChatBubbles(camX, camY, dt) {
+    if (!state) return;
+    for (const id in chatBub) {
+      const b = chatBub[id];
+      b.t -= dt || 0.016;
+      if (b.t <= 0) { delete chatBub[id]; continue; }
+      let wx, wy;
+      if (mp && id === mp.id) { wx = state.player.x; wy = state.player.y; }
+      else if (state.remotes && state.remotes[id]) { wx = state.remotes[id].x; wy = state.remotes[id].y; }
+      else continue;
+      const sx = (wx * TILE - camX) * ZOOM, sy = (wy * TILE - camY - 44) * ZOOM;
+      ctx.save();
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.globalAlpha = Math.min(1, b.t * 2);
+      ctx.font = "700 13px 'Segoe UI', Tahoma, Arial, sans-serif";
+      const w = Math.min(ctx.measureText(b.text).width + 20, 220);
+      const x = sx - w / 2, y = sy - 30;
+      ctx.fillStyle = "rgba(255,255,255,0.96)";
+      ctx.strokeStyle = colorOf(id) === "#ffffff" ? "rgba(40,30,20,0.6)" : colorOf(id);
+      ctx.lineWidth = 2;
+      rr(x, y, w, 26, 13); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx - 6, y + 25); ctx.lineTo(sx, y + 33); ctx.lineTo(sx + 6, y + 25); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#2a2018"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(b.text, sx, y + 13.5, w - 12);
+      ctx.restore();
+    }
+  }
+  // Đặt nút chat ngay dưới bảng chỉ số
+  function placeChatDock() {
+    const dock = $("chatDock");
+    if (!dock || dock.classList.contains("hidden")) return;
+    let top = 12;
+    if (screen === "play") {
+      const st = document.querySelector("#hud .stats");
+      if (st) top = Math.round(st.getBoundingClientRect().bottom + 8);
+    }
+    if (screen === "play" && top > innerHeight * 0.55) top = 12;
+    const key = top + "|" + innerHeight;
+    if (dock._top !== key) {
+      dock._top = key; dock.style.top = top + "px";
+      $("chatPanel").style.maxHeight = Math.max(150, innerHeight - top - 56) + "px";
+    }
+  }
+
+  // Tin nhắn giọng: bấm giữ nút 🎙 để nói, tối đa 5 giây
+  let rec = null, recChunks = [], recT0 = 0, recTimer = null, recStream = null;
+  const VOICE_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+  function voiceSupported() {
+    return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+  function voiceStart() {
+    if (KID || rec || !chatActive()) return;
+    if (!voiceSupported()) { toast("Máy này chưa hỗ trợ ghi âm trong trình duyệt."); return; }
+    $("btnMic").classList.add("rec");
+    $("micHint").textContent = "Đang nghe… thả tay để gửi (tối đa 5 giây)";
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      if (!$("btnMic").classList.contains("rec")) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      recStream = stream;
+      const type = VOICE_TYPES.find(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); }) || "";
+      try { rec = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 }); }
+      catch (e) { rec = new MediaRecorder(stream); }
+      recChunks = [];
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+      rec.onstop = voiceSend;
+      recT0 = nowS();
+      rec.start();
+      recTimer = setTimeout(voiceStop, 5000);
+    }, function () {
+      $("btnMic").classList.remove("rec");
+      $("micHint").textContent = "Chưa được dùng micro. Hãy cho phép micro trong trình duyệt rồi thử lại.";
+    });
+  }
+  function voiceStop() {
+    $("btnMic").classList.remove("rec");
+    clearTimeout(recTimer);
+    if (rec && rec.state === "recording") { try { rec.stop(); } catch (e) { /* bỏ qua */ } }
+    else $("micHint").textContent = "";
+  }
+  function voiceSend() {
+    const r = rec;
+    rec = null;
+    if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+    const dur = nowS() - recT0;
+    if (dur < 0.4 || !recChunks.length) { $("micHint").textContent = "Giữ nút lâu hơn một chút để nói."; return; }
+    const type = (r && r.mimeType) || recChunks[0].type || "audio/webm";
+    const blob = new Blob(recChunks, { type: type });
+    const fr = new FileReader();
+    fr.onload = function () {
+      const s = String(fr.result || "");
+      const i = s.indexOf(",");
+      const b64 = i >= 0 ? s.slice(i + 1) : "";
+      if (!b64 || b64.length > 70000) { $("micHint").textContent = "Tin nhắn giọng dài quá, hãy nói ngắn hơn."; return; }
+      mpPub({ t: "voice", a: b64, mt: type.split(";")[0], d: Math.round(Math.min(5, dur) * 10) / 10 });
+      chatAdd(mp.id, "🎙️ (" + Math.max(1, Math.round(dur)) + " giây)");
+      $("micHint").textContent = "Đã gửi tin nhắn giọng.";
+    };
+    fr.readAsDataURL(blob);
+  }
+  function voiceRecv(m) {
+    const mt = typeof m.mt === "string" ? m.mt : "";
+    if (!/^audio\/(webm|mp4|ogg|mpeg|aac)$/.test(mt)) return;
+    if (typeof m.a !== "string" || m.a.length > 70000 || !/^[A-Za-z0-9+/=]+$/.test(m.a)) return;
+    const d = Math.max(1, Math.min(5, Math.round(+m.d || 1)));
+    chatAdd(m.f, "🎙️ (" + d + " giây)" + (voiceOn && !KID ? "" : " · đang tắt nghe"));
+    if (!voiceOn || KID) return;
+    try {
+      const au = new Audio("data:" + mt + ";base64," + m.a);
+      au.volume = 1;
+      const p = au.play();
+      if (p && p.catch) p.catch(function () { /* trình duyệt chặn tự phát */ });
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  // ----- Bản đồ nhỏ và bản đồ lớn -----
+  let mmBase = null, mmBaseT = 0, mmT = 0;
+  function mmColors() {
+    const grass = (PAL && PAL.base && PAL.base[0]) || "#4c8a3c";
+    return { 0: grass, 1: TREE_KIND === "palm" ? "#2f7d3a" : TREE_KIND === "cactus" ? "#5f9a4a" : "#1f5227", 2: "#8e939a", 3: "#3e7c34", 4: "#3b8fd0", 5: "#ff8a2a", 6: "#a8743d", 7: "#8a6a4a" };
+  }
+  function hexRgb(h) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(h || "");
+    if (!m) return [76, 138, 60];
+    const n = parseInt(m[1], 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255];
+  }
+  function mmBuildBase() {
+    const s = state;
+    if (!s || !s.grid) return;
+    if (!mmBase) mmBase = document.createElement("canvas");
+    if (mmBase.width !== MAP_W || mmBase.height !== MAP_H) { mmBase.width = MAP_W; mmBase.height = MAP_H; }
+    const g = mmBase.getContext("2d");
+    const img = g.createImageData(MAP_W, MAP_H);
+    const cols = mmColors();
+    const rgb = {};
+    for (const k in cols) rgb[k] = hexRgb(cols[k]);
+    // cây, bụi, đá hoà nhẹ vào màu cỏ để bản đồ đỡ lốm đốm
+    const gr = rgb[0];
+    [1, 2, 3].forEach(function (k) { if (rgb[k]) rgb[k] = rgb[k].map(function (c, j) { return Math.round(c * 0.6 + gr[j] * 0.4); }); });
+    for (let i = 0; i < MAP_W * MAP_H; i++) {
+      const c = s.grid[i];
+      const v = rgb[c ? c.t : 0] || rgb[0];
+      const sh = ((i * 2654435761) >>> 30) - 2;   // chút nhiễu nhẹ cho đỡ phẳng
+      img.data[i * 4] = clamp(v[0] + sh, 0, 255); img.data[i * 4 + 1] = clamp(v[1] + sh, 0, 255); img.data[i * 4 + 2] = clamp(v[2] + sh, 0, 255); img.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  }
+  function mapMarks() {
+    const s = state, out = [];
+    for (const f of s.fires) out.push({ x: f.x + 0.5, y: f.y + 0.5, k: "fire" });
+    for (const b of s.builds) if (b.kind === "tent" || b.kind === "wood" || b.kind === "brick" || b.kind === "chest" || b.kind === "granary") out.push({ x: b.x + 0.5, y: b.y + 0.5, k: "home" });
+    if (s.chest) out.push({ x: s.chest.x + 0.5, y: s.chest.y + 0.5, k: "home" });
+    if (!mp) for (const a of s.animals) if (ANIMALS[a.kind] && ANIMALS[a.kind].pet) out.push({ x: a.x, y: a.y, k: "paw" });
+    if (s.station) out.push({ x: s.station.x + 0.5, y: s.station.y + 0.5, k: "goal" });
+    for (const sv of s.survivors || []) if (!sv.saved) out.push({ x: sv.x + 0.5, y: sv.y + 0.5, k: "goal" });
+    if (s.l2 && s.l2.shrines) for (const sh of s.l2.shrines) if (!sh.used) out.push({ x: sh.x + 0.5, y: sh.y + 0.5, k: "goal" });
+    return out;
+  }
+  function mapPlayers() {
+    const s = state, out = [{ id: mp ? mp.id : "me", x: s.player.x, y: s.player.y, c: s.char, n: mp ? mp.name : "Bạn", me: true }];
+    for (const id in s.remotes) { const r = s.remotes[id]; out.push({ id: id, x: r.x, y: r.y, c: r.char, n: r.name }); }
+    if (!mp) for (const pt of s.pets) out.push({ id: "pet", x: pt.x, y: pt.y, pet: pt.kind });
+    return out;
+  }
+  function drawMapTo(cv, big) {
+    const s = state;
+    if (!cv || !s || !mmBase) return;
+    const g = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    const sc = Math.min(W / MAP_W, H / MAP_H);
+    const ox = (W - MAP_W * sc) / 2, oy = (H - MAP_H * sc) / 2;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.imageSmoothingEnabled = true;
+    g.drawImage(mmBase, ox, oy, MAP_W * sc, MAP_H * sc);
+    const info = dayInfo(s.time);
+    if (info.night > 0.05 || RULE.dark) { g.fillStyle = "rgba(10,14,40," + (RULE.dark ? 0.5 : 0.45 * info.night).toFixed(2) + ")"; g.fillRect(ox, oy, MAP_W * sc, MAP_H * sc); }
+    const u = Math.max(2.2, sc * (big ? 0.55 : 0.9));
+    const t = performance.now() / 1000;
+    for (const mk of mapMarks()) {
+      const x = ox + mk.x * sc, y = oy + mk.y * sc;
+      if (mk.k === "fire") {
+        g.fillStyle = "rgba(255,140,40,0.35)"; g.beginPath(); g.arc(x, y, u * 2.4, 0, PI2); g.fill();
+        g.fillStyle = "#ffb43a"; g.beginPath(); g.arc(x, y, u * 1.1, 0, PI2); g.fill();
+      } else if (mk.k === "home") {
+        g.fillStyle = "#e7c08a"; g.strokeStyle = "#5a3a1a"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x, y - u * 1.4); g.lineTo(x + u * 1.3, y); g.lineTo(x + u, y + u); g.lineTo(x - u, y + u); g.lineTo(x - u * 1.3, y); g.closePath(); g.fill(); g.stroke();
+      } else if (mk.k === "paw") {
+        g.fillStyle = "#ffe7b0"; g.beginPath(); g.arc(x, y, u * 0.9, 0, PI2); g.fill();
+        g.fillStyle = "#7a4e20"; g.beginPath(); g.arc(x, y, u * 0.45, 0, PI2); g.fill();
+      } else if (mk.k === "goal") {
+        const r = u * (1.6 + 0.3 * Math.sin(t * 4));
+        g.fillStyle = "#ffd447"; g.strokeStyle = "#5a3d00"; g.lineWidth = 1;
+        g.beginPath();
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); }
+        g.closePath(); g.fill(); g.stroke();
+      }
+    }
+    const placed = [];
+    for (const p of mapPlayers()) {
+      const x = ox + p.x * sc, y = oy + p.y * sc;
+      if (p.pet) { g.fillStyle = "#c8f7a0"; g.beginPath(); g.arc(x, y, u * 0.8, 0, PI2); g.fill(); continue; }
+      const col = mp ? colorOf(p.id) : "#ffffff";
+      const r = u * (p.me ? 1.7 : 1.5);
+      if (p.me) { g.strokeStyle = "rgba(255,255,255," + (0.4 + 0.4 * Math.sin(t * 5)).toFixed(2) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 3, 0, PI2); g.stroke(); }
+      g.fillStyle = col; g.strokeStyle = "#101010"; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(x, y, r, 0, PI2); g.fill(); g.stroke();
+      if (big) {
+        g.font = "700 " + Math.round(Math.max(11, sc * 1.3)) + "px 'Segoe UI', Tahoma, Arial, sans-serif";
+        g.textAlign = "center"; g.textBaseline = "bottom";
+        const ic = (CHAR_CARD[validChar(p.c)] || {}).icon || "";
+        g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,0.75)";
+        const label = ic + " " + mpClean(p.n, "Bạn chơi") + (p.me ? " (bạn)" : "");
+        const fh = Math.round(Math.max(11, sc * 1.3)) + 3, lw = g.measureText(label).width;
+        let ly = y - r - 2;
+        // tránh chữ đè nhau khi hai người đứng gần
+        for (let k = 0; k < 4; k++) {
+          const hit = placed.some(function (q) { return Math.abs(q.x - x) < (q.w + lw) / 2 && Math.abs(q.y - ly) < fh; });
+          if (!hit) break;
+          ly -= fh;
+        }
+        placed.push({ x: x, y: ly, w: lw });
+        g.strokeText(label, x, ly); g.fillStyle = col; g.fillText(label, x, ly);
+      }
+    }
+    g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 1;
+    g.strokeRect(ox + 0.5, oy + 0.5, MAP_W * sc - 1, MAP_H * sc - 1);
+  }
+  function updateMiniMap(dt) {
+    const cv = $("miniMap");
+    if (!cv || !state || screen !== "play") return;
+    const n = performance.now();
+    if (n - mmBaseT > 1200 || !mmBase || mmBase.width !== MAP_W) { mmBaseT = n; mmBuildBase(); }
+    if (n - mmT < (gfxLow ? 250 : 100)) return;
+    mmT = n;
+    const css = cv.clientWidth || 100;
+    const px = Math.round(css * Math.min(2, window.devicePixelRatio || 1));
+    if (cv.width !== px) { cv.width = px; cv.height = px; }
+    drawMapTo(cv, false);
+    if (!$("bigMapModal").classList.contains("hidden")) drawBigMap();
+  }
+  function drawBigMap() {
+    const cv = $("bigMap");
+    const room = (cv.parentElement && cv.parentElement.clientWidth) ? cv.parentElement.clientWidth - 36 : window.innerWidth * 0.8;
+    const css = Math.floor(Math.max(160, Math.min(room, window.innerHeight * 0.66, 560)));
+    cv.style.width = css + "px"; cv.style.height = css + "px";
+    const px = Math.round(css * Math.min(2, window.devicePixelRatio || 1));
+    if (cv.width !== px) { cv.width = px; cv.height = px; }
+    drawMapTo(cv, true);
+    const leg = $("bigMapLegend");
+    const items = mapPlayers().filter(function (p) { return !p.pet; }).map(function (p) {
+      return '<span class="mlItem"><i style="background:' + (mp ? colorOf(p.id) : "#fff") + '"></i>' + escHtml(((CHAR_CARD[validChar(p.c)] || {}).icon || "") + " " + mpClean(p.n, "Bạn chơi") + (p.me ? " (bạn)" : "")) + "</span>";
+    });
+    const html = items.join("") + '<span class="mlItem">🔥 lửa trại</span><span class="mlItem">🏠 lều, nhà, rương</span>' + (mp ? "" : '<span class="mlItem">🐾 thú thuần hoá được</span>') + '<span class="mlItem">⭐ mục tiêu</span>';
+    if (leg._h !== html) { leg._h = html; leg.innerHTML = html; }
+  }
+  function escHtml(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function openBigMap() { if (!state) return; if (chatOpen) toggleChat(false); mmBuildBase(); $("bigMapModal").classList.remove("hidden"); drawBigMap(); }
+  function closeBigMap() { $("bigMapModal").classList.add("hidden"); }
+
+  // ----- Nhiệm vụ trực quan: thẻ có biểu tượng, thanh tiến độ, mũi tên chỉ đường -----
+  const MVIS = {
+    wood20: { ic: "🪵", k: "wood", n: 20, find: "tree" }, stone10: { ic: "🪨", k: "stone", n: 10, find: "rock" }, berry10: { ic: "🫐", k: "berries", n: 10, find: "bush" },
+    axe: { ic: "🪓", k: "axe" }, spear: { ic: "🔱", k: "spear" }, fire: { ic: "🔥", k: "fire" }, kill3: { ic: "🏹", k: "kills", n: 3, find: "prey" },
+    bear: { ic: "🐻", k: "bears", n: 1, find: "bear" }, tent: { ic: "⛺", k: "b_tent" }, wood: { ic: "🏠", k: "b_wood" }, brick: { ic: "🧱", k: "b_brick" },
+    storm: { ic: "⛈️", k: "storms", n: 1 }, night: { ic: "🌙", k: "night" }, game1: { ic: "🏁", k: "games", n: 1 }, rankB: { ic: "🏅" }
+  };
+  function missionProg(m) {
+    const v = MVIS[m.id] || {};
+    if (prog.done[m.id]) return { cur: 1, max: 1, txt: "Xong" };
+    const l = prog.life || {};
+    if (v.n) { const c = Math.min(v.n, +l[v.k] || 0); return { cur: c, max: v.n, txt: c + "/" + v.n }; }
+    return { cur: 0, max: 1, txt: "Chưa xong" };
+  }
+  function renderMissionCards() {
+    const list = $("missionList");
+    if (!list) return;
+    list.innerHTML = "";
+    list.className = "missionGrid";
+    const done = MISSIONS.filter(function (m) { return prog.done[m.id]; }).length;
+    const head = document.createElement("div");
+    head.className = "missionHead";
+    head.textContent = "Đã xong " + done + "/" + MISSIONS.length + " nhiệm vụ";
+    list.appendChild(head);
+    const order = MISSIONS.slice().sort(function (a, b) { return (prog.done[a.id] ? 1 : 0) - (prog.done[b.id] ? 1 : 0); });
+    for (const m of order) {
+      const pr = missionProg(m);
+      const card = document.createElement("div");
+      card.className = "mCard" + (prog.done[m.id] ? " done" : "");
+      const ic = document.createElement("div"); ic.className = "mIc"; ic.textContent = prog.done[m.id] ? "✅" : (MVIS[m.id] || {}).ic || "⭐";
+      const body = document.createElement("div"); body.className = "mBody";
+      const nm = document.createElement("div"); nm.className = "mName"; nm.textContent = m.name;
+      const bar = document.createElement("div"); bar.className = "mBar";
+      const fill = document.createElement("i"); fill.style.width = Math.round(pr.cur / pr.max * 100) + "%"; bar.appendChild(fill);
+      const meta = document.createElement("div"); meta.className = "mMeta"; meta.textContent = pr.txt + " · +" + m.reward + " XP";
+      body.appendChild(nm); body.appendChild(bar); body.appendChild(meta);
+      card.appendChild(ic); card.appendChild(body);
+      list.appendChild(card);
+    }
+  }
+  function curMission() {
+    for (const m of MISSIONS) if (!prog.done[m.id]) return m;
+    return null;
+  }
+  let mTgt = null, mTgtT = 0, mHudKey = "";
+  function updateMissionHud() {
+    const el = $("missionHud");
+    if (!el || !state) return;
+    const m = curMission();
+    if (!m || mp) { if (!el.classList.contains("hidden")) el.classList.add("hidden"); mTgt = null; return; }
+    const pr = missionProg(m);
+    const key = m.id + pr.txt;
+    if (key !== mHudKey) {
+      mHudKey = key;
+      el.classList.remove("hidden");
+      $("mhIc").textContent = (MVIS[m.id] || {}).ic || "⭐";
+      $("mhName").textContent = m.name;
+      $("mhTxt").textContent = pr.txt;
+      $("mhFill").style.width = Math.round(pr.cur / pr.max * 100) + "%";
+    }
+    const n = performance.now();
+    if (n - mTgtT > 900) { mTgtT = n; mTgt = findMissionTarget(MVIS[m.id] && MVIS[m.id].find); }
+  }
+  function findMissionTarget(kind) {
+    if (!kind || !state) return null;
+    const s = state, p = s.player;
+    let best = null, bd = 1e9;
+    if (kind === "prey" || kind === "bear") {
+      for (const a of s.animals) {
+        if (kind === "prey" ? !(a.kind === "rabbit" || a.kind === "deer") : a.kind !== "bear") continue;
+        const d = Math.hypot(a.x - p.x, a.y - p.y);
+        if (d < bd) { bd = d; best = { x: a.x, y: a.y }; }
+      }
+      return best;
+    }
+    const want = kind === "tree" ? T.TREE : kind === "rock" ? T.ROCK : T.BUSH;
+    const R = 22, px = Math.floor(p.x), py = Math.floor(p.y);
+    for (let y = Math.max(0, py - R); y <= Math.min(MAP_H - 1, py + R); y++) {
+      for (let x = Math.max(0, px - R); x <= Math.min(MAP_W - 1, px + R); x++) {
+        const c = s.grid[y * MAP_W + x];
+        if (!c || c.t !== want) continue;
+        if (want === T.BUSH && !(c.berries > 0)) continue;
+        const d = Math.hypot(x + 0.5 - p.x, y + 0.5 - p.y);
+        if (d < bd) { bd = d; best = { x: x + 0.5, y: y + 0.5 }; }
+      }
+    }
+    return best;
+  }
+  function drawMissionArrow(camX, camY) {
+    if (!mTgt || !state || mp || screen !== "play") return;
+    const p = state.player;
+    const dx = mTgt.x - p.x, dy = mTgt.y - p.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 2.2) return;
+    const a = Math.atan2(dy, dx);
+    const sx = (p.x * TILE - camX) * ZOOM, sy = (p.y * TILE - camY) * ZOOM - 20;
+    const t = performance.now() / 1000;
+    const R = 62 + Math.sin(t * 5) * 3;
+    ctx.save();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.translate(sx + Math.cos(a) * R, sy + Math.sin(a) * R);
+    ctx.rotate(a);
+    ctx.fillStyle = "#7ef0a0"; ctx.strokeStyle = "#0e4a24"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-7, -8); ctx.lineTo(-3, 0); ctx.lineTo(-7, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.rotate(-a);
+    ctx.font = "15px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const m = curMission();
+    ctx.fillText((m && MVIS[m.id] && MVIS[m.id].ic) || "", -Math.cos(a) * 20, -Math.sin(a) * 20);
+    ctx.restore();
+  }
+
+  // ----- Thuần hoá thú trực quan -----
+  const PET_INFO = {
+    dog: { ic: "🐕", what: "Cắn sói ở gần bạn", where: "hay ở bìa rừng" },
+    cat: { ic: "🐈", what: "Mỗi 30 giây mang về 1 thịt", where: "hay ở gần bụi cây" },
+    goat: { ic: "🐐", what: "Mỗi 45 giây cho sữa, +8 no", where: "hay ở bãi cỏ trống" }
+  };
+  function petCanvas(kind, tame) {
+    const cv = document.createElement("canvas");
+    cv.width = 96; cv.height = 80; cv.className = "petPic";
+    const g = cv.getContext("2d");
+    const save = ctx;
+    ctx = g;
+    try {
+      g.translate(48, 50); g.scale(2.2, 2.2);
+      drawPetBody(0, 0, kind, 0, false, 1, tame);
+    } catch (e) { /* bỏ qua */ } finally { ctx = save; }
+    return cv;
+  }
+  function renderPets() {
+    const s = state;
+    const box = $("petList");
+    box.innerHTML = "";
+    const inGame = !!(s && screen === "play");
+    const have = inGame && !mp ? s.pets.length : 0;
+    $("petCount").textContent = mp ? "Chơi chung chưa thuần hoá được thú. Hãy chơi một mình để có bạn đồng hành."
+      : inGame ? "Bạn đang có " + have + "/3 thú cưng · trong túi có " + (s.inv.meat || 0) + " 🍖 thịt" : "Vào trận để đếm thú cưng của bạn.";
+    for (const k of PET_KINDS) {
+      const info = PET_INFO[k];
+      const own = inGame && !mp && s.pets.some(function (p) { return p.kind === k; });
+      const wild = inGame && !mp ? s.animals.filter(function (a) { return a.kind === k; }) : [];
+      const card = document.createElement("div");
+      card.className = "petCard" + (own ? " own" : "");
+      card.appendChild(petCanvas(k, own));
+      const b = document.createElement("div"); b.className = "petBody";
+      const nm = document.createElement("div"); nm.className = "petName"; nm.textContent = info.ic + " " + ANIMALS[k].name;
+      const w = document.createElement("div"); w.className = "petWhat"; w.textContent = info.what;
+      const need = document.createElement("div"); need.className = "petNeed"; need.textContent = "Cần: 🍖🍖🍖 (ném 3 lần) · " + info.where;
+      const st = document.createElement("div"); st.className = "petState";
+      if (own) st.textContent = "✅ Đang đi theo bạn";
+      else if (wild.length) {
+        const best = wild.reduce(function (a, c) { return (c.tame || 0) > (a.tame || 0) ? c : a; }, wild[0]);
+        st.textContent = "🌿 Có " + wild.length + " con hoang trên bản đồ (dấu 🐾)" + (best.tame ? " · đã dụ " + best.tame + "/3" : "");
+      } else st.textContent = inGame ? "Chưa thấy con hoang nào. Chờ một lúc sẽ xuất hiện." : "Chưa có";
+      b.appendChild(nm); b.appendChild(w); b.appendChild(need); b.appendChild(st);
+      card.appendChild(b);
+      box.appendChild(card);
+    }
+  }
+  function openPets() { if (chatOpen) toggleChat(false); renderPets(); $("petModal").classList.remove("hidden"); }
+  // Trên đầu thú hoang: 3 chấm dụ, và gợi ý 🍖 khi bạn đang mang thịt ở gần
+  function drawTameHint(a, now) {
+    if (mp || !state || !ANIMALS[a.kind] || !ANIMALS[a.kind].pet) return;
+    const p = state.player;
+    const near = Math.hypot(a.x - p.x, a.y - p.y) < 5;
+    const x = a.x * TILE, y = a.y * TILE - 24 + Math.sin(now * 4) * 1.5;
+    if (a.tame) {
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = i < a.tame ? "#ffd447" : "rgba(255,255,255,0.45)";
+        ctx.strokeStyle = "rgba(60,40,0,0.7)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x - 8 + i * 8, y, 3, 0, PI2); ctx.fill(); ctx.stroke();
+      }
+    } else if (near && state.inv.meat > 0) {
+      ctx.font = "12px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🍖?", x, y);
+    }
+  }
+  function petChip() {
+    if (mp || !state) return "";
+    return '<span class="chip petChip" title="Thú cưng: chạm để xem cách thuần hoá">🐾<b>' + state.pets.length + "/3</b></span>";
+  }
+
+  // ----- Bảng xếp hạng: bục 1-2-3 -----
+  function renderPodium(rows) {
+    const pod = $("lbPodium");
+    if (!pod) return;
+    pod.innerHTML = "";
+    if (!rows || !rows.length) { pod.classList.add("hidden"); return; }
+    pod.classList.remove("hidden");
+    const order = [1, 0, 2];
+    order.forEach(function (i) {
+      const e = rows[i];
+      const col = document.createElement("div");
+      col.className = "podCol p" + (i + 1) + (e ? "" : " empty");
+      if (e) {
+        const cv = document.createElement("canvas"); cv.width = 84; cv.height = 96; cv.className = "podPic";
+        drawPortrait(cv, validChar(e.c), 0);
+        const acc = document.createElement("div"); acc.className = "podAcc"; acc.textContent = accIcon(validAcc(e.a));
+        const nm = document.createElement("div"); nm.className = "podName"; nm.textContent = mpClean(e.n, "Người chơi");
+        const sc = document.createElement("div"); sc.className = "podScore"; sc.textContent = String(toInt(e.s, 0, 1e7) || 0);
+        col.appendChild(acc); col.appendChild(cv); col.appendChild(nm); col.appendChild(sc);
+        if (e.id === lbPid()) col.classList.add("me");
+      }
+      const st = document.createElement("div"); st.className = "podStep"; st.textContent = i === 0 ? "🥇 1" : i === 1 ? "🥈 2" : "🥉 3";
+      col.appendChild(st);
+      pod.appendChild(col);
+    });
+  }
+
+  // ----- Ô nhập mã phòng trực quan -----
+  function refreshCodeBoxes() {
+    const v = ($("roomCode").value || "").replace(/\D/g, "").slice(0, 5);
+    if ($("roomCode").value !== v) $("roomCode").value = v;
+    const boxes = document.querySelectorAll("#codeBoxes .cb");
+    boxes.forEach(function (b, i) {
+      b.textContent = v[i] || "";
+      b.classList.toggle("on", i === v.length && document.activeElement === $("roomCode"));
+      b.classList.toggle("fill", !!v[i]);
+    });
+    $("btnJoin").classList.toggle("ready", v.length >= 4);
+  }
+  function pasteCode() {
+    const use = function (t) {
+      const m = /(\d{4,5})/.exec(String(t || ""));
+      if (m) { $("roomCode").value = m[1]; refreshCodeBoxes(); mpSetStatus("Đã dán mã " + m[1] + ". Bấm 🔑 Vào phòng."); }
+      else mpSetStatus("Trong bộ nhớ tạm chưa có mã phòng 4–5 số.");
+    };
+    if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(use, function () { $("roomCode").focus(); mpSetStatus("Không đọc được bộ nhớ tạm. Hãy gõ mã vào ô."); });
+    else { $("roomCode").focus(); mpSetStatus("Hãy gõ mã vào ô."); }
+  }
+  function lobbyPortraits() {
+    const m = mp;
+    if (!m) return;
+    const box = $("lobbyList");
+    box.innerHTML = "";
+    box.classList.add("lobbyCards");
+    const list = m.rosterList || [];
+    for (let i = 0; i < MP.MAX_PLAYERS; i++) {
+      const p = list[i];
+      const card = document.createElement("div");
+      card.className = "lobbyCard" + (p ? "" : " empty");
+      if (p) {
+        const cv = document.createElement("canvas"); cv.width = 72; cv.height = 84;
+        drawPortrait(cv, validChar(p.c), 0);
+        const acc = document.createElement("div"); acc.className = "podAcc"; acc.textContent = accIcon(validAcc(p.q));
+        const nm = document.createElement("div"); nm.className = "lcName"; nm.textContent = (p.i === m.hostId ? "👑 " : "") + mpClean(p.n, "Khách") + (p.i === m.id ? " (bạn)" : "");
+        nm.style.color = colorOf(p.i);
+        const ch = document.createElement("div"); ch.className = "lcChar"; ch.textContent = charById(validChar(p.c)).name;
+        card.appendChild(acc); card.appendChild(cv); card.appendChild(nm); card.appendChild(ch);
+      } else {
+        const ph = document.createElement("div"); ph.className = "lcWait"; ph.textContent = "⏳"; card.appendChild(ph);
+        const nm = document.createElement("div"); nm.className = "lcChar"; nm.textContent = "Chờ bạn bè"; card.appendChild(nm);
+      }
+      box.appendChild(card);
+    }
+  }
+
+  // ----- Biểu trưng và tranh cảnh cho thẻ vùng -----
+  const MAP_EMBLEM = {
+    nga_son: "🍉", chu_xa: "☀️", rung_gia: "🦅", tan_vien: "⛰️", van_lang: "🥁", son_doong: "🔦", da_lat: "❄️", pho_bien: "🛟"
+  };
+  function shadeHex(hex, k) {
+    if (k >= 0) return lightenHex(hex, k);
+    const c = hexRgb(hex).map(function (v) { return Math.round(v * (1 + k)); });
+    return "rgb(" + c.join(",") + ")";
+  }
+  function drawMapScene(g, m, W, H) {
+    const sky = MAP_SKY[m.id] || "#9fd8f5";
+    const night = m.id === "son_doong";
+    const sg = g.createLinearGradient(0, 0, 0, H * 0.65);
+    sg.addColorStop(0, night ? "#14121c" : shadeHex(sky, -0.18));
+    sg.addColorStop(1, night ? "#3a3646" : lightenHex(sky, 0.25));
+    g.fillStyle = sg; g.fillRect(0, 0, W, H);
+    // mặt trời / trăng có quầng
+    const sx = W * 0.82, sy = H * 0.2;
+    const halo = g.createRadialGradient(sx, sy, 2, sx, sy, 34);
+    halo.addColorStop(0, m.id === "chu_xa" ? "rgba(255,240,170,0.95)" : "rgba(255,255,235,0.9)"); halo.addColorStop(1, "rgba(255,255,235,0)");
+    g.fillStyle = halo; g.beginPath(); g.arc(sx, sy, 34, 0, Math.PI * 2); g.fill();
+    g.fillStyle = m.id === "chu_xa" ? "#ffe680" : "#fffbe8"; g.beginPath(); g.arc(sx, sy, 11, 0, Math.PI * 2); g.fill();
+    // đồi xa, đồi gần
+    const base = (m.pal && m.pal.base && m.pal.base[0]) || "#4c8a3c";
+    const hill = function (y0, amp, col, seed) {
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+      for (let x = 0; x <= W; x += 8) g.lineTo(x, y0 - Math.sin(x / W * 6 + seed) * amp - Math.sin(x / W * 13 + seed * 2) * amp * 0.35);
+      g.lineTo(W, H); g.closePath(); g.fill();
+    };
+    if (m.id === "tan_vien" || m.id === "da_lat" || m.id === "rung_gia") {
+      g.fillStyle = shadeHex(base, -0.25);
+      g.beginPath(); g.moveTo(W * 0.05, H * 0.62); g.lineTo(W * 0.3, H * 0.18); g.lineTo(W * 0.55, H * 0.62); g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.85)";
+      g.beginPath(); g.moveTo(W * 0.3, H * 0.18); g.lineTo(W * 0.36, H * 0.3); g.lineTo(W * 0.24, H * 0.3); g.closePath(); g.fill();
+    }
+    hill(H * 0.58, 8, shadeHex(base, -0.1), 1.3);
+    hill(H * 0.7, 6, base, 2.1);
+    if (m.lakes >= 4 || m.id === "nga_son" || m.id === "pho_bien") {
+      const wg = g.createLinearGradient(0, H * 0.7, 0, H * 0.82);
+      wg.addColorStop(0, "rgba(90,170,225,0.9)"); wg.addColorStop(1, "rgba(40,110,180,0.9)");
+      g.fillStyle = wg; g.fillRect(0, H * 0.72, W, H * 0.09);
+      g.fillStyle = "rgba(255,255,255,0.6)";
+      for (let i = 0; i < 8; i++) g.fillRect((i * 41) % W, H * 0.74 + (i % 3) * 4, 12, 1.5);
+    }
+    for (let i = 0; i < 11; i++) {
+      const x = ((i * 37) % 100) / 100 * W;
+      const y = H * 0.68 + ((i * 53) % 30) / 100 * H * 0.3;
+      const s = 0.7 + ((i * 17) % 10) / 20;
+      drawThumbTree(g, m.tk, x, y, s);
+    }
+    if (night) {
+      g.fillStyle = "rgba(255,240,180,0.18)";
+      g.beginPath(); g.moveTo(W * 0.15, H * 0.75); g.lineTo(W * 0.6, H * 0.35); g.lineTo(W * 0.68, H * 0.5); g.closePath(); g.fill();
+    }
+    // huy hiệu tròn biểu trưng của vùng
+    const bx = 30, by = 30;
+    const bg = g.createRadialGradient(bx - 6, by - 6, 2, bx, by, 24);
+    bg.addColorStop(0, "#fff2c4"); bg.addColorStop(1, "#d79a2c");
+    g.fillStyle = bg; g.strokeStyle = "#5a3a0a"; g.lineWidth = 3;
+    g.beginPath(); g.arc(bx, by, 22, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.font = "24px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(MAP_EMBLEM[m.id] || "🔥", bx, by + 1);
   }
   function mpPub(obj) {
     const m = mp;
@@ -7758,6 +8777,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (!validId(m.f) || m.f === me.id) return;
     if (m.to !== undefined && m.to !== me.id) return;
     if (me.probing) { if (m.t === "snap") me.collide = true; return; }
+    if (m.t === "chat" || m.t === "voice") { chatRecv(m); return; }
     if (me.isHost) mpHostRecv(m); else mpGuestRecv(m);
   }
 
@@ -7928,16 +8948,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     const m = mp;
     if (!m || !m.joined || m.started) return;
     $("lobbyCode").textContent = m.code;
-    const box = $("lobbyList");
-    box.innerHTML = "";
     const list = m.rosterList || [];
-    for (const p of list) {
-      const row = document.createElement("div");
-      row.className = "lobbyRow";
-      const name = mpClean(p.n, "Khách");
-      row.textContent = (p.i === m.hostId ? "👑 " : "") + ((CHAR_CARD[validChar(p.c)] || {}).icon || "") + accIcon(validAcc(p.q)) + " " + name + (p.i === m.id ? " (bạn)" : "") + " · " + charById(validChar(p.c)).name;
-      box.appendChild(row);
-    }
+    lobbyPortraits();
     $("lobbyCount").textContent = list.length + "/" + MP.MAX_PLAYERS + " người" + (m.roomMap ? " · " + mapById(m.roomMap).name + (m.roomL2 ? " · Cấp 2 (30 ngày)" : " · Cấp 1 (7 ngày)") : "");
     $("btnStartRoom").classList.toggle("hidden", !m.isHost);
     $("btnStartRoom").disabled = list.length < 2;
@@ -8625,7 +9637,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const rq = /[?&]room=(\d{4,5})\b/.exec(location.search);
     if (rq) {
       $("roomCode").value = rq[1];
-      mpSetStatus("Bạn được mời vào phòng " + rq[1] + ". Chọn nhân vật rồi bấm 🔑 Nhập mã phòng.");
+      mpSetStatus("Bạn được mời vào phòng " + rq[1] + ". Chọn nhân vật rồi bấm 🔑 Vào phòng.");
       setTimeout(function () { try { $("btnJoin").scrollIntoView({ block: "center" }); } catch (e) { /* bỏ qua */ } }, 300);
     }
     bindButton("btnLeaveLobby", function () {
@@ -8878,19 +9890,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const g = c.getContext("2d");
     const W = c.width, H = c.height;
     g.clearRect(0, 0, W, H);
-    g.fillStyle = MAP_SKY[m.id] || "#9fd8f5";
-    g.fillRect(0, 0, W, H);
-    g.fillStyle = "rgba(255,255,230,0.85)";
-    g.beginPath(); g.arc(W * 0.85, H * 0.18, 12, 0, Math.PI * 2); g.fill();
-    g.fillStyle = m.pal.base[0];
-    g.fillRect(0, H * 0.6, W, H * 0.4);
-    if (m.lakes >= 4) { g.fillStyle = "rgba(60,140,200,0.75)"; g.fillRect(0, H * 0.72, W, H * 0.06); }
-    for (let i = 0; i < 9; i++) {
-      const x = ((i * 37) % 100) / 100 * W;
-      const y = H * 0.66 + ((i * 53) % 30) / 100 * H * 0.3;
-      const s = 0.7 + ((i * 17) % 10) / 20;
-      drawThumbTree(g, m.tk, x, y, s);
-    }
+    drawMapScene(g, m, W, H);
     g.fillStyle = "rgba(0,0,0,0.38)";
     g.fillRect(0, H - 28, W, 28);
     g.fillStyle = "#fff";
@@ -8912,7 +9912,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const open = mapOpen(mapIdx);
     if (open) $("mapSelect").value = m.id;
     drawMapThumb(m, !open);
-    $("mapCardName").textContent = (open ? "" : "🔒 ") + m.name + "  (" + (mapIdx + 1) + "/" + MAPS.length + ")";
+    $("mapCardName").textContent = (open ? (MAP_EMBLEM[m.id] || "") + " " : "🔒 ") + m.name + "  (" + (mapIdx + 1) + "/" + MAPS.length + ")";
     const r = MAP_RULES[m.id];
     $("mapStory").textContent = open
       ? m.story + (r && r.hint ? "\n\nCơ chế: " + r.hint : "")
@@ -8980,7 +9980,13 @@ body.kid .tb[data-act="bag"] { display: none; }
   })();
 
   // ===================== BÀN PHÍM =====================
+  function typingIn(e) {
+    const t = e.target;
+    return !!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable));
+  }
   window.addEventListener("keydown", function (e) {
+    if (typingIn(e)) return;
+    if (e.code === "Enter" && screen === "play" && mp && mp.joined && !KID) { toggleChat(true); setTimeout(function () { try { $("chatInput").focus(); } catch (err) { /* bỏ qua */ } }, 0); e.preventDefault(); return; }
     if (keyMap[e.code]) {
       keys[keyMap[e.code]] = true;
       e.preventDefault();
@@ -9004,6 +10010,7 @@ body.kid .tb[data-act="bag"] { display: none; }
 
   window.addEventListener("keyup", function (e) {
     if (keyMap[e.code]) keys[keyMap[e.code]] = false;
+    if (typingIn(e)) return;
   });
 
   window.addEventListener("blur", function () {
@@ -9112,7 +10119,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   // ===================== NÚT BẤM =====================
   function gamePaused() {
     if (mp) return false;
-    return $("hud").classList.contains("menu") || dlgOpen() || !$("gearModal").classList.contains("hidden") || stashOpen() || !$("guideModal").classList.contains("hidden");
+    return $("hud").classList.contains("menu") || dlgOpen() || !$("gearModal").classList.contains("hidden") || stashOpen() || !$("guideModal").classList.contains("hidden") || !$("bigMapModal").classList.contains("hidden") || !$("petModal").classList.contains("hidden");
   }
   function setMenu(on) { $("hud").classList.toggle("menu", !!on); document.body.classList.toggle("paused", !!on); }
   function bindButton(id, fn) {
@@ -9155,7 +10162,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   bindButton("btnStashTake", function () { stashAll(-1); });
   bindButton("btnStashSleep", function () { closeStash(); survSleep(); });
   $("sleepBadge").addEventListener("pointerdown", function (e) { e.preventDefault(); survWake("Bạn đã thức dậy."); });
-  $("invList").addEventListener("click", function () { openBag(); });
+  $("invList").addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest(".petChip")) { openPets(); return; } openBag(); });
   Object.keys(STAT_TIP).forEach(function (id) {
     $(id).addEventListener("click", function (e) { e.stopPropagation(); toast(STAT_TIP[id]); });
   });
@@ -9221,6 +10228,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   let lastT = performance.now();
 
   function frame(now) {
+    fpsTrack(now - lastT);
     let dt = (now - lastT) / 1000;
     lastT = now;
     if (dt > 0.05) dt = 0.05;
@@ -9263,7 +10271,38 @@ body.kid .tb[data-act="bag"] { display: none; }
     placeAt: placeAt, doEat: doEat, survAct: survAct, mapOpen: mapOpen, startNewGame: startNewGame, showMapCard: showMapCard, endGame: endGame,
     get stashAt() { return stashAt; }, get KID() { return KID; }, serialize: serialize, deserialize: deserialize, get dbg() { return { screen: screen, paused: gamePaused(), hitStop: hitStop, guest: isGuest() }; },
     get mp() { return mp; }, stashMove: stashMove, stashTarget: stashTarget, guestHitWolf: guestHitWolf, attackWolf: attackWolf, lbRecord: lbRecord, dayKeyVN: dayKeyVN, weekKeyVN: weekKeyVN,
-    lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss };
+    lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss,
+    get chatLog() { return chatLog; }, chatSend: chatSend, toggleChat: toggleChat, openBigMap: openBigMap, openPets: openPets, get fps() { return fpsNow; }, setGfx: setGfx, get gfxLow() { return gfxLow; },
+    curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet };
+  // Vòng 7: nút và ô mới
+  buildChatUI();
+  bindButton("btnPaste", pasteCode);
+  $("roomCode").addEventListener("input", refreshCodeBoxes);
+  $("roomCode").addEventListener("focus", refreshCodeBoxes);
+  $("roomCode").addEventListener("blur", refreshCodeBoxes);
+  refreshCodeBoxes();
+  bindButton("btnPets", openPets);
+  bindButton("btnPetsHud", function () { setMenu(false); openPets(); });
+  bindButton("btnGuidePets", function () { $("guideModal").classList.add("hidden"); openPets(); });
+  bindButton("btnPetClose", function () { $("petModal").classList.add("hidden"); });
+  bindButton("btnMapHud", function () { setMenu(false); openBigMap(); });
+  bindButton("btnBigMapClose", closeBigMap);
+  $("bigMapModal").addEventListener("click", function (e) { if (e.target === $("bigMapModal")) closeBigMap(); });
+  $("miniMap").addEventListener("click", function (e) { e.stopPropagation(); openBigMap(); });
+  $("missionHud").addEventListener("click", function (e) { e.stopPropagation(); openProg(); });
+  const gfxCycle = function () { setGfx(gfxMode === "auto" ? "high" : gfxMode === "high" ? "low" : "auto"); toast("Đồ hoạ: " + GFX_NAMES[gfxMode]); };
+  bindButton("btnGfx", gfxCycle);
+  bindButton("btnGfxHud", gfxCycle);
+  refreshGfxButtons();
+  setInterval(function () {
+    const on = chatActive();
+    if (!on && (chatLog.length || chatOpen)) { chatLog = []; chatOpen = false; chatUnread = 0; for (const k in chatBub) delete chatBub[k]; }
+    if (on === $("chatDock").classList.contains("hidden")) renderChat();
+    placeChatDock();
+    // Khi đang mở bảng khác trong lúc chơi, khung chat lùi xuống dưới để không che
+    const under = screen === "play" && ($("hud").classList.contains("menu") || !!document.querySelector(".overlay:not(.hidden):not(#lobbyScreen)"));
+    $("chatDock").classList.toggle("under", under);
+  }, 400);
   requestAnimationFrame(frame);
 })();
 
