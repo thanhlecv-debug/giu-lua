@@ -801,6 +801,13 @@ body.kid .tb[data-act="bag"] { display: none; }
   .lbNameRow input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: inherit; font-size: 15px; }
   #lbModal { z-index: 60; }
   </style>
+  <style>
+  /* Khung menu luôn vừa màn hình và cuộn được bằng ngón tay (iOS Safari, Chrome Android) */
+  .overlay > .card { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .overlay .chestList, .overlay .lbList, .overlay .lobbyList, .overlay .stashList, .overlay .gearList, .overlay .craftList, .overlay .progScroll, .overlay .guide { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+  /* Màn ngang thấp: để cả khung cuộn, tránh danh sách lồng trong danh sách */
+  @media (max-height: 500px) { .overlay .lbList, .overlay .lobbyList, .overlay .gearList, .overlay .progScroll { max-height: none; overflow: visible; } }
+  </style>
   <style>#btnJoyToggle{display:none !important}</style>
 </head>
 <body>
@@ -9056,7 +9063,31 @@ body.kid .tb[data-act="bag"] { display: none; }
     });
   });
 
-  document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+  // Cho cuộn bằng ngón tay bên trong khung menu có thanh cuộn; còn lại (sân chơi, joystick) vẫn chặn cuộn trang
+  function touchScrollable(el, dy) {
+    for (let n = el; n && n.nodeType === 1 && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      if (n.id === "game" || n.id === "touch" || n.id === "joy") return false;
+      const cs = getComputedStyle(n);
+      const oy = cs.overflowY;
+      if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight + 1) {
+        if (dy === 0) return true;
+        // đã chạm đầu/cuối khung này thì thử khung bên ngoài
+        if (dy > 0 && n.scrollTop > 0) return true;
+        if (dy < 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
+      }
+      const ox = cs.overflowX;
+      if ((ox === "auto" || ox === "scroll") && n.scrollWidth > n.clientWidth + 1) return true;
+    }
+    return false;
+  }
+  let touchY0 = 0;
+  document.addEventListener("touchstart", function (e) { if (e.touches[0]) touchY0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    const t = e.touches[0];
+    const dy = t ? t.clientY - touchY0 : 0;
+    if (e.touches.length === 1 && touchScrollable(e.target, dy)) return;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
   // ===================== NÚT BẤM =====================
