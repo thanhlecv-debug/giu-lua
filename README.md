@@ -8,13 +8,13 @@ Trò chơi sinh tồn nhẹ nhàng chạy ngay trên trình duyệt, chơi đư�
 - Trên điện thoại nên xoay ngang để có màn hình rộng hơn.
 
 ## Mục tiêu
-Sống sót đủ số ngày của vùng đã chọn (5 ngày ở Cấp 1). Thắng bản 5 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 10 ngày, bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 7, 10 và cả bầy sói tràn tới đêm 5, 8. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
+Sống sót đủ số ngày của vùng đã chọn (4 ngày ở Cấp 1). Thắng bản 4 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 7 ngày, bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 5, 7 và cả bầy sói tràn tới đêm 4, 6. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
 
-Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 3, Cấp 2 sớm nhất ngày 5), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
+Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 3, Cấp 2 sớm nhất ngày 4), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
 
 ## Thời lượng
-- Mỗi ngày đêm dài 1 phút: ban ngày khoảng 37 giây (Ác mộng khoảng 34 giây) để đi kiếm đồ, săn và thuần hoá thú, đêm khoảng 20 giây.
-- Cấp 1 (5 ngày): 5 phút. Cấp 2 (10 ngày): 10 phút. 🎯 Thử thách hôm nay: 5 ngày ngắn, khoảng 3 phút. Thời lượng ghi ngay trên nút.
+- Mỗi ngày đêm dài khoảng 85 giây: ban ngày 60 giây (Ác mộng khoảng 53 giây) để đi kiếm đồ, săn và thuần hoá thú, đêm khoảng 25 giây.
+- Cấp 1 (4 ngày): khoảng 5,5 phút. Cấp 2 (7 ngày): khoảng 10 phút. 🎯 Thử thách hôm nay: 4 ngày ngắn, khoảng 3,5 phút. Thời lượng ghi ngay trên nút.
 - Ngủ ban đêm thì thời gian trôi nhanh, nên ván thật thường ngắn hơn.
 - Bấm ⏸ để tạm dừng lúc nào cũng được. Thoát giữa chừng vẫn ghi phần điểm đã chơi (từ 30 giây trở lên).
 
@@ -79,7 +79,7 @@ Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống
 - **✨ Rương bí ẩn**: có ngày xuất hiện một rương phát sáng gần trại (đánh dấu sao trên bản đồ nhỏ).
 
 ## Ngày và đêm
-- Trong khoảng một phần ba cuối ban ngày (khoảng 10 giây) trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
+- Trong khoảng một phần ba cuối ban ngày (khoảng 12 đến 15 giây) trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
 - Sói đông dần theo ngày, từ ngày 3 có bầy nhỏ, từ ngày 2 có sói lang thang ban ngày ở vùng xa trại. Ngày 1 giữ nhẹ cho người mới.
 - Mỗi sáng thỏ, nai và một con thú thuần hoá được (chó, mèo, dê, nếu bạn chưa có) xuất hiện sớm quanh trại.
 
@@ -109,7 +109,7 @@ Nhạc nền tự sáng tác bằng Web Audio (không dùng nhạc có bản quy
 Xem thêm: [So sánh với các game sinh tồn khác](docs/so-sanh.md).
 
 ## English (short)
-**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 5 one-minute days (Level 2: 10 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
+**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 4 days of about 85 seconds each (Level 2: 7 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
 
 - **Characters**: 12 chibi characters with active and passive skills, plus a creator with many options (eyes, face, shoes, hats, wings, capes, auras…). Your own characters come first in the list. When saved, a name gets 4 digits (e.g. `Lan #4821`); type that full name on another device to load it. **Share look** sends a link or `GL-…` code that only copies the look.
 - **Kid mode** works without reading: a bouncing hand points where to go, the button to press glows, prompts are read aloud (🔊 to hear again), and there is no losing.
