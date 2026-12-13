@@ -8,19 +8,20 @@ Trò chơi sinh tồn nhẹ nhàng chạy ngay trên trình duyệt, chơi đư�
 - Trên điện thoại nên xoay ngang để có màn hình rộng hơn.
 
 ## Mục tiêu
-Sống sót đủ số ngày của vùng đã chọn (7 ngày ở Cấp 1). Thắng bản 7 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 30 ngày, bản đồ rộng hơn, đổi mùa và có trùm vào đêm 10, 20, 30. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
+Sống sót đủ số ngày của vùng đã chọn (5 ngày ở Cấp 1). Thắng bản 5 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 10 ngày, bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 7, 10 và cả bầy sói tràn tới đêm 5, 8. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
 
-Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 4, Cấp 2 sớm nhất ngày 15), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
+Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 3, Cấp 2 sớm nhất ngày 5), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
 
 ## Thời lượng
-- Cấp 1 (7 ngày): khoảng 5 phút. Cấp 2 (30 ngày): khoảng 10 phút. 🎯 Thử thách hôm nay: khoảng 3 phút. Thời lượng ghi ngay trên nút.
+- Mỗi ngày đêm dài 1 phút: ban ngày khoảng 37 giây (Ác mộng khoảng 34 giây) để đi kiếm đồ, săn và thuần hoá thú, đêm khoảng 20 giây.
+- Cấp 1 (5 ngày): 5 phút. Cấp 2 (10 ngày): 10 phút. 🎯 Thử thách hôm nay: 5 ngày ngắn, khoảng 3 phút. Thời lượng ghi ngay trên nút.
 - Ngủ ban đêm thì thời gian trôi nhanh, nên ván thật thường ngắn hơn.
 - Bấm ⏸ để tạm dừng lúc nào cũng được. Thoát giữa chừng vẫn ghi phần điểm đã chơi (từ 30 giây trở lên).
 
 ## Mức khó
 - 🙂 **Thường** (điểm ×1): mặc định, bấm Chơi là vào ngay.
 - 🔥 **Khó** (điểm ×1,5): mở khi thắng một ván Thường. Sói đông hơn, đói khát và lạnh nhanh hơn, ít tài nguyên hơn.
-- 💀 **Ác mộng** (điểm ×2): mở khi thắng một ván Khó. Đêm dài hơn, sói khoẻ hơn, khởi đầu gần như tay trắng.
+- 💀 **Ác mộng** (điểm ×2): mở khi thắng một ván Khó. Đêm dài hơn, sói khoẻ hơn, khởi đầu gần như tay trắng. Riêng ngày 1 được nới: lạnh chậm hơn, sói ít và yếu hơn; từ ngày 2 giữ nguyên độ gắt.
 - Một bảng xếp hạng chung, mỗi dòng có biểu tượng mức khó. Thắng Khó và Ác mộng có huy hiệu riêng. Chế độ bé không đổi.
 
 ## Nhân vật và kỹ năng
@@ -78,11 +79,12 @@ Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống
 - **✨ Rương bí ẩn**: có ngày xuất hiện một rương phát sáng gần trại (đánh dấu sao trên bản đồ nhỏ).
 
 ## Ngày và đêm
-- Trong khoảng một phần ba cuối ban ngày (6 đến 15 giây tuỳ độ dài ngày) trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
+- Trong khoảng một phần ba cuối ban ngày (khoảng 10 giây) trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
 - Sói đông dần theo ngày, từ ngày 3 có bầy nhỏ, từ ngày 2 có sói lang thang ban ngày ở vùng xa trại. Ngày 1 giữ nhẹ cho người mới.
+- Mỗi sáng thỏ, nai và một con thú thuần hoá được (chó, mèo, dê, nếu bạn chưa có) xuất hiện sớm quanh trại.
 
 ## Điểm và xếp loại
-Điểm (trước khi nhân hệ số mức khó) = số ngày × 100 + gỗ + đá + quả × 2 + thú × 10, thắng +500, hoàn thành mục tiêu vùng +300 (làm được một phần thì được một phần), thắng mà máu chưa từng dưới 50 thì +80. Thắng thôi thường được hạng A; hạng S cần làm mục tiêu vùng hoặc chơi rất tốt.
+Điểm (trước khi nhân hệ số mức khó) = mốc ngày × 100 (sống tới cuối ván tính 700 cho Cấp 1, 3000 cho Cấp 2) + gỗ + đá + quả × 2 + thú × 10, thắng +500, hoàn thành mục tiêu vùng +300 (làm được một phần thì được một phần), thắng mà máu chưa từng dưới 50 thì +80. Thắng thôi thường được hạng A; hạng S cần làm mục tiêu vùng hoặc chơi rất tốt.
 
 ## Bảng xếp hạng
 - Chơi riêng hay chơi chung đều lên bảng (cột ghi 👤 Riêng hoặc 👥 Chung). Chế độ bé không tính điểm.
@@ -107,7 +109,7 @@ Nhạc nền tự sáng tác bằng Web Audio (không dùng nhạc có bản quy
 Xem thêm: [So sánh với các game sinh tồn khác](docs/so-sanh.md).
 
 ## English (short)
-**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 7 days (Level 2: 30 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
+**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 5 one-minute days (Level 2: 10 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
 
 - **Characters**: 12 chibi characters with active and passive skills, plus a creator with many options (eyes, face, shoes, hats, wings, capes, auras…). Your own characters come first in the list. When saved, a name gets 4 digits (e.g. `Lan #4821`); type that full name on another device to load it. **Share look** sends a link or `GL-…` code that only copies the look.
 - **Kid mode** works without reading: a bouncing hand points where to go, the button to press glows, prompts are read aloud (🔊 to hear again), and there is no losing.
