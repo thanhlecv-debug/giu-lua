@@ -1,13 +1,13 @@
-// Gộp điểm người chơi thành leaderboard.json (bảng Hôm nay và Tuần này, giờ Việt Nam).
-// Chạy bởi GitHub Action mỗi ~15 phút. Không cần khóa bí mật: chỉ đọc tin công khai trên máy chủ phòng chơi.
+// Gộp điểm người chơi thành leaderboard.json: bảng Hôm nay, Tuần này, Thử thách ngày (giờ Việt Nam),
+// số tim/lời khen trong tuần và điểm chấm game. Chạy bởi GitHub Action mỗi 5 phút (GitHub có thể chạy trễ).
+// Không cần khóa bí mật: chỉ đọc tin công khai (giữ lại) trên máy chủ phòng chơi.
+// Phần lõi giữa hai dấu "LÕI" được sinh từ parts/lbcore.js, giống hệt mã trong game.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const NS = "sm7d-k2v9q4";
 const BROKERS = (process.env.BROKER ? [process.env.BROKER] : ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"]);
 const OUT = process.env.OUT || "leaderboard.json";
 const LISTEN_MS = +(process.env.LISTEN_MS || 6000);
-const MAX_ROWS = 50;
-const MAX_SCORE = 60000;
 
 function vnDate(ms) { return new Date(ms + 7 * 3600 * 1000); }
 export function dayKeyVN(ms) { return vnDate(ms).toISOString().slice(0, 10); }
@@ -20,34 +20,97 @@ export function weekKeyVN(ms) {
   const wk = Math.ceil(((t - y0) / 86400000 + 1) / 7);
   return t.getUTCFullYear() + "-W" + (wk < 10 ? "0" : "") + wk;
 }
-const int = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : null);
-const word = (v) => (typeof v === "string" && /^[a-z0-9_]{1,24}$/.test(v) ? v : "");
-const name = (v) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>"'`&\\]/g, "").trim().slice(0, 16) || "Người chơi";
 
-// Một dòng điểm hợp lệ, hoặc null
-export function cleanEntry(id, e, key) {
-  if (!e || typeof e !== "object" || e.k !== key) return null;
-  const s = int(e.s, 0, MAX_SCORE), d = int(e.d, 0, 30);
-  if (s === null || d === null) return null;
-  return { id, n: name(e.n), c: word(e.c), a: word(e.a) || "none", m: word(e.m), l2: e.l2 ? 1 : 0, d, s, w: e.w ? 1 : 0, mp: e.mp ? 1 : 0, t: int(e.t, 0, 4e12) || 0 };
-}
-export function merge(old, msgs, now) {
-  const dk = dayKeyVN(now), wk = weekKeyVN(now);
-  const out = { v: 1, at: new Date(now).toISOString(), day: { k: dk, list: [] }, week: { k: wk, list: [] } };
-  for (const [tab, key] of [["day", dk], ["week", wk]]) {
-    const best = new Map();
-    const keep = (e) => { if (e && (!best.has(e.id) || best.get(e.id).s < e.s)) best.set(e.id, e); };
-    const prev = old && old[tab];
-    if (prev && prev.k === key && Array.isArray(prev.list)) for (const e of prev.list) if (e && /^[a-z0-9]{8,16}$/.test(e.id)) keep(cleanEntry(e.id, Object.assign({}, e, { k: key }), key));
-    for (const m of msgs) keep(cleanEntry(m.id, m[tab], key));
-    out[tab].list = [...best.values()].sort((a, b) => b.s - a.s || a.t - b.t).slice(0, MAX_ROWS);
+// ===== LÕI =====
+// ----- Lõi gộp bảng xếp hạng: dùng chung cho trình duyệt (đọc trực tiếp) và GitHub Action -----
+const LBC_MAX_SCORE = 60000, LBC_ROWS = 50;
+const LBC_BAD = ["đụ", "địt", "đjt", "lồn", "cặc", "buồi", "đéo", "đĩ", "vcl", "vkl", "đmm", "dmm", "clm", "fuck", "shit", "bitch", "dick", "cunt", "pussy", "nigger", "fag"];
+function lbcInt(v, lo, hi) { return Number.isInteger(v) && v >= lo && v <= hi ? v : null; }
+function lbcWord(v) { return typeof v === "string" && /^[a-z0-9_]{1,24}$/.test(v) ? v : ""; }
+function lbcId(v) { return typeof v === "string" && /^[a-z0-9]{8,16}$/.test(v) ? v : ""; }
+function lbcName(v) { return lbcText(v, 16) || "Người chơi"; }
+// Lọc chữ: bỏ ký tự điều khiển, đường link và từ tục cơ bản
+function lbcText(v, max) {
+  let s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>"'`&\\]/g, " ").replace(/\s+/g, " ").trim();
+  s = s.replace(/(https?:\/\/|www\.)\S*/gi, "").replace(/\b[\w-]+(\.[\w-]+)*\.(com|net|org|vn|io|me|ly|gg|xyz|info|co|app|link|top|site|online|tk|ru|cn|be|to|biz|club|shop|live|tv|cc)\b\S*/gi, "");
+  const low = s.toLowerCase();
+  for (const w of LBC_BAD) {
+    let i = low.indexOf(w);
+    while (i >= 0) { s = s.slice(0, i) + "*".repeat(w.length) + s.slice(i + w.length); i = low.indexOf(w, i + w.length); }
   }
+  s = s.replace(/(^|[^a-zà-ỹ])(dm|đm|vl|cc|cl)(?=$|[^a-zà-ỹ])/gi, "$1**");
+  return s.replace(/\s+/g, " ").trim().slice(0, max || 80);
+}
+function lbcEntry(id, e, key) {
+  if (!e || typeof e !== "object" || e.k !== key) return null;
+  const s = lbcInt(e.s, 0, LBC_MAX_SCORE), d = lbcInt(e.d, 0, 30);
+  if (s === null || d === null) return null;
+  const o = { id: id, n: lbcName(e.n), c: lbcWord(e.c), a: lbcWord(e.a) || "none", m: lbcWord(e.m), l2: e.l2 ? 1 : 0, d: d, s: s, w: e.w ? 1 : 0, mp: e.mp ? 1 : 0, t: lbcInt(e.t, 0, 4e12) || 0 };
+  if (lbcWord(e.tw)) o.tw = lbcWord(e.tw);
+  if (lbcInt(e.lv, 1, 999)) o.lv = e.lv;
+  if (lbcWord(e.bd)) o.bd = lbcWord(e.bd);
+  return o;
+}
+// old: bảng cũ (leaderboard.json); msgs: [{id, day, week, ch}]; likes: [{id, wk, to, ku}]; rates: [{id, st, c, n, t}]
+function lbcMerge(old, msgs, likes, rates, now, liveMark) {
+  const dk = dayKeyVN(now), wk = weekKeyVN(now);
+  const out = { v: 2, at: new Date(now).toISOString(), day: { k: dk, list: [] }, week: { k: wk, list: [] }, ch: { k: dk, list: [] } };
+  for (const pair of [["day", dk], ["week", wk], ["ch", dk]]) {
+    const tab = pair[0], key = pair[1];
+    const best = new Map();
+    const keep = function (e, live) {
+      if (!e) return;
+      const b = best.get(e.id);
+      if (!b || b.s < e.s) { if (live && liveMark && (!b || b.s < e.s)) e.live = 1; best.set(e.id, e); }
+    };
+    const prev = old && old[tab];
+    if (prev && prev.k === key && Array.isArray(prev.list)) for (const e of prev.list) if (e && lbcId(e.id)) keep(lbcEntry(e.id, Object.assign({}, e, { k: key }), key), false);
+    for (const m of msgs) keep(lbcEntry(m.id, m[tab], key), true);
+    out[tab].list = Array.from(best.values()).sort(function (a, b) { return b.s - a.s || a.t - b.t; }).slice(0, LBC_ROWS);
+  }
+  // Tim và lời khen trong tuần: mỗi người tính một lần cho mỗi người nhận
+  const lk = {}, ku = {};
+  const oldLk = old && old.likes && old.likes.k === wk ? old.likes : null;
+  const fromMsg = {};
+  for (const m of likes || []) {
+    if (!m || !lbcId(m.id) || m.wk !== wk) continue;
+    fromMsg[m.id] = 1;
+    const seen = {};
+    for (const t of (Array.isArray(m.to) ? m.to : []).slice(0, 60)) { if (lbcId(t) && t !== m.id && !seen[t]) { seen[t] = 1; lk[t] = (lk[t] || 0) + 1; } }
+    const seenK = {};
+    for (const t of (Array.isArray(m.ku) ? m.ku : []).slice(0, 60)) { if (lbcId(t) && t !== m.id && !seenK[t]) { seenK[t] = 1; ku[t] = (ku[t] || 0) + 1; } }
+  }
+  // Giữ số cũ khi tin gốc đã hết hạn trên máy chủ (lấy số lớn hơn)
+  if (oldLk) {
+    for (const k in oldLk.l || {}) if (lbcId(k) && lbcInt(oldLk.l[k], 0, 1e6) && (lk[k] || 0) < oldLk.l[k]) lk[k] = oldLk.l[k];
+    for (const k in oldLk.u || {}) if (lbcId(k) && lbcInt(oldLk.u[k], 0, 1e6) && (ku[k] || 0) < oldLk.u[k]) ku[k] = oldLk.u[k];
+  }
+  out.likes = { k: wk, l: lk, u: ku };
+  // Chấm điểm game: mỗi người một phiếu (phiếu mới nhất)
+  const votes = new Map();
+  const oldR = old && old.rate && Array.isArray(old.rate.v) ? old.rate.v : [];
+  for (const r of oldR) if (r && lbcId(r.id) && lbcInt(r.st, 1, 5)) votes.set(r.id, { id: r.id, st: r.st, c: lbcText(r.c, 80), n: lbcName(r.n), t: lbcInt(r.t, 0, 4e12) || 0 });
+  for (const r of rates || []) {
+    if (!r || !lbcId(r.id) || !lbcInt(r.st, 1, 5)) continue;
+    const v = { id: r.id, st: r.st, c: lbcText(r.c, 80), n: lbcName(r.n), t: lbcInt(r.t, 0, 4e12) || 0 };
+    const b = votes.get(r.id);
+    if (!b || b.t <= v.t) votes.set(r.id, v);
+  }
+  const vs = Array.from(votes.values()).sort(function (a, b) { return b.t - a.t; }).slice(0, 500);
+  const sum = vs.reduce(function (a, v) { return a + v.st; }, 0);
+  out.rate = { avg: vs.length ? Math.round(sum / vs.length * 10) / 10 : 0, n: vs.length, v: vs };
   return out;
 }
+// ===== HẾT LÕI =====
+export { lbcMerge, lbcEntry, lbcText };
+// Giữ tên cũ cho mã kiểm thử trước đây
+export const cleanEntry = lbcEntry;
+export function merge(old, msgs, now) { return lbcMerge(old, msgs, [], [], now, false); }
+
 function listen(url) {
   return new Promise((resolve) => {
     const M = miniMqtt();
-    const got = [];
+    const got = { lb: [], like: [], rate: [] };
     const c = M.connect(url, { clientId: "lb-" + Math.random().toString(36).slice(2, 10), keepalive: 30 });
     let done = false;
     const finish = (ok) => { if (done) return; done = true; c.end(true); resolve(ok ? got : null); };
@@ -55,32 +118,36 @@ function listen(url) {
     c.on("error", () => finish(false));
     c.once("connect", () => {
       clearTimeout(fail);
-      c.subscribe(NS + "/lb/+", { qos: 0 }, () => {});
+      for (const k of ["lb", "like", "rate"]) c.subscribe(NS + "/" + k + "/+", { qos: 0 }, () => {});
       setTimeout(() => finish(true), LISTEN_MS);
     });
     c.on("message", (topic, payload) => {
-      const id = topic.slice((NS + "/lb/").length);
-      if (!/^[a-z0-9]{8,16}$/.test(id)) return;
+      const m = /^[^/]+\/(lb|like|rate)\/([a-z0-9]{8,16})$/.exec(topic);
+      if (!m) return;
       try {
         const txt = typeof payload === "string" ? payload : new TextDecoder().decode(payload);
-        if (txt.length > 2000) return;
+        if (txt.length > 4000) return;
         const j = JSON.parse(txt);
-        if (j && j.v === 1 && j.id === id) got.push({ id, day: j.day, week: j.week });
+        if (!j || j.id !== m[2]) return;
+        if (m[1] === "lb" && j.v === 1) got.lb.push({ id: j.id, day: j.day, week: j.week, ch: j.ch });
+        if (m[1] === "like" && j.v === 1) got.like.push(j);
+        if (m[1] === "rate" && j.v === 1) got.rate.push(j);
       } catch (e) { /* bỏ qua */ }
     });
   });
 }
 async function main() {
-  let msgs = null;
-  for (const b of BROKERS) { msgs = await listen(b); if (msgs) break; }
-  if (!msgs) { console.log("Không kết nối được máy chủ, giữ nguyên bảng."); return; }
+  let got = null;
+  for (const b of BROKERS) { got = await listen(b); if (got) break; }
+  if (!got) { console.log("Không kết nối được máy chủ, giữ nguyên bảng."); return; }
   let old = null;
   try { if (existsSync(OUT)) old = JSON.parse(readFileSync(OUT, "utf8")); } catch (e) { old = null; }
   const now = Date.now();
-  const next = merge(old, msgs, now);
-  const same = old && JSON.stringify({ d: old.day, w: old.week }) === JSON.stringify({ d: next.day, w: next.week });
-  console.log("Nhận " + msgs.length + " người chơi · hôm nay " + next.day.list.length + " · tuần " + next.week.list.length + (same ? " · không đổi" : ""));
-  if (!same) writeFileSync(OUT, JSON.stringify(next, null, 1) + "\n");
+  const next = lbcMerge(old, got.lb, got.like, got.rate, now, false);
+  const pick = (o) => JSON.stringify(o ? { d: o.day, w: o.week, c: o.ch, l: o.likes, r: o.rate } : null);
+  const same = pick(old) === pick(next);
+  console.log("Nhận " + got.lb.length + " điểm, " + got.like.length + " tim, " + got.rate.length + " phiếu · hôm nay " + next.day.list.length + " · tuần " + next.week.list.length + " · thử thách " + next.ch.list.length + (same ? " · không đổi" : ""));
+  if (!same) writeFileSync(OUT, JSON.stringify(next) + "\n");
 }
 if (import.meta.url === "file://" + process.argv[1]) main();
 

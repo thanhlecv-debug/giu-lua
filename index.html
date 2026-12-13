@@ -950,6 +950,80 @@ body.kid .tb[data-act="bag"] { display: none; }
   .petChip { cursor: pointer; }
   </style>
   <style>#btnJoyToggle{display:none !important}</style>
+<style>
+  .volRow { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 4px 0; flex-wrap: wrap; }
+  .volRow label { display: flex; align-items: center; gap: 6px; font-size: 18px; }
+  .volRow input[type=range] { width: 110px; accent-color: #ffb347; }
+</style>
+<style>
+  /* ---- Vòng 9: menu bóng bẩy, thử thách, huy hiệu, màn kết thúc ---- */
+  .card h1 { text-shadow: 0 0 18px rgba(255,150,40,0.75), 0 0 42px rgba(255,90,20,0.45), 0 3px 0 #5a2200; animation: titleGlow 3.2s ease-in-out infinite; }
+  @keyframes titleGlow { 0%,100% { text-shadow: 0 0 14px rgba(255,150,40,0.6), 0 0 36px rgba(255,90,20,0.35), 0 3px 0 #5a2200; } 50% { text-shadow: 0 0 24px rgba(255,180,60,0.95), 0 0 56px rgba(255,100,20,0.55), 0 3px 0 #5a2200; } }
+  button.primary { background: linear-gradient(180deg, #ffcf6a 0%, #ff9a3c 52%, #e8742a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 3px 0 #8a3a10, 0 6px 14px rgba(0,0,0,0.35); }
+  button.primary:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 0 #8a3a10; }
+  .menuBtns > button { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 6px rgba(0,0,0,0.25); }
+  .dailyBtn { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin-top: 8px; padding: 9px 10px; border-radius: 14px; border: 1px solid #ffd76a; background: linear-gradient(135deg, rgba(120,60,160,0.85), rgba(200,90,40,0.85)); color: #fff; box-shadow: 0 0 14px rgba(255,200,90,0.35); }
+  .dailyBtn b { font-size: 16px; } .dailyBtn small { font-size: 12px; opacity: 0.92; line-height: 1.3; }
+  .dailyBtn.done { border-color: #9ff0a8; box-shadow: 0 0 10px rgba(140,240,160,0.3); }
+  .streakLine { text-align: center; margin-top: 4px; color: #ffd9a0; }
+  .lbTags { display: flex; flex-wrap: wrap; gap: 4px; margin: 1px 0; }
+  .lbTags i { font-style: normal; font-size: 11px; padding: 0 6px; border-radius: 8px; background: rgba(255,255,255,0.12); }
+  .lbTags i.liveT { background: rgba(255,210,80,0.3); color: #ffe9a8; }
+  .lbTags i.mpT { background: rgba(90,170,255,0.25); } .lbTags i.soloT { background: rgba(160,230,140,0.2); }
+  .lbRow.top { background: rgba(255,215,110,0.1); }
+  .lbLike { min-width: 52px; padding: 4px 8px; border-radius: 12px; font-size: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #ffd0d8; }
+  .lbLike.on { background: rgba(255,80,110,0.3); border-color: #ff7c95; color: #fff; }
+  .lbLiveLine { color: #ffe08a; margin: 2px 0; min-height: 1em; }
+  .lbRate { margin: 6px 0; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 13px; }
+  .lbRate .rateHead { font-weight: 700; color: #ffd76a; } .lbRate .rateQ { opacity: 0.9; margin-top: 2px; overflow-wrap: anywhere; }
+  .giftDays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0; }
+  .giftDay { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 20px; }
+  .giftDay small { font-size: 10px; } .giftDay.got { opacity: 0.6; }
+  .giftDay.now { background: rgba(255,200,80,0.35); box-shadow: 0 0 12px rgba(255,200,80,0.6); animation: giftBounce 1s ease-in-out infinite; }
+  @keyframes giftBounce { 50% { transform: translateY(-4px); } }
+  .badgeGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; max-height: 42vh; overflow-y: auto; }
+  .badgeCell { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px; border-radius: 12px; background: rgba(255,255,255,0.05); opacity: 0.55; }
+  .badgeCell.on { opacity: 1; background: linear-gradient(180deg, rgba(255,215,110,0.25), rgba(255,255,255,0.05)); box-shadow: inset 0 0 0 1px rgba(255,215,110,0.5); }
+  .badgeCell .bIcon { font-size: 26px; } .badgeCell b { font-size: 12px; } .badgeCell small { font-size: 10.5px; opacity: 0.8; line-height: 1.25; }
+  .collRow { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; }
+  .collCell { min-width: 34px; padding: 4px 6px; text-align: center; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 18px; opacity: 0.5; }
+  .collCell.wide { font-size: 12px; } .collCell.on { opacity: 1; background: rgba(255,215,110,0.2); }
+  .accChip.locked { opacity: 0.5; }
+  .badgePop { position: fixed; left: 50%; top: 14%; transform: translate(-50%, -30px) scale(0.9); opacity: 0; pointer-events: none; z-index: 80; display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-radius: 16px; background: linear-gradient(135deg, #4a2a10, #7a3a14); border: 1px solid #ffd76a; box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 18px rgba(255,200,80,0.5); color: #fff; transition: all 0.35s cubic-bezier(.2,1.4,.4,1); }
+  .badgePop.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .badgePop .bpIcon { font-size: 32px; } .badgePop .bpText { display: flex; flex-direction: column; } .badgePop small { opacity: 0.85; }
+  .rateStars { display: flex; justify-content: center; gap: 6px; margin: 8px 0; }
+  .rateStars button { font-size: 30px; padding: 2px 6px; background: none; border: none; color: #ffd76a; box-shadow: none; }
+  #rateText { width: 100%; box-sizing: border-box; border-radius: 10px; padding: 8px; font: inherit; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .endExtra { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0; }
+  .endMedal { position: relative; width: 82px; height: 82px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #fff6c8, #ffc94a 45%, #c47a12); box-shadow: 0 0 22px rgba(255,200,80,0.6), inset 0 -4px 0 rgba(0,0,0,0.2); animation: medalIn 0.6s cubic-bezier(.2,1.6,.4,1); }
+  .endMedal span { font-size: 38px; } .endMedal b { position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%; background: #3a1d08; color: #ffd76a; display: flex; align-items: center; justify-content: center; border: 2px solid #ffd76a; }
+  .endMedal.gB, .endMedal.gC { background: radial-gradient(circle at 35% 30%, #ffffff, #c8d2dc 45%, #7a8796); }
+  .endMedal.gD { background: radial-gradient(circle at 35% 30%, #f3d9c4, #b97a52 50%, #6a3a1c); box-shadow: none; }
+  @keyframes medalIn { from { transform: scale(0.2) rotate(-30deg); opacity: 0; } }
+  .endScore { font-size: 22px; font-weight: 800; color: #ffd76a; }
+  .endCards { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+  .endCard { display: flex; flex-direction: column; align-items: center; min-width: 54px; padding: 4px 6px; border-radius: 10px; background: rgba(255,255,255,0.08); }
+  .endCard span { font-size: 18px; } .endCard b { font-size: 15px; } .endCard small { font-size: 10.5px; opacity: 0.8; }
+  .endXp { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 320px; font-size: 13px; }
+  .endXp .bar { flex: 1; height: 9px; border-radius: 6px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .endXp .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd76a, #ff8a3d); transition: width 1.2s ease-out; }
+  .endBadges, .endCh { font-size: 13px; color: #ffe9a8; text-align: center; }
+  .endKudos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; font-size: 13px; }
+  .endKudos button { padding: 5px 10px; font-size: 13px; }
+  .endRate { padding: 6px 12px; font-size: 14px; }
+  @media (max-height: 500px) { .endMedal { width: 56px; height: 56px; } .endMedal span { font-size: 26px; } .endCards { gap: 3px; } .endCard { min-width: 46px; padding: 2px 4px; } }
+</style>
+<style>
+  .skyDial { display: block; width: 72px; height: 33px; margin: 0 auto 2px; }
+  @media (max-height: 500px) { .skyDial { width: 56px; height: 26px; } }
+  #duskEdge { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.8s; }
+  body.duskWarn #duskEdge { opacity: 1; box-shadow: inset 0 0 70px 12px rgba(255,110,20,0.55); animation: duskPulse 1.4s ease-in-out infinite; }
+  body.duskSoft #duskEdge { opacity: 1; box-shadow: inset 0 0 60px 10px rgba(120,170,255,0.35); }
+  @keyframes duskPulse { 50% { box-shadow: inset 0 0 90px 18px rgba(255,90,10,0.7); } }
+  .duskBar { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 54px); transform: translateX(-50%); z-index: 30; padding: 5px 14px; border-radius: 16px; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(90deg, rgba(160,50,10,0.92), rgba(230,120,30,0.92)); box-shadow: 0 3px 12px rgba(0,0,0,0.4); pointer-events: none; white-space: nowrap; }
+  body.kid .duskBar { background: linear-gradient(90deg, rgba(40,90,180,0.9), rgba(90,160,230,0.9)); font-size: 17px; }
+</style>
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -988,6 +1062,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     </div>
 
     <div class="panel clock">
+      <canvas id="skyDial" class="skyDial" width="96" height="44" aria-label="Mặt trời và mặt trăng"></canvas>
       <div id="dayLabel" class="day">Ngày 1/7</div>
       <div class="clockBar"><div id="clockFill"></div></div>
       <div id="timeLabel" class="time">06:00 · Ban ngày</div>
@@ -1022,6 +1097,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <button id="btnSave">Lưu game</button>
       <button id="btnLoad">Tải game</button>
       <button id="btnSound">🔊 Âm thanh: Bật</button>
+      <div class="volRow"><label>🎵<input type="range" class="volMus" min="0" max="100" step="5" aria-label="Âm lượng nhạc"></label><label>🔔<input type="range" class="volSfx" min="0" max="100" step="5" aria-label="Âm lượng hiệu ứng"></label></div>
       <button id="btnFull">⛶ Toàn màn hình</button>
       <button id="btnJoyToggle">🕹 Joystick</button>
       <button id="btnChestHud" class="hidden">📦 Rương chung</button>
@@ -1054,6 +1130,8 @@ body.kid .tb[data-act="bag"] { display: none; }
 
   <div id="dlg" class="hidden"><canvas id="dlgFace" width="78" height="90"></canvas><div id="dlgBody"><div id="dlgName"></div><div id="dlgText"></div><button id="dlgSkip">Bỏ qua</button><button id="dlgNext" class="primary">Tiếp ▶</button></div></div>
   <div id="toasts"></div>
+  <div id="duskEdge"></div>
+  <div id="duskBar" class="duskBar hidden"></div>
 
   <!-- Màn hình bắt đầu -->
   <div id="startScreen" class="overlay">
@@ -1066,6 +1144,8 @@ body.kid .tb[data-act="bag"] { display: none; }
           <button id="btnNew" class="primary">▶ Chơi riêng</button>
           <button id="btnHost" class="primary">🏠 Tạo phòng</button>
         </div>
+        <button id="btnDaily" class="dailyBtn"></button>
+        <div id="streakLine" class="small streakLine"></div>
         <div id="mpStatusTop" class="small"></div>
       </div>
 
@@ -1121,12 +1201,14 @@ body.kid .tb[data-act="bag"] { display: none; }
         <button id="btnPrologue">📖 Mở đầu câu chuyện</button>
         <button id="btnGuide">🧭 Hướng dẫn sinh tồn</button>
         <button id="btnLb">🏆 Bảng xếp hạng</button>
+        <button id="btnBadges">🏅 Huy hiệu & bộ sưu tập</button>
         <button id="btnPets">🐾 Thú cưng & thuần hoá</button>
         <button id="btnGfx">🎨 Đồ hoạ: Tự động</button>
         <div class="row">
           <button id="btnFullStart">⛶ Toàn màn hình</button>
           <button id="btnSoundStart">🔊 Âm thanh: Bật</button>
         </div>
+        <div class="volRow"><label>🎵<input type="range" class="volMus" min="0" max="100" step="5" aria-label="Âm lượng nhạc"></label><label>🔔<input type="range" class="volSfx" min="0" max="100" step="5" aria-label="Âm lượng hiệu ứng"></label></div>
       </div>
 
       <div class="section-title mp">Nhiều người chơi (qua mạng)</div>
@@ -1318,16 +1400,53 @@ body.kid .tb[data-act="bag"] { display: none; }
   <div id="lbModal" class="overlay hidden">
     <div class="card wide">
       <h3>🏆 Bảng xếp hạng</h3>
-      <div class="lbTabs"><button class="lbTab on" data-tab="day">Hôm nay</button><button class="lbTab" data-tab="week">Tuần này</button></div>
+      <div class="lbTabs"><button class="lbTab on" data-tab="day">Hôm nay</button><button class="lbTab" data-tab="week">Tuần này</button><button class="lbTab" data-tab="ch">🎯 Thử thách</button></div>
+      <p id="lbLive" class="small lbLiveLine"></p>
       <p id="lbWhen" class="small"></p>
       <div id="lbPodium" class="lbPodium hidden"></div>
       <div id="lbList" class="lbList"></div>
       <p id="lbMe" class="small"></p>
+      <div id="lbRate" class="lbRate"></div>
+      <button id="btnRateLb" class="ghost">⭐ Chấm điểm game</button>
       <div class="row lbNameRow"><input id="lbName" maxlength="16" placeholder="Tên trên bảng xếp hạng" autocomplete="off"></div>
-      <p class="small">Chỉ ghi tên bạn tự đặt, nhân vật, phụ kiện, vùng và điểm. Bảng tự làm mới mỗi ngày và mỗi thứ Hai (giờ Việt Nam).</p>
+      <p class="small">Chơi riêng hay chơi chung đều lên bảng. Điểm mới hiện ngay (⚡ trực tiếp); bảng lưu trên GitHub được gộp khoảng 5 phút một lần, có lúc GitHub chạy trễ hơn. Chỉ ghi tên bạn tự đặt, nhân vật, phụ kiện, vùng, cấp và điểm. Bảng tự làm mới mỗi ngày và mỗi thứ Hai (giờ Việt Nam).</p>
       <button id="btnLbClose" class="ghost">Đóng</button>
     </div>
   </div>
+
+  <!-- Quà mỗi ngày -->
+  <div id="giftModal" class="overlay hidden">
+    <div class="card giftCard">
+      <h3>🎁 Quà mỗi ngày</h3>
+      <div id="giftDays" class="giftDays"></div>
+      <p id="giftText" class="desc"></p>
+      <button id="btnGiftOk" class="primary">Nhận quà</button>
+    </div>
+  </div>
+  <!-- Huy hiệu & bộ sưu tập -->
+  <div id="badgeModal" class="overlay hidden">
+    <div class="card wide">
+      <h3>🏅 Huy hiệu & bộ sưu tập</h3>
+      <p id="badgeSum" class="small"></p>
+      <div id="badgeGrid" class="badgeGrid"></div>
+      <div class="section-title">Phụ kiện</div>
+      <div id="badgeAcc" class="collRow"></div>
+      <div class="section-title">Các vùng đã chinh phục</div>
+      <div id="badgeMaps" class="collRow"></div>
+      <button id="btnBadgeClose" class="primary">Đóng</button>
+    </div>
+  </div>
+  <!-- Chấm điểm game -->
+  <div id="rateModal" class="overlay hidden">
+    <div class="card">
+      <h3>⭐ Bạn thấy Giữ Lửa thế nào?</h3>
+      <div id="rateStars" class="rateStars"><button>☆</button><button>☆</button><button>☆</button><button>☆</button><button>☆</button></div>
+      <textarea id="rateText" maxlength="80" rows="2" placeholder="Một câu nhận xét ngắn (không bắt buộc)"></textarea>
+      <p id="rateMsg" class="small"></p>
+      <div class="row"><button id="btnRateSend" class="primary">Gửi</button><button id="btnRateClose" class="ghost">Đóng</button></div>
+    </div>
+  </div>
+  <div id="badgePop" class="badgePop"></div>
 
   <!-- Bản đồ lớn -->
   <div id="bigMapModal" class="overlay hidden">
@@ -1372,6 +1491,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       <h1 id="endTitle">—</h1>
       <p id="endGrade" class="grade"></p>
       <p id="endText" class="desc"></p>
+      <div id="endExtra" class="endExtra"></div>
       <p id="endStats" class="small"></p>
       <div class="menuBtns">
         <button id="btnNext" class="primary hidden">Đi tiếp ➜</button>
@@ -2271,8 +2391,10 @@ body.kid .tb[data-act="bag"] { display: none; }
   const SOLID = [false, true, true, true, true, true, true, false];
   const GRADES = ["D", "C", "B", "A", "S"];
   function rankIdx(g) { return Math.max(0, GRADES.indexOf(g)); }
-  function gradeOf(score) {
-    return score >= 900 ? "S" : score >= 700 ? "A" : score >= 500 ? "B" : score >= 300 ? "C" : "D";
+  function gradeOf(score, base) {
+    // Mốc xếp loại theo độ dài ván: thắng thôi được A; muốn S cần hoàn thành mục tiêu vùng hoặc chơi rất tốt
+    const b = base || (TOTAL_DAYS * 100 + 500);
+    return score >= b + 380 ? "S" : score >= b + 60 ? "A" : score >= b * 0.66 ? "B" : score >= b * 0.33 ? "C" : "D";
   }
 
   let MAP_W = 40, MAP_H = 40, SPAWN_X = 20, SPAWN_Y = 20;
@@ -2389,7 +2511,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   }
 
   // ===================== ÂM THANH =====================
-  const Settings = { sfx: true, music: true };
+  const Settings = { sfx: true, music: true, mv: 0.6, sv: 1 };
 
   const Sound = (function () {
     let ac = null, master = null, sfxBus = null, musBus = null;
@@ -2466,6 +2588,9 @@ body.kid .tb[data-act="bag"] { display: none; }
       chop: function () { noise(0.09, 0.35, 1600); tone(170, 0.09, "square", 0.08, -50); },
       rock: function () { noise(0.07, 0.4, 900); tone(330, 0.06, "triangle", 0.15); },
       pick: function () { tone(660, 0.08, "sine", 0.18); tone(990, 0.1, "sine", 0.12, 0, 0.06); },
+      horn: function () { tone(196, 0.9, "sawtooth", 0.1, -8); tone(147, 1.1, "triangle", 0.14, -6, 0.05); tone(196, 0.6, "sawtooth", 0.08, 0, 1.0); },
+      dawn: function () { tone(523, 0.25, "sine", 0.14); tone(659, 0.25, "sine", 0.12, 0, 0.14); tone(784, 0.5, "sine", 0.12, 0, 0.28); },
+      tick: function () { tone(880, 0.05, "square", 0.06); },
       drink: function () { noise(0.18, 0.18, 2200); tone(420, 0.2, "sine", 0.12, 260); },
       eat: function () { tone(300, 0.08, "triangle", 0.2); tone(240, 0.08, "triangle", 0.15, 0, 0.09); },
       craft: function () { tone(523, 0.1, "triangle", 0.18); tone(659, 0.1, "triangle", 0.18, 0, 0.1); tone(784, 0.22, "triangle", 0.2, 0, 0.2); },
@@ -2486,35 +2611,157 @@ body.kid .tb[data-act="bag"] { display: none; }
       try { SFX[n](); } catch (e) { /* bỏ qua lỗi âm thanh */ }
     }
 
-    const CH_DAY = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]];
-    const CH_NIGHT = [[146.8, 174.6, 220], [116.5, 146.8, 174.6], [174.6, 220, 261.6], [130.8, 164.8, 196]];
-
-    function musicBlock(t, chord) {
-      const dur = 2.0;
-      for (const f of chord) {
-        const o = ac.createOscillator();
-        const g = ac.createGain();
-        o.type = "triangle";
-        o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.5, t + 0.6);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.2);
-        o.connect(g);
-        g.connect(musBus);
-        o.start(t);
-        o.stop(t + dur + 0.3);
-      }
-      const seq = [chord[0] * 2, chord[1] * 2, chord[2] * 2, chord[1] * 2];
-      for (let i = 0; i < 8; i++) osc(musBus, seq[i % seq.length], "sine", t + i * 0.25, 0.4, 0.12);
+    // ===== Nhạc nền tổng hợp (sáng tác theo thuật toán, không dùng nhạc có bản quyền) =====
+    // Mỗi vùng có thang âm, nhịp, nhạc cụ và vòng hoà âm riêng. Giai điệu sinh từ "mô-típ" rồi biến tấu
+    // theo đoạn A, A', B, A'', C, nên không lặp một vòng ngắn. Chế độ: ngày, đêm, nguy hiểm, trùm, phòng chờ, thắng, thua.
+    const SCALES = {
+      majp: [0, 2, 4, 7, 9], minp: [0, 3, 5, 7, 10], major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10],
+      dorian: [0, 2, 3, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], phryd: [0, 1, 4, 5, 7, 8, 10]
+    };
+    const STYLES = {
+      menu: { root: 57, sc: "major", bpm: 88, lead: "triangle", pad: "sine", prog: [[0, 5, 3, 4], [0, 3, 4, 4], [5, 3, 0, 4]], perc: 0.4, bell: 1 },
+      nga_son: { root: 60, sc: "majp", bpm: 98, lead: "triangle", pad: "triangle", prog: [[0, 3, 4, 0], [0, 5, 3, 4], [3, 4, 0, 0]], perc: 0.7, bell: 0 },
+      chu_xa: { root: 55, sc: "phryd", bpm: 84, lead: "sawtooth", pad: "sine", prog: [[0, 1, 0, 6], [0, 5, 1, 0], [3, 1, 0, 0]], perc: 0.6, bell: 0 },
+      rung_gia: { root: 57, sc: "dorian", bpm: 90, lead: "triangle", pad: "sine", prog: [[0, 3, 6, 4], [0, 6, 3, 4], [3, 4, 0, 6]], perc: 0.5, bell: 1 },
+      tan_vien: { root: 55, sc: "minor", bpm: 94, lead: "square", pad: "triangle", prog: [[0, 5, 2, 6], [0, 3, 4, 0], [5, 6, 0, 4]], perc: 0.6, bell: 0 },
+      van_lang: { root: 58, sc: "minp", bpm: 104, lead: "triangle", pad: "triangle", prog: [[0, 2, 3, 0], [0, 4, 3, 2], [3, 2, 0, 0]], perc: 1, bell: 0 },
+      son_doong: { root: 50, sc: "minor", bpm: 72, lead: "sine", pad: "sine", prog: [[0, 0, 5, 6], [0, 3, 0, 4], [5, 3, 0, 0]], perc: 0.2, bell: 1 },
+      da_lat: { root: 62, sc: "lydian", bpm: 80, lead: "sine", pad: "triangle", prog: [[0, 1, 4, 0], [0, 5, 1, 4], [3, 4, 1, 0]], perc: 0.3, bell: 1 },
+      pho_bien: { root: 59, sc: "mixo", bpm: 106, lead: "square", pad: "triangle", prog: [[0, 6, 3, 0], [0, 4, 6, 3], [3, 6, 0, 4]], perc: 0.8, bell: 0 }
+    };
+    const FORM = ["A", "A2", "B", "A3", "C", "B2"];
+    let musRegion = "menu", musMode = "menu", musWant = null, musBar = 0, musSec = 0, musStepN = 0, musCycle = 0;
+    let musMotif = null, musVol = 0.6, sfxVol = 1, musDuck = 1;
+    function mrng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function hstr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function curStyle() {
+      const st = Object.assign({}, STYLES[musRegion] || STYLES.menu);
+      if (musMode === "night") { st.bpm *= 0.86; st.perc *= 0.4; st.sc = st.sc === "majp" ? "minp" : st.sc === "major" || st.sc === "lydian" || st.sc === "mixo" ? "dorian" : st.sc; st.root -= 3; }
+      if (musMode === "danger") { st.bpm *= 1.18; st.perc = 1.2; st.sc = "minor"; st.lead = "sawtooth"; }
+      if (musMode === "boss") { st.bpm *= 1.3; st.perc = 1.5; st.sc = "phryd"; st.lead = "sawtooth"; st.root -= 5; st.prog = [[0, 1, 0, 1], [0, 5, 1, 6]]; }
+      if (musMode === "menu") { st.perc = Math.min(st.perc, 0.35); }
+      return st;
     }
-
+    function degNote(st, deg, oct) {
+      const sc = SCALES[st.sc]; const n = sc.length;
+      const o = Math.floor(deg / n), i = ((deg % n) + n) % n;
+      return st.root + sc[i] + 12 * (o + (oct || 0));
+    }
+    // Mô-típ 8 nốt (đơn vị móc đơn), sinh theo đoạn: A gốc, A2 đổi đuôi, A3 lên quãng, B mới, C thưa và ngân dài
+    function makeMotif(sec) {
+      const base = hstr(musRegion + ":" + musMode) + musCycle * 7919;
+      const key = sec.charAt(0);
+      const r = mrng(base + (key === "A" ? 1 : key === "B" ? 2 : 3) * 104729);
+      const notes = [];
+      let d = key === "B" ? 4 : key === "C" ? 2 : 0;
+      for (let i = 0; i < 16; i++) {
+        const rest = r() < (key === "C" ? 0.45 : 0.22) && i % 4 !== 0;
+        d += Math.round((r() - 0.5) * 4);
+        d = Math.max(-2, Math.min(9, d));
+        notes.push(rest ? null : { d: d, len: key === "C" && r() < 0.5 ? 3 : r() < 0.2 ? 2 : 1 });
+      }
+      if (sec === "A2") { const r2 = mrng(base + 99 + musBar); for (let i = 10; i < 16; i++) if (notes[i]) notes[i].d += r2() < 0.5 ? 2 : -1; }
+      if (sec === "A3") notes.forEach(function (n) { if (n) n.d += 2; });
+      if (sec === "B2") notes.forEach(function (n, i) { if (n && i % 2) n.d = 6 - n.d; });
+      notes[15] = null;
+      return notes;
+    }
+    function voice(f, t, dur, type, vol, att, cut) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      let node = o;
+      if (cut) { const fl = ac.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = cut; o.connect(fl); node = fl; }
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + (att || 0.02));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      node.connect(g); g.connect(musBus);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+    function drum(t, kind, vol) {
+      if (kind === "kick") {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g); g.connect(musBus); o.start(t); o.stop(t + 0.25);
+        return;
+      }
+      const len = Math.floor(ac.sampleRate * (kind === "hat" ? 0.04 : 0.12));
+      const buf = ac.createBuffer(1, len, ac.sampleRate), dd = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) dd[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const f = ac.createBiquadFilter(); f.type = kind === "hat" ? "highpass" : "bandpass"; f.frequency.value = kind === "hat" ? 7000 : 1800;
+      const g = ac.createGain(); g.gain.value = vol;
+      src.connect(f); f.connect(g); g.connect(musBus); src.start(t);
+    }
+    function musGain() { return 0.2 * musVol * musDuck; }
+    function applyWant(t) {
+      if (!musWant) return false;
+      const w = musWant; musWant = null;
+      if (w.region === musRegion && w.mode === musMode) return false;
+      // mờ dần rồi vào đoạn mới
+      musBus.gain.cancelScheduledValues(t);
+      musBus.gain.setValueAtTime(musBus.gain.value, t);
+      musBus.gain.linearRampToValueAtTime(0.0001, t + 0.5);
+      musBus.gain.linearRampToValueAtTime(musGain(), t + 1.6);
+      musRegion = w.region; musMode = w.mode; musBar = 0; musSec = 0; musStepN = 0; musMotif = null;
+      return true;
+    }
+    function playStinger(kind, t) {
+      const st = curStyle();
+      const seq = kind === "win" ? [0, 2, 4, 7, 9, 7] : [4, 3, 2, 0, -1];
+      seq.forEach(function (d, i) {
+        voice(mtof(degNote(st, d, 1)), t + i * 0.18, kind === "win" ? 0.5 : 0.7, "triangle", 0.28, 0.02, 3000);
+        if (i % 2 === 0) voice(mtof(degNote(st, d, 0)), t + i * 0.18, 0.6, "sine", 0.18, 0.04);
+      });
+      voice(mtof(degNote(st, kind === "win" ? 7 : -3, 0)), t + seq.length * 0.18, 1.6, "sine", 0.22, 0.05);
+    }
     function scheduler() {
       if (!ac) return;
-      const chords = musNight ? CH_NIGHT : CH_DAY;
-      while (musNext < ac.currentTime + 1.2) {
-        musicBlock(musNext, chords[musStep % chords.length]);
-        musNext += 2.0;
-        musStep++;
+      while (musNext < ac.currentTime + 1.0) {
+        const t = musNext;
+        if (musStepN % 16 === 0) applyWant(t);
+        if (musMode === "win" || musMode === "lose") {
+          if (!musMotif) { playStinger(musMode, t); musMotif = []; }
+          musNext += 0.5; musStepN++;
+          if (musStepN > 12) { musMode = "menu"; musMotif = null; musStepN = 0; }
+          continue;
+        }
+        const st = curStyle();
+        const step = 60 / st.bpm / 2;   // móc đơn
+        const bi = musStepN % 16;
+        if (bi === 0) {
+          // ô nhịp mới
+          if (musBar % 4 === 0) { musMotif = makeMotif(FORM[musSec % FORM.length]); }
+          const progs = st.prog;
+          const pg = progs[(Math.floor(musSec / 2) + musCycle) % progs.length];
+          const deg = pg[musBar % 4];
+          const barLen = step * 16;
+          const sec = FORM[musSec % FORM.length];
+          const padVol = sec.charAt(0) === "C" ? 0.09 : 0.07;
+          [0, 2, 4].forEach(function (k, i) { voice(mtof(degNote(st, deg + k, -1)), t, barLen * 0.98, st.pad, padVol - i * 0.012, 0.35, 1600); });
+          voice(mtof(degNote(st, deg, -2)), t, step * 3.5, "triangle", 0.16, 0.02, 600);
+          voice(mtof(degNote(st, deg + (musBar % 2 ? 4 : 0), -2)), t + step * 8, step * 3.5, "triangle", 0.13, 0.02, 600);
+          musBar++;
+          if (musBar % 4 === 0) { musSec++; if (musSec % FORM.length === 0) musCycle++; }
+        }
+        // giai điệu
+        const n = musMotif && musMotif[bi];
+        const curDeg = (st.prog[(Math.floor(musSec / 2) + musCycle) % st.prog.length][(musBar - 1 + 4) % 4]) || 0;
+        if (n && !(musMode === "night" && bi % 2 === 1)) {
+          const f = mtof(degNote(st, n.d + (curDeg % 2 ? 0 : 0), 1));
+          voice(f, t, step * (n.len + 0.6), st.lead, st.lead === "sawtooth" || st.lead === "square" ? 0.07 : 0.13, 0.015, st.lead === "sine" ? 0 : 2400);
+          if (st.bell && bi % 4 === 0) voice(f * 2, t, step * 3, "sine", 0.035, 0.005);
+        }
+        // nhịp
+        const pc = st.perc;
+        if (pc > 0) {
+          if (bi % 8 === 0) drum(t, "kick", 0.32 * Math.min(1, pc));
+          if (pc > 0.5 && bi % 8 === 4) drum(t, "snare", 0.12 * pc);
+          if (bi % 2 === 1 && pc > 0.25) drum(t, "hat", 0.05 * pc);
+          if (pc > 1 && bi % 4 === 2) drum(t, "kick", 0.2);
+        }
+        musNext += step; musStepN++;
       }
     }
 
@@ -2522,8 +2769,9 @@ body.kid .tb[data-act="bag"] { display: none; }
       if (!init()) return;
       resume();
       if (!Settings.music || musTimer) return;
+      musBus.gain.setValueAtTime(musGain(), ac.currentTime);
       musNext = ac.currentTime + 0.1;
-      musTimer = setInterval(scheduler, 300);
+      musTimer = setInterval(scheduler, 250);
       scheduler();
     }
 
@@ -2533,8 +2781,20 @@ body.kid .tb[data-act="bag"] { display: none; }
     }
 
     function setNight(n) { musNight = n; }
+    // Chọn nhạc theo vùng và tình huống: menu, day, night, danger, boss, win, lose
+    function setScene(region, mode) {
+      region = region && STYLES[region] ? region : (mode === "menu" ? "menu" : musRegion);
+      if (mode === "win" || mode === "lose") { musRegion = region; musMode = mode; musMotif = null; musStepN = 0; return; }
+      const cur = musWant || { region: musRegion, mode: musMode };
+      if (cur.region === region && cur.mode === mode) return;
+      musWant = { region: region, mode: mode };
+    }
+    function setMusicVolume(v) { musVol = Math.max(0, Math.min(1, v)); if (ac && musBus) musBus.gain.setTargetAtTime(musGain(), ac.currentTime, 0.1); }
+    function setSfxVolume(v) { sfxVol = Math.max(0, Math.min(1, v)); if (ac && sfxBus) sfxBus.gain.setTargetAtTime((KID ? 0.35 : 0.6) * sfxVol, ac.currentTime, 0.05); }
+    function duck(on) { musDuck = on ? 0.35 : 1; if (ac && musBus) musBus.gain.setTargetAtTime(musGain(), ac.currentTime, 0.15); }
+    function musicInfo() { return { region: musRegion, mode: musMode, sec: FORM[musSec % FORM.length], bar: musBar, cycle: musCycle, vol: musVol, sfx: sfxVol, running: !!musTimer }; }
 
-    return { init: init, resume: resume, play: play, startMusic: startMusic, stopMusic: stopMusic, setNight: setNight };
+    return { init: init, resume: resume, play: play, startMusic: startMusic, stopMusic: stopMusic, setNight: setNight, setScene: setScene, setMusicVolume: setMusicVolume, setSfxVolume: setSfxVolume, duck: duck, musicInfo: musicInfo };
   })();
 
   function loadSettings() {
@@ -2542,11 +2802,13 @@ body.kid .tb[data-act="bag"] { display: none; }
       const d = JSON.parse(storeGet(SET_KEY) || "{}");
       if (typeof d.sfx === "boolean") Settings.sfx = d.sfx;
       if (typeof d.music === "boolean") Settings.music = d.music;
+      if (typeof d.mv === "number" && d.mv >= 0 && d.mv <= 1) Settings.mv = d.mv;
+      if (typeof d.sv === "number" && d.sv >= 0 && d.sv <= 1) Settings.sv = d.sv;
     } catch (e) { /* dùng mặc định */ }
   }
 
   function saveSettings() {
-    storeSet(SET_KEY, JSON.stringify({ sfx: Settings.sfx, music: Settings.music }));
+    storeSet(SET_KEY, JSON.stringify({ sfx: Settings.sfx, music: Settings.music, mv: Settings.mv, sv: Settings.sv }));
   }
 
   function refreshSoundButtons() {
@@ -2590,7 +2852,8 @@ body.kid .tb[data-act="bag"] { display: none; }
       cleared2: {},         // các vùng đã vượt ở Cấp độ 2
       gear: {},             // trang bị huyền thoại và cấp
       embers: 0,            // Than Hồng để nâng cấp trang bị
-      prologueSeen: false
+      prologueSeen: false,
+      x9: makeX9()
     };
   }
 
@@ -2634,6 +2897,8 @@ body.kid .tb[data-act="bag"] { display: none; }
         prog.gear = d.gear || {};
         prog.embers = Number(d.embers) || 0;
         prog.prologueSeen = !!d.prologueSeen;
+        prog.x9 = Object.assign(makeX9(), d.x9 || {});
+        if (!prog.x9.badges || typeof prog.x9.badges !== "object") prog.x9.badges = {};
       }
     } catch (e) { /* bắt đầu mới */ }
   }
@@ -3151,7 +3416,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     MAP_W = L2 ? Math.round(m.w * 1.5) : m.w;   // Cấp độ 2: bản đồ rộng gấp rưỡi
     MAP_H = L2 ? Math.round(m.h * 1.5) : m.h;
     PAL = Object.assign({}, m.pal, { base: m.pal.base.map(function (c) { return lightenHex(c, 0.14); }) });
-    MOD = m.mods;
+    MOD = applyTwist(m.mods);
     RULE = MAP_RULES[m.id] || {};
     TREE_KIND = m.tk || "oak";
     SPAWN_X = Math.floor(MAP_W / 2);
@@ -3849,7 +4114,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       }
     } else if (c.t === T.WATER) {
       p.actionCD = 0.5;
-      if (RULE.goal === "throw" && !mp && s.inv.berries > 0) {
+      if (RULE.goal === "throw" && !mp && s.inv.berries > 0 && p.thirst >= 70) {
         // Vùng Đảo Dưa Đỏ: thả quả dưa xuống biển để gọi thuyền
         s.inv.berries -= 1;
         s.goal.done += 1;
@@ -3859,6 +4124,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         return;
       }
       survWater(cxw, cyw);
+      if (RULE.goal === "throw" && !mp && s.inv.berries > 0 && !s.throwTip) { s.throwTip = true; toast("Uống xong rồi. Khi đã đỡ khát, bấm vào nước lần nữa để thả dưa gọi thuyền."); }
     } else if (c.t === T.FIRE) {
       toast("Lửa trại đang cháy. Đứng gần lửa sẽ an toàn khỏi sói ban đêm.");
     } else if (c.t === T.BUILD) {
@@ -4353,6 +4619,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     KeyD: "right", ArrowRight: "right"
   };
 
+  let musicSceneT = 0;
   function update(dt) {
     const s = state;
     const p = s.player;
@@ -4371,8 +4638,19 @@ body.kid .tb[data-act="bag"] { display: none; }
       toast("📡 Đội cứu hộ đang tới! Trụ thêm 20 giây nữa.");
     }
     Sound.setNight(info.night > 0.5);
+    musicSceneT -= dt;
+    if (musicSceneT <= 0) {
+      musicSceneT = 0.5;
+      const boss = s.wolves.some(function (w) { return w.boss; });
+      const near = !boss && s.wolves.some(function (w) { return Math.hypot(w.x - p.x, w.y - p.y) < 7; });
+      Sound.setScene(s.mapId, boss ? "boss" : near ? "danger" : info.night > 0.5 ? "night" : "day");
+    }
     updateBarks(dt, info);
     updateL2(dt, info);
+    mysUpdate(dt);
+    skyUpdate(dt, info);
+    if (!guest) dayWolves(dt, info);
+    if (s.minHp == null || p.hp < s.minHp) s.minHp = p.hp;
     if (!prog.life.night && s.time >= DAY_LENGTH) {
       prog.life.night = true;
       checkMissions();
@@ -4544,15 +4822,20 @@ body.kid .tb[data-act="bag"] { display: none; }
       if (s.wolfSpawnT <= 0) {
         const phase = SMEvents.phaseOf(phaseDay(info.day));
         s.wolfSpawnT = phase === 3 ? 3.5 : 5;
-        let maxWolf = phase === 1 ? 2 : phase === 2 ? 3 : 5;
+        const dd = phaseDay(info.day);
+        let maxWolf = KID ? (phase === 1 ? 2 : phase === 2 ? 3 : 5) : dd <= 1 ? 2 : dd === 2 ? 3 : 3 + Math.floor(dd * 0.6);
         if (s.event && s.event.id === "wolfpack") maxWolf += 2;
         if (RULE.siege && phaseDay(info.day) >= 6) maxWolf += 3;
         if (s.l2) { maxWolf += 1 + Math.floor(info.day / 10); s.wolfSpawnT *= 0.8; }
-        if (MOD.wolf > 0 && s.wolves.length < maxWolf) spawnWolf();
+        if (MOD.wolf > 0 && s.wolves.length < maxWolf) {
+          spawnWolf();
+          // Bầy nhỏ từ ngày 3: thêm một con đi cùng
+          if (!KID && dd >= 3 && Math.random() < 0.35 && s.wolves.length < maxWolf) spawnWolf();
+        }
       }
-    } else if (s.wolves.length) {
-      for (const w of s.wolves) spawnParticles(w.x * TILE, w.y * TILE - 6, 8, { col: "rgba(200,210,230,0.8)", size: 3, up: 40, sx: 60, life: 0.7 });
-      s.wolves = s.wolves.filter(function (w) { return w.boss && w.l2; });
+    } else if (s.wolves.some(function (w) { return !w.dayW && !(w.boss && w.l2); })) {
+      for (const w of s.wolves) if (!w.dayW && !(w.boss && w.l2)) spawnParticles(w.x * TILE, w.y * TILE - 6, 8, { col: "rgba(200,210,230,0.8)", size: 3, up: 40, sx: 60, life: 0.7 });
+      s.wolves = s.wolves.filter(function (w) { return (w.boss && w.l2) || w.dayW; });
     }
 
     if (!guest) updateWolves(dt);
@@ -4856,8 +5139,12 @@ body.kid .tb[data-act="bag"] { display: none; }
 
   // Gấu kiểu anime: tròn trịa, bước nặng nề, mõm sáng màu, móng vuốt
   function drawShadow(x, y, rx, ry) {
-    ctx.fillStyle = "rgba(0,0,0,0.25)";
-    ellipse(x, y, rx, ry);
+    // Bóng mềm hai lớp: viền nhạt, lõi đậm
+    const sx = x + shadowDX * (rx / 10);
+    ctx.fillStyle = "rgba(0,0,0,0.13)";
+    ellipse(sx, y, rx * 1.25 * shadowK, ry * 1.3);
+    ctx.fillStyle = "rgba(0,0,0,0.22)";
+    ellipse(x + (sx - x) * 0.4, y, rx * 0.8 * (1 + (shadowK - 1) * 0.5), ry * 0.75);
   }
 
   function drawTree(px, py, h, now) {
@@ -5918,6 +6205,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       const cr = s.event.crate;
       list.push({ y: cr.y * TILE + TILE - 2, f: function () { drawCrate(cr.x * TILE, cr.y * TILE, now); } });
     }
+    if (s.mys) { const my = s.mys; list.push({ y: my.y + 0.9, f: function () { drawMystery(my, now); } }); }
     if (s.event && s.event.merchant) {
       const mq = s.event.merchant;
       list.push({ y: mq.y * TILE + TILE - 2, f: function () { drawMerchant(mq.x, mq.y, now); } });
@@ -5944,6 +6232,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       list.push({ y: pt.y, f: function () { drawPetBody(pt.x * TILE, pt.y * TILE, pt.kind, now, pt.moving, pt.face || 1, true); } });
     }
     list.push({ y: p.y, f: function () {
+      if (!gfxLow) drawSelfRing(p, now);
       drawPlayer(p, now, s.char, s.inv.axe, s.inv.spear);
       drawAcc(p.x, p.y, myAcc);
       if (mp) drawNameTag(p.x, p.y, mp.name);
@@ -5952,6 +6241,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     for (const it of list) it.f();
 
     drawParticles();
+    drawHitFx(Math.min(0.05, dt || 0.016));
+    drawSafeArrow(info, now);
     SMFX.draw(ctx);
     ctx.restore();
 
@@ -5960,6 +6251,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       drawEyeGlow(camX, camY, RULE.dark ? 1 : info.night, now);
     }
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawSkyFx(info, now);
 
     const warm = Math.max(0, 1 - Math.abs(info.p - 0.58) / 0.07) * 0.2 +
       Math.max(0, 1 - Math.min(info.p, 1 - info.p) / 0.04) * 0.12;
@@ -6094,17 +6386,29 @@ body.kid .tb[data-act="bag"] { display: none; }
     document.body.classList.toggle("playing", name === "play");
     if (name !== "play") { setMenu(false); if (dlgOpen()) { dlgQueue = []; dlgDone = null; $("dlg").classList.add("hidden"); } }
     if (name !== "play") { closeCraft(); closeChest(); closeTrade(); closeStash(); $("sleepBadge").classList.add("hidden"); document.body.classList.remove("sleeping"); }
-    if (name === "start") { refreshModeUI(); buildMapList(); }   // cập nhật khóa/mở vùng sau mỗi ván
+    if (name === "start") { refreshModeUI(); buildMapList(); v9StartScreen(); }
+    if (name === "lobby") chTwistNow = null;
+    if (name !== "play") { document.body.classList.remove("duskWarn", "duskSoft"); $("duskBar").classList.add("hidden"); }   // cập nhật khóa/mở vùng sau mỗi ván
     if (name === "win") $("btnNext").classList.toggle("hidden", mp || nextMapId() === null);
-    if (name === "win" || name === "lose") Sound.stopMusic();
-    else if (Settings.music) Sound.startMusic();
+    if (name === "win" || name === "lose") Sound.setScene(state && state.mapId, name);
+    else if (name !== "play") Sound.setScene("menu", "menu");
+    if (Settings.music) Sound.startMusic();
   }
 
   function scoreOf(win) {
     const s = state;
     const day = win ? TOTAL_DAYS : dayInfo(s.time).day;
-    return day * 100 + s.stats.wood + s.stats.stone + s.stats.berries * 2 + s.stats.kills * 10 + (win ? 500 : 0);
+    let sc = day * 100 + s.stats.wood + s.stats.stone + s.stats.berries * 2 + s.stats.kills * 10 + (win ? 500 : 0);
+    // Thưởng mục tiêu vùng: thả dưa, cứu người, tìm trạm
+    if (s.goal && s.goal.need && s.goal.done >= s.goal.need) sc += 300;
+    else if (s.goal && s.goal.kind === "station" && s.goal.done) sc += 300;
+    else if (s.goal && s.goal.need) sc += Math.round(150 * Math.min(1, (s.goal.done || 0) / s.goal.need));
+    // Thưởng không gục ngã lần nào trong đêm có sói (máu thấp nhất trên 50)
+    if (win && s.minHp != null && s.minHp > 50) sc += 80;
+    return sc;
   }
+
+  // Ghi điểm khi hết ván: giữ điểm cao nhất của ngày, của tuần và của thử thách hôm nay
 
   // byHost: ván kết thúc vì chủ phòng (nhận từ mạng), nên không gửi lại gì
   function endGame(win, byHost) {
@@ -6112,6 +6416,12 @@ body.kid .tb[data-act="bag"] { display: none; }
     const score = scoreOf(win);
     const grade = gradeOf(score);
     const xpGain = Math.round(score / 10);
+    const lvBefore = lvlOf(prog.xp);
+    captureMates();
+    if (win) xStat("wins", 1);
+    if (grade === "S") xStat("s", 1);
+    if (mp) xStat("mp", 1);
+    if (s.ch && !mp) xStat("ch", 1);
     prog.life.games++;
     if (rankIdx(grade) > rankIdx(prog.life.bestGrade)) prog.life.bestGrade = grade;
     addXp(xpGain);
@@ -6146,6 +6456,8 @@ body.kid .tb[data-act="bag"] { display: none; }
       Sound.play("lose");
     }
     $("endGrade").textContent = "Xếp loại: " + grade + " · " + score + " điểm" + (lbE ? " · đã gửi lên 🏆 bảng xếp hạng" : "");
+    checkBadges(false);
+    endExtras(win, score, grade, xpGain, lbE, lvBefore);
     $("endStats").textContent = "Đã thu thập: " + s.stats.wood + " gỗ · " + s.stats.stone + " đá · " + s.stats.berries + " quả · " + s.stats.kills + " con thú · +" + xpGain + " XP";
 
     if (mp) {
@@ -6347,7 +6659,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     moveEntity(e, dx / d * push, dy / d * push, 0.3, null);
     hitStop = 0.06;
     SMFX.shake(2.5, 0.12);
-    SMFX.float(e.x * TILE, e.y * TILE - 26, "-" + dmg, "#ffe14d");
+    addHitFx(e, dmg);
   }
   function attackWolf(w) {
     const s = state;
@@ -6457,12 +6769,18 @@ body.kid .tb[data-act="bag"] { display: none; }
   function startNewGame() {
     if (mp) mpLeave();
     lastMp = null;
-    const mapId = $("mapSelect").value;
-    const seed = Math.floor(Math.random() * 1e9) + 1;
-    applyMode(L2 && !!(prog.cleared && prog.cleared[mapId]));
+    const chc = chNext;
+    chNext = null;
+    chTwistNow = chc ? chc.tw : null;
+    const mapId = chc ? chc.map : $("mapSelect").value;
+    const seed = chc ? chc.seed : Math.floor(Math.random() * 1e9) + 1;
+    applyMode(!chc && L2 && !!(prog.cleared && prog.cleared[mapId]));
     setMap(mapId);
     state = newState(seed, mapId, selectedChar, null);
     state.l2 = L2 ? { boss: {}, wave: {}, told: {}, shrines: [] } : null;
+    state.ch = chc ? chc.k : null;
+    state.tw = chc ? chc.tw : null;
+    state.minHp = 100;
     state.builds = [];
     refreshFires();
     seedAnimals();
@@ -6471,6 +6789,8 @@ body.kid .tb[data-act="bag"] { display: none; }
     survInit(state);
     SMFX.clear();
     showScreen("play");
+    useGift();
+    if (chc) setTimeout(function () { const tw = TWISTS[chc.tw]; toast("🎯 Thử thách hôm nay: " + tw.i + " " + tw.n + " (" + tw.d + "). Mọi người chơi cùng một bản đồ."); }, 900);
     const tale = MAP_TALES[mapId];
     if (state.l2 && !KID) showDialog(l2Intro(mapId), function () { say("start", true); });
     else if (tale && !mp && !KID) showDialog(tale.intro, function () { say("start", true); });
@@ -6560,6 +6880,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     const ph = SMEvents.phaseOf(phaseDay(day));
     l2NewDay(day);
     survNewDay(day);
+    if (!isGuest()) mysNewDay(day);
     toast("Ngày " + day + "/" + TOTAL_DAYS + " · " + SMEvents.phaseName[ph] + ". " + SMEvents.phaseText[ph]);
     if (day > 1 && !mp) autoSave();
     if (day > 1) say("day", true);
@@ -6826,7 +7147,7 @@ body.kid .tb[data-act="bag"] { display: none; }
   // Chủ phòng là nguồn chuẩn cho thú, sói, thời gian, thời tiết và rương chung.
   // Mỗi người tự mô phỏng nhân vật của mình; thay đổi ô bản đồ được gửi cho cả phòng.
   const CHEST_ITEMS = ["wood", "stone", "berries", "meat", "hide", "brick", "fiber"];
-  const ITEM_NAME = { wood: "Gỗ", stone: "Đá", berries: "Quả", meat: "Thịt", hide: "Da", brick: "Gạch" };
+  const ITEM_NAME = { wood: "Gỗ", stone: "Đá", berries: "Quả", meat: "Thịt", hide: "Da", brick: "Gạch", fiber: "Sợi" };
   const KIND_CODE = { "": 0, tent: 1, wood: 2, brick: 3, wall: 4, chest: 5, granary: 6, kitchen: 7 };
   const KIND_NAME = ["", "tent", "wood", "brick", "wall", "chest", "granary", "kitchen"];
 
@@ -7808,9 +8129,11 @@ body.kid .tb[data-act="bag"] { display: none; }
     box.innerHTML = "";
     for (const a of ACCS) {
       const b = document.createElement("button");
-      b.className = "accChip" + (a.id === myAcc ? " on" : "");
-      b.textContent = (a.i ? a.i + " " : "") + a.n;
+      const open = !a.need || (typeof hasBadge === "function" && hasBadge(a.need));
+      b.className = "accChip" + (a.id === myAcc ? " on" : "") + (open ? "" : " locked");
+      b.textContent = open ? (a.i ? a.i + " " : "") + a.n : "🔒 " + a.n;
       b.addEventListener("click", function () {
+        if (!open) { const bd = BADGES.find(function (x) { return x.id === a.need; }); toast("Mở bằng huy hiệu " + (bd ? bd.i + " " + bd.n + ": " + bd.d : "") + "."); return; }
         myAcc = a.id;
         try { localStorage.setItem(ACC_STORE, myAcc); } catch (e) { /* bỏ qua */ }
         buildAccList();
@@ -7861,20 +8184,25 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (!s || KID) return null;
     const score = scoreOf(win);
     const days = win ? TOTAL_DAYS : dayInfo(s.time).day;
-    const e = { n: lbName(), c: s.char, a: myAcc, m: s.mapId, l2: s.l2 ? 1 : 0, d: days, s: score, w: win ? 1 : 0, mp: mp ? 1 : 0, t: Date.now() };
+    const e = { n: lbName(), c: s.char, a: myAcc, m: s.mapId, l2: s.l2 ? 1 : 0, d: days, s: score, w: win ? 1 : 0, mp: mp ? 1 : 0, t: Date.now(), lv: lvlOf(prog.xp) };
     let me = {};
     try { me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; } catch (err) { me = {}; }
     const dk = dayKeyVN(), wk = weekKeyVN();
     if (!me.day || me.day.k !== dk || me.day.s < score) me.day = Object.assign({ k: dk }, e);
     if (!me.week || me.week.k !== wk || me.week.s < score) me.week = Object.assign({ k: wk }, e);
-    me.day.n = me.week.n = e.n; me.day.a = me.week.a = e.a;
+    if (s.ch && s.ch === dk && !mp) {
+      if (!me.ch || me.ch.k !== dk || me.ch.s < score) me.ch = Object.assign({ k: dk, tw: s.tw || "" }, e);
+    }
+    ["day", "week", "ch"].forEach(function (k) { if (me[k]) { me[k].n = e.n; me[k].a = e.a; me[k].lv = e.lv; } });
     try { localStorage.setItem(LB.KEY, JSON.stringify(me)); } catch (err) { /* bỏ qua */ }
     lbPublish(me);
     return e;
   }
   function lbPublish(me) {
     if (typeof WebSocket === "undefined") return;
-    const payload = JSON.stringify({ v: 1, id: lbPid(), day: me.day, week: me.week });
+    const o = { v: 1, id: lbPid(), day: me.day, week: me.week };
+    if (me.ch && me.ch.k === dayKeyVN()) o.ch = me.ch;
+    const payload = JSON.stringify(o);
     mpConnect(function (client) {
       client.publish(LB.TOPIC + lbPid(), payload, { qos: 0, retain: true });
       setTimeout(function () { try { client.end(true); } catch (e) { /* bỏ qua */ } }, 800);
@@ -7899,42 +8227,863 @@ body.kid .tb[data-act="bag"] { display: none; }
     const nm = $("lbName");
     nm.value = lbName();
     renderLb();
-    $("lbList").textContent = "Đang tải bảng xếp hạng…";
-    lbFetch(function (j) { lbData = j; renderLb(); });
+    let pending = 2;
+    const step = function () { if (--pending <= 0) $("lbLive").textContent = lbLiveData ? "⚡ Đã đọc trực tiếp lúc " + vnDate(lbLiveAt).toISOString().slice(11, 16) : ""; renderLb(); };
+    $("lbLive").textContent = "⚡ Đang đọc điểm trực tiếp…";
+    lbFetch(function (j) { lbData = j; step(); });
+    lbLive(function (g) { if (g) { lbLiveData = g; lbLiveAt = Date.now(); } step(); });
   }
   function renderLb() {
     const box = $("lbList");
     document.querySelectorAll(".lbTab").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === lbTab); });
-    let me = {};
-    try { me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; } catch (e) { me = {}; }
-    const key = lbTab === "day" ? dayKeyVN() : weekKeyVN();
-    const mine = me[lbTab] && me[lbTab].k === key ? me[lbTab] : null;
-    $("lbMe").textContent = mine ? "Điểm cao nhất của bạn " + (lbTab === "day" ? "hôm nay" : "tuần này") + ": " + mine.s + " (" + mapById(mine.m).name + ", " + mine.d + " ngày)" : "Bạn chưa có điểm " + (lbTab === "day" ? "hôm nay" : "tuần này") + ". Chơi hết một ván để lên bảng.";
-    if (!lbData) { renderPodium([]); if (box.textContent.indexOf("Đang tải") < 0) box.textContent = "Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online."; return; }
-    const tb = lbData[lbTab] || {};
-    const rows = tb.k === key && Array.isArray(tb.list) ? tb.list : [];
+    const v = lbView();
+    const tb = v[lbTab] || { list: [] };
+    const key = tb.k;
+    const rows = tb.list || [];
+    const mine = rows.find(function (e) { return e.id === lbPid(); });
+    const label = lbTab === "day" ? "hôm nay" : lbTab === "week" ? "tuần này" : "ở thử thách hôm nay";
+    $("lbMe").textContent = mine ? "Điểm cao nhất của bạn " + label + ": " + mine.s + " (" + mapById(mine.m).name + ", " + mine.d + " ngày) · hạng " + (rows.indexOf(mine) + 1) : (lbTab === "ch" ? "Bạn chưa chơi thử thách hôm nay. Bấm 🎯 Thử thách hôm nay ở màn hình bắt đầu." : "Bạn chưa có điểm " + label + ". Chơi hết một ván, riêng hay chung đều được.");
     let last = "";
-    if (lbData.at) { const d = vnDate(Date.parse(lbData.at) || 0); last = " · lần cuối " + d.toISOString().slice(11, 16); }
-    $("lbWhen").textContent = (lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) + "/" + key.slice(0, 4) : "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4)) + " · giờ Việt Nam · cập nhật khoảng 30 phút một lần" + last;
+    if (lbData && lbData.at) { const d = vnDate(Date.parse(lbData.at) || 0); last = " · bảng lưu lúc " + d.toISOString().slice(11, 16); }
+    const c = dailyCh();
+    const head = lbTab === "day" ? "Hôm nay " + key.slice(8, 10) + "/" + key.slice(5, 7) : lbTab === "week" ? "Tuần " + Number(key.slice(6)) + " năm " + key.slice(0, 4) : "🎯 " + mapById(c.map).name + " · " + charById(c.char).name + " · " + TWISTS[c.tw].i + " " + TWISTS[c.tw].n;
+    $("lbWhen").textContent = head + " · giờ Việt Nam" + last;
     box.innerHTML = "";
+    const likes = (v.likes && v.likes.l) || {}, kudos = (v.likes && v.likes.u) || {};
+    const so = socLoad();
     renderPodium(rows);
-    if (!rows.length) { box.textContent = "Chưa có ai trên bảng. Hãy là người đầu tiên!"; return; }
-    if (rows.length <= 3) { box.textContent = "Chơi thêm để vào top 4 trở đi!"; }
+    if (!rows.length) { box.textContent = lbData || lbLiveData ? "Chưa có ai trên bảng. Hãy là người đầu tiên!" : "Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online."; }
     rows.slice(0, 50).forEach(function (e, i) {
-      if (i < 3) return;
       const row = document.createElement("div");
-      row.className = "lbRow" + (e.id === lbPid() ? " me" : "");
+      row.className = "lbRow" + (e.id === lbPid() ? " me" : "") + (i < 3 ? " top" : "");
       const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
       const ch = CHAR_CARD[validChar(e.c)] || { icon: "🙂" };
       const rank = document.createElement("span"); rank.className = "lbRank"; rank.textContent = medal;
       const who = document.createElement("span"); who.className = "lbWho";
       const b = document.createElement("b"); b.textContent = ch.icon + accIcon(validAcc(e.a)) + " " + mpClean(e.n, "Người chơi");
-      const sm = document.createElement("small"); sm.textContent = charById(validChar(e.c)).name + " · " + mapById(e.m).name + (e.l2 ? " · Cấp 2" : "") + " · " + (toInt(e.d, 0, 99) || 0) + " ngày" + (e.w ? " · thắng" : "");
-      who.appendChild(b); who.appendChild(sm);
+      const tags = document.createElement("span"); tags.className = "lbTags";
+      const addTag = function (t, cls) { const x = document.createElement("i"); x.textContent = t; if (cls) x.className = cls; tags.appendChild(x); };
+      addTag(e.mp ? "👥 Chung" : "👤 Riêng", e.mp ? "mpT" : "soloT");
+      if (e.lv) addTag("Cấp " + (toInt(e.lv, 1, 999) || 1));
+      if (e.live) addTag("⚡ trực tiếp", "liveT");
+      const sm = document.createElement("small"); sm.textContent = charById(validChar(e.c)).name + " · " + mapById(e.m).name + (e.l2 ? " · Cấp độ 2" : "") + " · " + (toInt(e.d, 0, 99) || 0) + " ngày" + (e.w ? " · thắng" : "") + (kudos[e.id] ? " · 👏 " + kudos[e.id] : "");
+      who.appendChild(b); who.appendChild(tags); who.appendChild(sm);
       const sc = document.createElement("span"); sc.className = "lbScore"; sc.textContent = String(toInt(e.s, 0, 1e7) || 0);
-      row.appendChild(rank); row.appendChild(who); row.appendChild(sc);
+      const lk = document.createElement("button");
+      const liked = so.to.indexOf(e.id) >= 0;
+      lk.className = "lbLike" + (liked ? " on" : "");
+      lk.textContent = (liked ? "❤" : "♡") + " " + (likes[e.id] || 0);
+      lk.setAttribute("aria-label", "Thả tim cho " + mpClean(e.n, "Người chơi"));
+      if (e.id === lbPid()) lk.disabled = true;
+      else lk.addEventListener("click", function (ev) { ev.stopPropagation(); toggleLike(e.id); });
+      row.appendChild(rank); row.appendChild(who); row.appendChild(sc); row.appendChild(lk);
       box.appendChild(row);
     });
+    // Điểm chấm game của mọi người
+    const r = v.rate || { n: 0 };
+    const rb = $("lbRate");
+    rb.innerHTML = "";
+    const h = document.createElement("div"); h.className = "rateHead";
+    h.textContent = r.n ? "⭐ " + r.avg.toFixed(1) + "/5 · " + r.n + " người chấm" : "⭐ Chưa có ai chấm điểm game.";
+    rb.appendChild(h);
+    (r.v || []).filter(function (x) { return x.c; }).slice(0, 4).forEach(function (x) {
+      const q = document.createElement("div"); q.className = "rateQ";
+      q.textContent = "★".repeat(x.st) + " " + x.n + ": " + x.c;
+      rb.appendChild(q);
+    });
+  }
+  // ----- Lõi gộp bảng xếp hạng: dùng chung cho trình duyệt (đọc trực tiếp) và GitHub Action -----
+  const LBC_MAX_SCORE = 60000, LBC_ROWS = 50;
+  const LBC_BAD = ["đụ", "địt", "đjt", "lồn", "cặc", "buồi", "đéo", "đĩ", "vcl", "vkl", "đmm", "dmm", "clm", "fuck", "shit", "bitch", "dick", "cunt", "pussy", "nigger", "fag"];
+  function lbcInt(v, lo, hi) { return Number.isInteger(v) && v >= lo && v <= hi ? v : null; }
+  function lbcWord(v) { return typeof v === "string" && /^[a-z0-9_]{1,24}$/.test(v) ? v : ""; }
+  function lbcId(v) { return typeof v === "string" && /^[a-z0-9]{8,16}$/.test(v) ? v : ""; }
+  function lbcName(v) { return lbcText(v, 16) || "Người chơi"; }
+  // Lọc chữ: bỏ ký tự điều khiển, đường link và từ tục cơ bản
+  function lbcText(v, max) {
+    let s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>"'`&\\]/g, " ").replace(/\s+/g, " ").trim();
+    s = s.replace(/(https?:\/\/|www\.)\S*/gi, "").replace(/\b[\w-]+(\.[\w-]+)*\.(com|net|org|vn|io|me|ly|gg|xyz|info|co|app|link|top|site|online|tk|ru|cn|be|to|biz|club|shop|live|tv|cc)\b\S*/gi, "");
+    const low = s.toLowerCase();
+    for (const w of LBC_BAD) {
+      let i = low.indexOf(w);
+      while (i >= 0) { s = s.slice(0, i) + "*".repeat(w.length) + s.slice(i + w.length); i = low.indexOf(w, i + w.length); }
+    }
+    s = s.replace(/(^|[^a-zà-ỹ])(dm|đm|vl|cc|cl)(?=$|[^a-zà-ỹ])/gi, "$1**");
+    return s.replace(/\s+/g, " ").trim().slice(0, max || 80);
+  }
+  function lbcEntry(id, e, key) {
+    if (!e || typeof e !== "object" || e.k !== key) return null;
+    const s = lbcInt(e.s, 0, LBC_MAX_SCORE), d = lbcInt(e.d, 0, 30);
+    if (s === null || d === null) return null;
+    const o = { id: id, n: lbcName(e.n), c: lbcWord(e.c), a: lbcWord(e.a) || "none", m: lbcWord(e.m), l2: e.l2 ? 1 : 0, d: d, s: s, w: e.w ? 1 : 0, mp: e.mp ? 1 : 0, t: lbcInt(e.t, 0, 4e12) || 0 };
+    if (lbcWord(e.tw)) o.tw = lbcWord(e.tw);
+    if (lbcInt(e.lv, 1, 999)) o.lv = e.lv;
+    if (lbcWord(e.bd)) o.bd = lbcWord(e.bd);
+    return o;
+  }
+  // old: bảng cũ (leaderboard.json); msgs: [{id, day, week, ch}]; likes: [{id, wk, to, ku}]; rates: [{id, st, c, n, t}]
+  function lbcMerge(old, msgs, likes, rates, now, liveMark) {
+    const dk = dayKeyVN(now), wk = weekKeyVN(now);
+    const out = { v: 2, at: new Date(now).toISOString(), day: { k: dk, list: [] }, week: { k: wk, list: [] }, ch: { k: dk, list: [] } };
+    for (const pair of [["day", dk], ["week", wk], ["ch", dk]]) {
+      const tab = pair[0], key = pair[1];
+      const best = new Map();
+      const keep = function (e, live) {
+        if (!e) return;
+        const b = best.get(e.id);
+        if (!b || b.s < e.s) { if (live && liveMark && (!b || b.s < e.s)) e.live = 1; best.set(e.id, e); }
+      };
+      const prev = old && old[tab];
+      if (prev && prev.k === key && Array.isArray(prev.list)) for (const e of prev.list) if (e && lbcId(e.id)) keep(lbcEntry(e.id, Object.assign({}, e, { k: key }), key), false);
+      for (const m of msgs) keep(lbcEntry(m.id, m[tab], key), true);
+      out[tab].list = Array.from(best.values()).sort(function (a, b) { return b.s - a.s || a.t - b.t; }).slice(0, LBC_ROWS);
+    }
+    // Tim và lời khen trong tuần: mỗi người tính một lần cho mỗi người nhận
+    const lk = {}, ku = {};
+    const oldLk = old && old.likes && old.likes.k === wk ? old.likes : null;
+    const fromMsg = {};
+    for (const m of likes || []) {
+      if (!m || !lbcId(m.id) || m.wk !== wk) continue;
+      fromMsg[m.id] = 1;
+      const seen = {};
+      for (const t of (Array.isArray(m.to) ? m.to : []).slice(0, 60)) { if (lbcId(t) && t !== m.id && !seen[t]) { seen[t] = 1; lk[t] = (lk[t] || 0) + 1; } }
+      const seenK = {};
+      for (const t of (Array.isArray(m.ku) ? m.ku : []).slice(0, 60)) { if (lbcId(t) && t !== m.id && !seenK[t]) { seenK[t] = 1; ku[t] = (ku[t] || 0) + 1; } }
+    }
+    // Giữ số cũ khi tin gốc đã hết hạn trên máy chủ (lấy số lớn hơn)
+    if (oldLk) {
+      for (const k in oldLk.l || {}) if (lbcId(k) && lbcInt(oldLk.l[k], 0, 1e6) && (lk[k] || 0) < oldLk.l[k]) lk[k] = oldLk.l[k];
+      for (const k in oldLk.u || {}) if (lbcId(k) && lbcInt(oldLk.u[k], 0, 1e6) && (ku[k] || 0) < oldLk.u[k]) ku[k] = oldLk.u[k];
+    }
+    out.likes = { k: wk, l: lk, u: ku };
+    // Chấm điểm game: mỗi người một phiếu (phiếu mới nhất)
+    const votes = new Map();
+    const oldR = old && old.rate && Array.isArray(old.rate.v) ? old.rate.v : [];
+    for (const r of oldR) if (r && lbcId(r.id) && lbcInt(r.st, 1, 5)) votes.set(r.id, { id: r.id, st: r.st, c: lbcText(r.c, 80), n: lbcName(r.n), t: lbcInt(r.t, 0, 4e12) || 0 });
+    for (const r of rates || []) {
+      if (!r || !lbcId(r.id) || !lbcInt(r.st, 1, 5)) continue;
+      const v = { id: r.id, st: r.st, c: lbcText(r.c, 80), n: lbcName(r.n), t: lbcInt(r.t, 0, 4e12) || 0 };
+      const b = votes.get(r.id);
+      if (!b || b.t <= v.t) votes.set(r.id, v);
+    }
+    const vs = Array.from(votes.values()).sort(function (a, b) { return b.t - a.t; }).slice(0, 500);
+    const sum = vs.reduce(function (a, v) { return a + v.st; }, 0);
+    out.rate = { avg: vs.length ? Math.round(sum / vs.length * 10) / 10 : 0, n: vs.length, v: vs };
+    return out;
+  }
+  // ===================== VÒNG 9: THỬ THÁCH NGÀY, QUÀ, HUY HIỆU, XÃ HỘI, HIỆU ỨNG =====================
+  // ----- Thử thách hôm nay: cùng vùng, cùng nhân vật, cùng bản đồ cho mọi người trong ngày (giờ Việt Nam) -----
+  const TWISTS = {
+    trang_mau: { i: "🌕", n: "Đêm trăng máu", d: "Sói ra nhiều hơn", mods: { wolf: 1.6 } },
+    nang_gat: { i: "☀️", n: "Nắng gắt", d: "Khát nhanh hơn", mods: { thirst: 1.35 } },
+    mua_doi: { i: "🍂", n: "Mùa đói", d: "Đói nhanh, ít thú", mods: { hunger: 1.25, animal: 0.7 } },
+    mua_bao: { i: "⛈️", n: "Mùa bão", d: "Bão kéo đến dày", mods: { storm: 1.8 } },
+    rung_day: { i: "🦌", n: "Rừng đầy thú", d: "Nhiều thú để săn", mods: { animal: 1.6 } }
+  };
+  let chNext = null, chTwistNow = null, chPrevChar = null;
+  function hash32(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+  function dailyCh(ms) {
+    const k = dayKeyVN(ms);
+    const h = hash32("giu-lua|" + k);
+    const m = MAPS[h % MAPS.length];
+    const ch = CHARS[(h >>> 4) % CHARS.length];
+    let tws = Object.keys(TWISTS);
+    if (!m.mods.wolf) tws = tws.filter(function (t) { return t !== "trang_mau"; });
+    const tw = tws[(h >>> 9) % tws.length];
+    return { k: k, map: m.id, char: ch.id, tw: tw, seed: (h % 999999937) + 1 };
+  }
+  function applyTwist(mods) {
+    const tw = chTwistNow && TWISTS[chTwistNow];
+    if (!tw) return mods;
+    const o = Object.assign({}, mods);
+    for (const k in tw.mods) o[k] = (o[k] == null ? 1 : o[k]) * tw.mods[k];
+    return o;
+  }
+  function chStart() {
+    if (KID) { toast("Thử thách hôm nay dành cho chế độ thường. Tắt chế độ bé để chơi."); return; }
+    const c = dailyCh();
+    if (chPrevChar === null) chPrevChar = selectedChar;
+    chNext = c;
+    selectedChar = c.char;
+    transitionTo(c.map, startNewGame);
+  }
+  function chDoneToday() {
+    try { const me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; return me.ch && me.ch.k === dayKeyVN() ? me.ch : null; } catch (e) { return null; }
+  }
+  function refreshDailyUI() {
+    const b = $("btnDaily");
+    if (!b) return;
+    const c = dailyCh();
+    const tw = TWISTS[c.tw];
+    const done = chDoneToday();
+    b.innerHTML = "";
+    const t = document.createElement("b"); t.textContent = "🎯 Thử thách hôm nay";
+    const s = document.createElement("small");
+    s.textContent = mapById(c.map).name + " · " + charById(c.char).name + " · " + tw.i + " " + tw.n + (done ? " · bạn đạt " + done.s : "");
+    b.appendChild(t); b.appendChild(s);
+    b.classList.toggle("done", !!done);
+    const st = $("streakLine");
+    if (st) {
+      const d = dailyLoad();
+      st.textContent = d.streak > 0 ? "🔥 Chuỗi " + d.streak + " ngày · " + badgeCount() + "/" + BADGES.length + " huy hiệu · Cấp " + lvlOf(prog.xp) : "";
+    }
+  }
+
+  // ----- Quà mỗi ngày: chuỗi ngày đăng nhập -----
+  const DAILY_KEY = "gl_daily";
+  let pendingGift = null;
+  function dailyLoad() {
+    try { const d = JSON.parse(localStorage.getItem(DAILY_KEY) || "{}"); return { last: d.last || "", streak: toInt(d.streak, 0, 9999) || 0, best: toInt(d.best, 0, 9999) || 0, gift: d.gift || null }; } catch (e) { return { last: "", streak: 0, best: 0, gift: null }; }
+  }
+  function dailySave(d) { try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* bỏ qua */ } }
+  function giftFor(day) {
+    const n = ((day - 1) % 7) + 1;
+    const g = { xp: 15 + n * 5, wood: 2 + n, berries: 2, stone: n >= 3 ? 2 : 0, meat: n >= 5 ? 2 : 0 };
+    if (n === 7) { g.xp += 30; g.ember = 1; }
+    return g;
+  }
+  function checkDailyGift() {
+    const d = dailyLoad();
+    const today = dayKeyVN();
+    if (d.last === today) { pendingGift = d.gift && d.gift.k === today && !d.gift.used ? d.gift : null; return; }
+    const yest = dayKeyVN(Date.now() - 86400000);
+    d.streak = d.last === yest ? d.streak + 1 : 1;
+    d.best = Math.max(d.best, d.streak);
+    d.last = today;
+    const g = giftFor(d.streak);
+    d.gift = Object.assign({ k: today, used: false }, g);
+    dailySave(d);
+    pendingGift = d.gift;
+    addXp(g.xp);
+    if (g.ember) prog.embers = (prog.embers || 0) + 1;
+    xStat("streak", d.streak, true);
+    saveProg();
+    // Người mới: không bật bảng che màn hình, chỉ báo nhẹ
+    if (!prog.life.games) { toast("🎁 Quà ngày đầu: +" + g.xp + " XP, gỗ và quả có sẵn trong túi ở ván đầu tiên."); return; }
+    showGiftModal(d, g);
+  }
+  function showGiftModal(d, g) {
+    const m = $("giftModal");
+    if (!m) return;
+    const row = $("giftDays");
+    row.innerHTML = "";
+    const n0 = ((d.streak - 1) % 7);
+    for (let i = 0; i < 7; i++) {
+      const c = document.createElement("div");
+      c.className = "giftDay" + (i < n0 ? " got" : i === n0 ? " now" : "");
+      c.innerHTML = "<span></span><small></small>";
+      c.firstChild.textContent = i < n0 ? "✅" : i === 6 ? "🎁" : "📦";
+      c.lastChild.textContent = "Ngày " + (i + 1);
+      row.appendChild(c);
+    }
+    const parts = ["+" + g.xp + " XP"];
+    if (g.wood) parts.push(g.wood + " gỗ");
+    if (g.stone) parts.push(g.stone + " đá");
+    if (g.berries) parts.push(g.berries + " quả");
+    if (g.meat) parts.push(g.meat + " thịt");
+    if (g.ember) parts.push("1 🔥 Than Hồng");
+    $("giftText").textContent = "Chuỗi " + d.streak + " ngày liền! Quà hôm nay: " + parts.join(", ") + ". Gỗ, đá, quả, thịt có sẵn trong túi ở ván đầu tiên hôm nay.";
+    m.classList.remove("hidden");
+    Sound.play("level");
+  }
+  function useGift() {
+    if (!pendingGift || pendingGift.used || !state) return;
+    const g = pendingGift;
+    for (const k of ["wood", "stone", "berries", "meat"]) if (g[k]) state.inv[k] += g[k];
+    g.used = true;
+    const d = dailyLoad();
+    if (d.gift && d.gift.k === g.k) { d.gift.used = true; dailySave(d); }
+    pendingGift = null;
+    setTimeout(function () { toast("🎁 Quà mỗi ngày đã vào túi: +" + (g.wood || 0) + " gỗ, +" + (g.berries || 0) + " quả" + (g.stone ? ", +" + g.stone + " đá" : "") + (g.meat ? ", +" + g.meat + " thịt" : "") + "."); }, 1200);
+  }
+
+  // ----- Huy hiệu, bộ sưu tập, phụ kiện mở khoá -----
+  function makeX9() { return { wins: 0, s: 0, mp: 0, ch: 0, streak: 0, chests: 0, likes: 0, kudos: 0, rated: 0, badges: {} }; }
+  function xStat(k, v, isMax) {
+    if (!prog.x9) prog.x9 = makeX9();
+    const x = prog.x9;
+    x[k] = isMax ? Math.max(x[k] || 0, v) : (x[k] || 0) + (v || 1);
+  }
+  function clearedN(o) { let n = 0; for (const k in o || {}) if (o[k]) n++; return n; }
+  const BADGES = [
+    { id: "fire", i: "🔥", n: "Người nhóm lửa", d: "Nhóm lửa trại đầu tiên", ok: function (L) { return !!L.fire; } },
+    { id: "night", i: "🌙", n: "Qua đêm đầu", d: "Sống qua đêm đầu tiên", ok: function (L) { return !!L.night; } },
+    { id: "win", i: "🏁", n: "Sống sót", d: "Thắng một ván", ok: function (L, X) { return X.wins >= 1; } },
+    { id: "grade_s", i: "👑", n: "Hạng S", d: "Đạt xếp loại S", ok: function (L, X) { return X.s >= 1; } },
+    { id: "explorer", i: "🧭", n: "Nhà thám hiểm", d: "Chinh phục 4 vùng", ok: function () { return clearedN(prog.cleared) >= 4; } },
+    { id: "conqueror", i: "🗺️", n: "Chinh phục 8 vùng", d: "Thắng cả 8 vùng", ok: function () { return clearedN(prog.cleared) >= 8; } },
+    { id: "l2", i: "⛰️", n: "Hành trình 30 ngày", d: "Vượt một vùng Cấp độ 2", ok: function () { return clearedN(prog.cleared2) >= 1; } },
+    { id: "lumber", i: "🪓", n: "Tiều phu", d: "Chặt tổng 300 gỗ", ok: function (L) { return L.wood >= 300; } },
+    { id: "miner", i: "⛏️", n: "Thợ đá", d: "Đập tổng 200 đá", ok: function (L) { return L.stone >= 200; } },
+    { id: "hunter", i: "🏹", n: "Thợ săn", d: "Hạ tổng 40 con thú", ok: function (L) { return L.kills >= 40; } },
+    { id: "bear", i: "🐻", n: "Hạ gấu", d: "Hạ 3 con gấu", ok: function (L) { return L.bears >= 3; } },
+    { id: "builder", i: "🏗️", n: "Kiến trúc sư", d: "Xây tổng 25 công trình", ok: function (L) { return L.builds >= 25; } },
+    { id: "brick", i: "🧱", n: "Nhà gạch", d: "Xây một nhà gạch", ok: function (L) { return !!L.b_brick; } },
+    { id: "team", i: "🤝", n: "Đồng đội", d: "Chơi chung 3 ván", ok: function (L, X) { return X.mp >= 3; } },
+    { id: "daily", i: "🎯", n: "Thử thách gia", d: "Chơi 3 thử thách ngày", ok: function (L, X) { return X.ch >= 3; } },
+    { id: "streak", i: "📅", n: "Chăm chỉ", d: "Vào chơi 3 ngày liền", ok: function (L, X) { return X.streak >= 3; } },
+    { id: "chests", i: "🎁", n: "Săn rương", d: "Mở 5 rương bí ẩn", ok: function (L, X) { return X.chests >= 5; } },
+    { id: "kind", i: "💛", n: "Người tử tế", d: "Thả tim hoặc khen 5 lần", ok: function (L, X) { return X.likes + X.kudos >= 5; } }
+  ];
+  // Phụ kiện mới mở bằng huy hiệu
+  ACCS.push({ id: "vuong", i: "👑", n: "Vương miện", need: "grade_s" });
+  ACCS.push({ id: "lua", i: "🔥", n: "Đốm lửa", need: "streak" });
+  ACCS.push({ id: "la_ban", i: "🧭", n: "La bàn", need: "explorer" });
+  ACCS.push({ id: "tim", i: "💛", n: "Trái tim vàng", need: "kind" });
+  function hasBadge(id) { return !!(prog.x9 && prog.x9.badges && prog.x9.badges[id]); }
+  function badgeCount() { let n = 0; for (const b of BADGES) if (hasBadge(b.id)) n++; return n; }
+  function accUnlocked(a) { return !a.need || hasBadge(a.need); }
+  let newBadges = [];
+  function checkBadges(silent) {
+    if (!prog.x9) prog.x9 = makeX9();
+    const X = prog.x9, L = prog.life;
+    const got = [];
+    for (const b of BADGES) {
+      if (X.badges[b.id]) continue;
+      let ok = false;
+      try { ok = !!b.ok(L, X); } catch (e) { ok = false; }
+      if (ok) { X.badges[b.id] = Date.now(); got.push(b); }
+    }
+    if (!got.length) return got;
+    saveProg();
+    for (const b of got) {
+      newBadges.push(b);
+      if (!silent) badgeToast(b);
+      const acc = ACCS.find(function (a) { return a.need === b.id; });
+      if (acc && !silent) setTimeout(function () { toast("Mở khoá phụ kiện mới: " + acc.i + " " + acc.n + "!"); }, 900);
+    }
+    return got;
+  }
+  function badgeToast(b) {
+    const box = $("badgePop");
+    if (!box) { toast("Huy hiệu mới: " + b.i + " " + b.n); return; }
+    box.innerHTML = "";
+    const i = document.createElement("div"); i.className = "bpIcon"; i.textContent = b.i;
+    const t = document.createElement("div"); t.className = "bpText";
+    const h = document.createElement("b"); h.textContent = "Huy hiệu mới: " + b.n;
+    const s = document.createElement("small"); s.textContent = b.d;
+    t.appendChild(h); t.appendChild(s);
+    box.appendChild(i); box.appendChild(t);
+    box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
+    Sound.play("level");
+    clearTimeout(badgeToast.t);
+    badgeToast.t = setTimeout(function () { box.classList.remove("show"); }, 3200);
+  }
+  function openBadges() {
+    checkBadges(true);
+    const grid = $("badgeGrid");
+    grid.innerHTML = "";
+    for (const b of BADGES) {
+      const c = document.createElement("div");
+      c.className = "badgeCell" + (hasBadge(b.id) ? " on" : "");
+      const i = document.createElement("div"); i.className = "bIcon"; i.textContent = hasBadge(b.id) ? b.i : "🔒";
+      const n = document.createElement("b"); n.textContent = b.n;
+      const d = document.createElement("small"); d.textContent = b.d;
+      c.appendChild(i); c.appendChild(n); c.appendChild(d);
+      grid.appendChild(c);
+    }
+    const acc = $("badgeAcc");
+    acc.innerHTML = "";
+    for (const a of ACCS) {
+      if (a.id === "none") continue;
+      const c = document.createElement("span");
+      c.className = "collCell" + (accUnlocked(a) ? " on" : "");
+      c.textContent = accUnlocked(a) ? a.i : "🔒";
+      c.title = a.n + (a.need && !accUnlocked(a) ? " (cần huy hiệu " + (BADGES.find(function (b) { return b.id === a.need; }) || {}).n + ")" : "");
+      acc.appendChild(c);
+    }
+    const mp0 = $("badgeMaps");
+    mp0.innerHTML = "";
+    for (const m of MAPS) {
+      const c = document.createElement("span");
+      const ok1 = prog.cleared && prog.cleared[m.id], ok2 = prog.cleared2 && prog.cleared2[m.id];
+      c.className = "collCell wide" + (ok1 ? " on" : "");
+      c.textContent = (ok2 ? "⛰️ " : ok1 ? "🏁 " : "🔒 ") + m.name;
+      mp0.appendChild(c);
+    }
+    const d = dailyLoad();
+    $("badgeSum").textContent = badgeCount() + "/" + BADGES.length + " huy hiệu · Cấp " + lvlOf(prog.xp) + " · chuỗi ngày dài nhất " + d.best + " · rương bí ẩn đã mở " + ((prog.x9 && prog.x9.chests) || 0);
+    $("badgeModal").classList.remove("hidden");
+  }
+
+  // ----- Rương bí ẩn: mỗi ngày có thể xuất hiện một rương phát sáng (chơi riêng) -----
+  function mysNewDay(day) {
+    const s = state;
+    if (!s || mp || day < 2 || Math.random() > 0.65) return;
+    const f = findFreeGrass(6, 16);
+    if (!f) return;
+    s.mys = { x: f.x, y: f.y, t: 0 };
+    toast("✨ Có một rương bí ẩn phát sáng đâu đó gần trại. Xem bản đồ nhỏ!");
+  }
+  function mysUpdate(dt) {
+    const s = state;
+    if (!s || !s.mys) return;
+    s.mys.t += dt;
+    if (Math.hypot(s.player.x - (s.mys.x + 0.5), s.player.y - (s.mys.y + 0.5)) > 1.1) return;
+    const m = s.mys;
+    s.mys = null;
+    const r = Math.random();
+    let txt;
+    if (r < 0.12) { prog.embers = (prog.embers || 0) + 1; addXp(30); txt = "Hiếm! +1 🔥 Than Hồng và +30 XP"; }
+    else if (r < 0.35) { addXp(40); txt = "+40 XP"; }
+    else if (r < 0.6) { s.inv.meat += 3; s.inv.hide += 2; txt = "+3 thịt, +2 da"; }
+    else if (r < 0.8) { s.inv.wood += 8; s.inv.stone += 5; txt = "+8 gỗ, +5 đá"; }
+    else { s.player.hp = Math.min(s.player.maxHp || 100, s.player.hp + 40); s.inv.berries += 4; txt = "Hồi 40 máu, +4 quả"; }
+    xStat("chests", 1);
+    saveProg();
+    Sound.play("level");
+    spawnParticles((m.x + 0.5) * TILE, (m.y + 0.5) * TILE, 18, { col: "#ffd76a", size: 3, up: 120, sx: 140, life: 0.9 });
+    SMFX.float((m.x + 0.5) * TILE, m.y * TILE - 10, "Rương bí ẩn!", "#ffd76a");
+    toast("✨ Rương bí ẩn: " + txt + ".");
+    checkBadges(false);
+  }
+  function drawMystery(m, now) {
+    const px = m.x * TILE, py = m.y * TILE;
+    const pulse = 0.5 + 0.5 * Math.sin(now * 4);
+    ctx.save();
+    if (!gfxLow) {
+      const g = ctx.createRadialGradient(px + 16, py + 18, 2, px + 16, py + 18, 30);
+      g.addColorStop(0, "rgba(255,220,110," + (0.45 + 0.25 * pulse).toFixed(2) + ")");
+      g.addColorStop(1, "rgba(255,200,80,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(px - 16, py - 14, 64, 64);
+    }
+    const lift = -Math.abs(Math.sin(now * 3)) * 2;
+    drawShadow(px + 16, py + 28, 11, 3.5);
+    ctx.fillStyle = "#6b3fa0"; rr(px + 5, py + 13 + lift, 22, 14, 3); ctx.fill();
+    ctx.fillStyle = "#8d5cc8"; rr(px + 5, py + 9 + lift, 22, 7, 3); ctx.fill();
+    ctx.fillStyle = "#ffd76a"; ctx.fillRect(px + 14, py + 9 + lift, 4, 18);
+    ctx.fillRect(px + 5, py + 16 + lift, 22, 2);
+    ctx.fillStyle = "rgba(255,255,255," + (0.5 + 0.5 * pulse).toFixed(2) + ")";
+    ctx.beginPath(); ctx.arc(px + 22, py + 6 + lift, 1.8, 0, PI2); ctx.arc(px + 9, py + 4 + lift - pulse * 2, 1.2, 0, PI2); ctx.fill();
+    ctx.restore();
+  }
+
+  // ----- Hiệu ứng đánh trúng: vệt chém, vòng va chạm, số sát thương nảy -----
+  const hitFx = [];
+  function addHitFx(e, dmg) {
+    if (hitFx.length > 24) hitFx.shift();
+    const p = state.player;
+    hitFx.push({ x: e.x * TILE, y: e.y * TILE - 8, a: Math.atan2(e.y - p.y, e.x - p.x), t: 0, dmg: dmg, crit: dmg >= 3 });
+  }
+  function drawHitFx(dt) {
+    for (let i = hitFx.length - 1; i >= 0; i--) {
+      const h = hitFx[i];
+      h.t += dt;
+      if (h.t > 0.6) { hitFx.splice(i, 1); continue; }
+      const k = h.t / 0.6;
+      ctx.save();
+      if (h.t < 0.18) {
+        const q = h.t / 0.18;
+        ctx.strokeStyle = "rgba(255,255,255," + (1 - q).toFixed(2) + ")";
+        ctx.lineWidth = 4 * (1 - q) + 1;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(h.x - Math.cos(h.a) * 10, h.y - Math.sin(h.a) * 10, 16, h.a - 1.1 + q * 0.6, h.a + 0.4 + q * 0.6);
+        ctx.stroke();
+      }
+      if (h.t < 0.3) {
+        const q = h.t / 0.3;
+        ctx.strokeStyle = h.crit ? "rgba(255,120,60," + (1 - q).toFixed(2) + ")" : "rgba(255,230,140," + (1 - q).toFixed(2) + ")";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(h.x, h.y, 6 + q * 16, 0, PI2); ctx.stroke();
+        if (!gfxLow) {
+          for (let j = 0; j < 5; j++) {
+            const an = h.a + (j - 2) * 0.5;
+            const r0 = 6 + q * 10, r1 = r0 + 6;
+            ctx.beginPath(); ctx.moveTo(h.x + Math.cos(an) * r0, h.y + Math.sin(an) * r0); ctx.lineTo(h.x + Math.cos(an) * r1, h.y + Math.sin(an) * r1); ctx.stroke();
+          }
+        }
+      }
+      const sc = h.t < 0.1 ? 0.6 + h.t * 8 : 1.4 - Math.min(0.4, (h.t - 0.1) * 1.5);
+      ctx.translate(h.x + 10, h.y - 14 - k * 22);
+      ctx.scale(sc, sc);
+      ctx.globalAlpha = 1 - Math.max(0, k - 0.6) / 0.4;
+      ctx.font = "bold " + (h.crit ? 18 : 15) + "px system-ui,sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "rgba(40,10,0,0.85)";
+      ctx.strokeText("-" + h.dmg, 0, 0);
+      ctx.fillStyle = h.crit ? "#ff8a3d" : "#ffe14d";
+      ctx.fillText("-" + h.dmg, 0, 0);
+      ctx.restore();
+    }
+  }
+  // Vòng sáng dưới chân nhân vật của mình để dễ nhận ra
+  function drawSelfRing(p, now) {
+    const cx = p.x * TILE, cy = p.y * TILE + 13;
+    const pulse = 0.5 + 0.5 * Math.sin(now * 3);
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,215,110," + (0.35 + 0.25 * pulse).toFixed(2) + ")";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 12 + pulse * 1.5, 4.6 + pulse * 0.6, 0, 0, PI2); ctx.stroke();
+    ctx.restore();
+  }
+
+  // ----- Xã hội: thả tim, khen đồng đội, chấm điểm game -----
+  const SOC_KEY = "gl_social";
+  function socLoad() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(SOC_KEY) || "{}") || {}; } catch (e) { o = {}; }
+    const wk = weekKeyVN();
+    if (o.wk !== wk) o = { wk: wk, to: [], ku: [] };
+    if (!Array.isArray(o.to)) o.to = [];
+    if (!Array.isArray(o.ku)) o.ku = [];
+    return o;
+  }
+  function socSave(o) { try { localStorage.setItem(SOC_KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } }
+  function socPublish(o) {
+    if (typeof WebSocket === "undefined") return;
+    const payload = JSON.stringify({ v: 1, id: lbPid(), wk: o.wk, to: o.to.slice(-60), ku: o.ku.slice(-60) });
+    mpConnect(function (client) {
+      client.publish(MP.NS + "/like/" + lbPid(), payload, { qos: 0, retain: true });
+      setTimeout(function () { try { client.end(true); } catch (e) { /* bỏ qua */ } }, 800);
+    }, function () { /* không có mạng */ });
+  }
+  function toggleLike(pid) {
+    if (!/^[a-z0-9]{8,16}$/.test(pid) || pid === lbPid()) return;
+    const o = socLoad();
+    const i = o.to.indexOf(pid);
+    if (i >= 0) o.to.splice(i, 1);
+    else { o.to.push(pid); xStat("likes", 1); saveProg(); checkBadges(false); Sound.play("pick"); }
+    socSave(o);
+    socPublish(o);
+    renderLb();
+  }
+  function giveKudos(pid, btn) {
+    if (!/^[a-z0-9]{8,16}$/.test(pid) || pid === lbPid()) return;
+    const o = socLoad();
+    if (o.ku.indexOf(pid) < 0) { o.ku.push(pid); xStat("kudos", 1); saveProg(); checkBadges(false); }
+    socSave(o);
+    socPublish(o);
+    if (btn) { btn.disabled = true; btn.textContent = "👏 Đã khen"; }
+    Sound.play("pick");
+  }
+  const RATE_KEY = "gl_rate";
+  let rateStars = 0;
+  function openRate() {
+    let r = {};
+    try { r = JSON.parse(localStorage.getItem(RATE_KEY) || "{}") || {}; } catch (e) { r = {}; }
+    rateStars = toInt(r.st, 1, 5) || 0;
+    $("rateText").value = typeof r.c === "string" ? r.c : "";
+    paintStars();
+    $("rateMsg").textContent = "Chỉ ghi số sao, lời nhận xét ngắn và tên trên bảng xếp hạng. Không ghi đường link.";
+    $("rateModal").classList.remove("hidden");
+  }
+  function paintStars() {
+    document.querySelectorAll("#rateStars button").forEach(function (b, i) { b.classList.toggle("on", i < rateStars); b.textContent = i < rateStars ? "★" : "☆"; });
+  }
+  function sendRate() {
+    if (!rateStars) { $("rateMsg").textContent = "Chạm vào số sao trước nhé."; return; }
+    const c = lbcText($("rateText").value, 80);
+    const r = { v: 1, id: lbPid(), st: rateStars, c: c, n: lbName(), t: Date.now() };
+    try { localStorage.setItem(RATE_KEY, JSON.stringify(r)); } catch (e) { /* bỏ qua */ }
+    if (!(prog.x9 && prog.x9.rated)) { xStat("rated", 1); addXp(20); saveProg(); }
+    mpConnect(function (client) {
+      client.publish(MP.NS + "/rate/" + lbPid(), JSON.stringify(r), { qos: 0, retain: true });
+      setTimeout(function () { try { client.end(true); } catch (e) { /* bỏ qua */ } }, 800);
+      $("rateMsg").textContent = "Cảm ơn bạn! Đã gửi " + rateStars + " sao.";
+    }, function () { $("rateMsg").textContent = "Đã lưu trong máy. Chưa gửi được vì không có mạng."; });
+    setTimeout(function () { $("rateModal").classList.add("hidden"); }, 1400);
+  }
+
+  // ----- Bảng xếp hạng đọc trực tiếp: tin giữ lại trên máy chủ, gộp với leaderboard.json -----
+  let lbLiveData = null, lbLiveAt = 0;
+  function lbLive(done) {
+    if (typeof WebSocket === "undefined" || typeof mqtt === "undefined") { done(null); return; }
+    const got = { lb: [], like: [], rate: [] };
+    let finished = false;
+    const fin = function (ok) { if (finished) return; finished = true; done(ok ? got : null); };
+    const guard = setTimeout(function () { fin(false); }, 9000);
+    mpConnect(function (client) {
+      clearTimeout(guard);
+      client.on("message", function (topic, payload) {
+        const m = /^[^/]+\/(lb|like|rate)\/([a-z0-9]{8,16})$/.exec(String(topic));
+        if (!m) return;
+        try {
+          const txt = typeof payload === "string" ? payload : new TextDecoder().decode(payload);
+          if (txt.length > 4000) return;
+          const j = JSON.parse(txt);
+          if (!j || j.v !== 1 || j.id !== m[2]) return;
+          if (m[1] === "lb") got.lb.push({ id: j.id, day: j.day, week: j.week, ch: j.ch });
+          else got[m[1]].push(j);
+        } catch (e) { /* bỏ qua */ }
+      });
+      ["lb", "like", "rate"].forEach(function (k) { client.subscribe(MP.NS + "/" + k + "/+", { qos: 0 }); });
+      setTimeout(function () { try { client.end(true); } catch (e) { /* bỏ qua */ } fin(true); }, 1600);
+    }, function () { clearTimeout(guard); fin(false); });
+  }
+  function lbMyMsg() {
+    let me = {};
+    try { me = JSON.parse(localStorage.getItem(LB.KEY) || "{}") || {}; } catch (e) { me = {}; }
+    return { id: lbPid(), day: me.day, week: me.week, ch: me.ch };
+  }
+  function lbView() {
+    const msgs = (lbLiveData ? lbLiveData.lb.filter(function (m) { return m.id !== lbPid(); }) : []).concat([lbMyMsg()]);
+    const so = socLoad();
+    const likes = (lbLiveData ? lbLiveData.like.filter(function (m) { return m.id !== lbPid(); }) : []).concat([{ id: lbPid(), wk: so.wk, to: so.to, ku: so.ku }]);
+    const rates = lbLiveData ? lbLiveData.rate : [];
+    let myRate = null;
+    try { myRate = JSON.parse(localStorage.getItem(RATE_KEY) || "null"); } catch (e) { myRate = null; }
+    return lbcMerge(lbData, msgs, likes, myRate ? rates.filter(function (r) { return r.id !== lbPid(); }).concat([myRate]) : rates, Date.now(), true);
+  }
+
+  // ----- Màn kết thúc: huy chương, thẻ số liệu, thanh cấp, huy hiệu mới, khen đồng đội -----
+  let endMates = [];
+  function endExtras(win, score, grade, xpGain, lbE, lvBefore) {
+    const box = $("endExtra");
+    if (!box) return;
+    const s = state;
+    box.innerHTML = "";
+    const medal = document.createElement("div");
+    medal.className = "endMedal g" + grade;
+    medal.innerHTML = "<span></span><b></b>";
+    medal.firstChild.textContent = grade === "S" ? "🏆" : grade === "A" ? "🥇" : grade === "B" ? "🥈" : grade === "C" ? "🥉" : "🎗️";
+    medal.lastChild.textContent = grade;
+    box.appendChild(medal);
+    const sc = document.createElement("div"); sc.className = "endScore"; sc.textContent = score + " điểm";
+    box.appendChild(sc);
+    const cards = document.createElement("div"); cards.className = "endCards";
+    const days = win ? TOTAL_DAYS : dayInfo(s.time).day;
+    [["📅", days, "ngày"], ["🪵", s.stats.wood, "gỗ"], ["🪨", s.stats.stone, "đá"], ["🍓", s.stats.berries, "quả"], ["🏹", s.stats.kills, "con thú"]].forEach(function (c) {
+      const d = document.createElement("div"); d.className = "endCard";
+      d.innerHTML = "<span></span><b></b><small></small>";
+      d.children[0].textContent = c[0]; d.children[1].textContent = String(c[1]); d.children[2].textContent = c[2];
+      cards.appendChild(d);
+    });
+    box.appendChild(cards);
+    const lv = lvlOf(prog.xp);
+    const xpRow = document.createElement("div"); xpRow.className = "endXp";
+    xpRow.innerHTML = "<span></span><div class='bar'><i></i></div><small></small>";
+    xpRow.children[0].textContent = "Cấp " + lv + (lv > lvBefore ? " ⬆" : "");
+    xpRow.children[2].textContent = "+" + xpGain + " XP";
+    box.appendChild(xpRow);
+    setTimeout(function () { const bar = xpRow.querySelector("i"); if (bar) bar.style.width = (prog.xp % 100) + "%"; }, 60);
+    const nb = newBadges.splice(0);
+    if (nb.length) {
+      const b = document.createElement("div"); b.className = "endBadges";
+      b.textContent = "Huy hiệu mới: " + nb.map(function (x) { return x.i + " " + x.n; }).join(" · ");
+      box.appendChild(b);
+    }
+    if (s.ch && !mp) {
+      const t = document.createElement("div"); t.className = "endCh";
+      t.textContent = "🎯 Điểm thử thách hôm nay đã gửi lên bảng xếp hạng.";
+      box.appendChild(t);
+    }
+    if (lbE) {
+      const t = document.createElement("div"); t.className = "endCh";
+      t.textContent = "⚡ Điểm của bạn đã có trên bảng xếp hạng (mục trực tiếp).";
+      box.appendChild(t);
+    }
+    if (endMates.length) {
+      const k = document.createElement("div"); k.className = "endKudos";
+      const h = document.createElement("div"); h.textContent = "Khen đồng đội tốt nhất:";
+      k.appendChild(h);
+      const so = socLoad();
+      endMates.forEach(function (m) {
+        const btn = document.createElement("button");
+        btn.textContent = (so.ku.indexOf(m.pid) >= 0 ? "👏 Đã khen " : "👏 ") + m.n;
+        if (so.ku.indexOf(m.pid) >= 0) btn.disabled = true;
+        btn.addEventListener("click", function () { giveKudos(m.pid, btn); });
+        k.appendChild(btn);
+      });
+      box.appendChild(k);
+    }
+    const rate = document.createElement("button"); rate.className = "ghost endRate"; rate.textContent = "⭐ Chấm điểm game";
+    rate.addEventListener("click", openRate);
+    box.appendChild(rate);
+  }
+  function captureMates() {
+    endMates = [];
+    const s = state;
+    if (!mp || !s) return;
+    for (const id in s.remotes) {
+      const r = s.remotes[id];
+      if (r.pid && /^[a-z0-9]{8,16}$/.test(r.pid) && r.pid !== lbPid()) endMates.push({ pid: r.pid, n: mpClean(r.name, "Bạn chơi") });
+    }
+    endMates = endMates.slice(0, 4);
+  }
+  function v9StartScreen() {
+    chTwistNow = null;
+    if (chPrevChar !== null) { selectedChar = chPrevChar; chPrevChar = null; if (typeof buildCharList === "function") buildCharList(); }
+    checkBadges(true);
+    refreshDailyUI();
+    if (!v9StartScreen.done) { v9StartScreen.done = true; setTimeout(checkDailyGift, 700); }
+  }
+  // ----- Ngày đêm: cảnh báo trước khi tối, báo khi trời sáng, mặt trời/mặt trăng trên HUD, sao, bóng đổ theo giờ -----
+  let duskState = { day: 0, warned: false, dawnDay: 0, nightWas: false, beep: 0 };
+  let shadowDX = 0, shadowK = 1;
+  const DUSK_WARN = 18;   // giây báo trước
+  function nearestSafe() {
+    const s = state, p = s.player;
+    let best = null, bd = 1e9;
+    for (const f of s.fires) { const d = Math.hypot(f.x + 0.5 - p.x, f.y + 0.5 - p.y); if (d < bd) { bd = d; best = { x: f.x + 0.5, y: f.y + 0.5, k: "🔥" }; } }
+    for (const b of s.builds || []) if (b.kind === "tent" || b.kind === "wood" || b.kind === "brick") { const d = Math.hypot(b.x + 0.5 - p.x, b.y + 0.5 - p.y); if (d < bd) { bd = d; best = { x: b.x + 0.5, y: b.y + 0.5, k: "⛺" }; } }
+    return best ? Object.assign(best, { d: bd }) : null;
+  }
+  function skyUpdate(dt, info) {
+    const s = state;
+    const left = info.p < 0.6 ? (0.6 - info.p) * DAY_LENGTH : -1;
+    const warnOn = left >= 0 && left <= DUSK_WARN && !RULE.dark;
+    const bar = $("duskBar");
+    document.body.classList.toggle("duskWarn", warnOn && !KID);
+    document.body.classList.toggle("duskSoft", warnOn && KID);
+    if (bar) {
+      bar.classList.toggle("hidden", !warnOn);
+      if (warnOn) {
+        const sf = nearestSafe();
+        bar.textContent = (KID ? "🌙 Sắp tối, về nhà nhé " : "🌇 Trời sắp tối · ") + Math.ceil(left) + "s" + (sf && sf.d > 3 ? " · " + sf.k + " " + Math.round(sf.d) + " bước" : "");
+      }
+    }
+    if (warnOn && duskState.day !== info.day) {
+      duskState.day = info.day;
+      Sound.play(KID ? "level" : "horn");
+      toast(KID ? "🌙 Trời sắp tối rồi. Đi về gần lửa trại hoặc lều nhé!" : "🌇 Còn " + DUSK_WARN + " giây nữa trời tối, sói sẽ ra. Về lửa trại hoặc lều, nhớ thêm củi!");
+    }
+    if (warnOn && !KID) {
+      const sec = Math.ceil(left);
+      if (sec <= 5 && sec !== duskState.beep) { duskState.beep = sec; Sound.play("tick"); }
+    }
+    // Báo trời sáng
+    const nightNow = info.night > 0.5;
+    if (duskState.nightWas && !nightNow && info.p > 0.9 && duskState.dawnDay !== info.day) {
+      duskState.dawnDay = info.day;
+      Sound.play("dawn");
+      toast(KID ? "☀️ Trời sáng rồi! Đi chơi thôi!" : "☀️ Trời sáng, sói rút đi. An toàn rồi!");
+    }
+    duskState.nightWas = nightNow;
+    // Bóng đổ: sáng sớm đổ về tây, chiều đổ về đông, trưa ngắn
+    const dp = Math.min(1, Math.max(0, info.p / 0.6));
+    shadowDX = (dp - 0.5) * -9 * (1 - info.night);
+    shadowK = 1 + Math.abs(dp - 0.5) * 0.9 * (1 - info.night);
+    drawSkyDial(info);
+  }
+  let skyT = 0;
+  function drawSkyDial(info) {
+    const cv = $("skyDial");
+    if (!cv) return;
+    const n = performance.now();
+    if (n - skyT < 250) return;
+    skyT = n;
+    const g = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const isNight = info.p >= 0.6;
+    const dusk = Math.max(0, 1 - Math.abs(info.p - 0.6) / 0.1), dawn = Math.max(0, 1 - Math.min(info.p, 1 - info.p) / 0.08);
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    if (isNight && info.night > 0.5) { sky.addColorStop(0, "#0b1030"); sky.addColorStop(1, "#27305a"); }
+    else if (dusk > 0.2) { sky.addColorStop(0, "#5a3d8a"); sky.addColorStop(1, "#ff9a4a"); }
+    else if (dawn > 0.2) { sky.addColorStop(0, "#6a8ad0"); sky.addColorStop(1, "#ffb98a"); }
+    else { sky.addColorStop(0, "#4aa3f0"); sky.addColorStop(1, "#bfe6ff"); }
+    g.fillStyle = sky;
+    g.beginPath(); g.moveTo(2, H - 2); g.arc(W / 2, H - 2, W / 2 - 2, Math.PI, 0); g.closePath(); g.fill();
+    // Sao
+    if (info.night > 0.3) {
+      g.fillStyle = "rgba(255,255,255," + (0.8 * info.night).toFixed(2) + ")";
+      for (let i = 0; i < 8; i++) g.fillRect(8 + (i * 37) % (W - 16), 5 + (i * 13) % (H - 12), 1.4, 1.4);
+    }
+    // Vị trí mặt trời (ngày: p 0..0.6) hoặc mặt trăng (đêm: p 0.6..1)
+    const t = isNight ? (info.p - 0.6) / 0.4 : info.p / 0.6;
+    const a = Math.PI + t * Math.PI;
+    const R = W / 2 - 9;
+    const x = W / 2 + Math.cos(a) * R, y = H - 4 + Math.sin(a) * (H - 10);
+    if (isNight) {
+      g.fillStyle = "#f4f1d0"; g.beginPath(); g.arc(x, y, 6, 0, PI2); g.fill();
+      g.fillStyle = "#27305a"; g.beginPath(); g.arc(x + 3, y - 2, 5, 0, PI2); g.fill();
+    } else {
+      g.fillStyle = "rgba(255,220,90,0.35)"; g.beginPath(); g.arc(x, y, 10, 0, PI2); g.fill();
+      g.fillStyle = "#ffd447"; g.beginPath(); g.arc(x, y, 6, 0, PI2); g.fill();
+    }
+    g.fillStyle = "rgba(0,0,0,0.35)"; g.fillRect(0, H - 3, W, 3);
+  }
+  // Sao lấp lánh và vệt nắng chiều (vẽ theo màn hình, nhẹ)
+  const STARS = [];
+  for (let i = 0; i < 46; i++) STARS.push({ x: Math.random(), y: Math.random() * 0.7, s: 0.6 + Math.random() * 1.4, ph: Math.random() * 6 });
+  function drawSkyFx(info, now) {
+    if (gfxLow || RULE.dark) return;
+    ctx.save();
+    if (info.night > 0.2) {
+      for (const st of STARS) {
+        const a = info.night * (0.35 + 0.35 * Math.sin(now * 2 + st.ph));
+        ctx.fillStyle = "rgba(255,255,240," + a.toFixed(2) + ")";
+        ctx.fillRect(st.x * VW, st.y * VH, st.s, st.s);
+      }
+    }
+    const dusk = Math.max(0, 1 - Math.abs(info.p - 0.57) / 0.06), dawn = Math.max(0, 1 - Math.min(info.p, 1 - info.p) / 0.05);
+    const k = Math.max(dusk, dawn);
+    if (k > 0.05) {
+      ctx.globalCompositeOperation = "lighter";
+      const fromLeft = dawn > dusk;
+      for (let i = 0; i < 3; i++) {
+        const x0 = fromLeft ? -VW * 0.1 + i * VW * 0.18 : VW * 1.1 - i * VW * 0.18;
+        const gr = ctx.createLinearGradient(x0, 0, x0 + (fromLeft ? 1 : -1) * VW * 0.5, VH);
+        gr.addColorStop(0, "rgba(255,190,110," + (0.13 * k).toFixed(3) + ")");
+        gr.addColorStop(1, "rgba(255,190,110,0)");
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.moveTo(x0, 0); ctx.lineTo(x0 + (fromLeft ? 60 : -60), 0);
+        ctx.lineTo(x0 + (fromLeft ? 1 : -1) * VW * 0.7, VH); ctx.lineTo(x0 + (fromLeft ? 1 : -1) * VW * 0.45, VH);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  // Mũi tên chỉ về lửa trại / lều khi sắp tối hoặc đang đêm mà ở xa
+  function drawSafeArrow(info, now) {
+    const s = state;
+    if (!s || RULE.dark) return;
+    const left = info.p < 0.6 ? (0.6 - info.p) * DAY_LENGTH : -1;
+    if (!((left >= 0 && left <= DUSK_WARN) || info.night > 0.5)) return;
+    const sf = nearestSafe();
+    if (!sf || sf.d < 3.5) return;
+    const p = s.player;
+    const a = Math.atan2(sf.y - p.y, sf.x - p.x);
+    const r = 30 + Math.sin(now * 6) * 3;
+    const x = p.x * TILE + Math.cos(a) * r, y = p.y * TILE - 6 + Math.sin(a) * r;
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = KID ? "rgba(120,220,255,0.95)" : "rgba(255,170,60,0.95)";
+    ctx.strokeStyle = "rgba(40,20,0,0.8)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-6, -7); ctx.lineTo(-2, 0); ctx.lineTo(-6, 7); ctx.closePath();
+    ctx.stroke(); ctx.fill();
+    ctx.restore();
+  }
+  // Sói lang thang ban ngày ở vùng xa trại (từ ngày 2, không có ở chế độ bé)
+  function spawnDayWolf() {
+    const s = state;
+    for (let i = 0; i < 60; i++) {
+      const x = Math.floor(Math.random() * MAP_W), y = Math.floor(Math.random() * MAP_H);
+      const c = tileAt(x, y);
+      if (!c || c.t !== T.GRASS) continue;
+      const cx = x + 0.5, cy = y + 0.5;
+      const np = nearestPlayer(cx, cy);
+      if (np.dist < 10 || np.dist > 18) continue;
+      if (nearFire(cx, cy, 10)) continue;
+      s.wolves.push({ id: ++uid, x: cx, y: cy, fx: 0, fy: 1, cd: 0, bob: Math.random() * 6, wt: 0, wvx: 0, wvy: 0, hp: 2, maxHp: 2, trapCD: 0, wallT: 0, dayW: true });
+      return true;
+    }
+    return false;
+  }
+  function dayWolves(dt, info) {
+    const s = state;
+    if (KID || !(MOD.wolf > 0) || info.day < 2 || info.night > 0.2) return;
+    // Sói ban ngày rời đi nếu lạc vào gần lửa hoặc quá xa người chơi
+    s.wolves = s.wolves.filter(function (w) {
+      if (!w.dayW) return true;
+      const np = nearestPlayer(w.x, w.y);
+      return np.dist < 24 && !nearFire(w.x, w.y, 4);
+    });
+    s.dayWolfT = (s.dayWolfT == null ? 20 : s.dayWolfT) - dt;
+    if (s.dayWolfT > 0) return;
+    s.dayWolfT = 24 - Math.min(10, info.day * 1.5);
+    const cnt = s.wolves.filter(function (w) { return w.dayW; }).length;
+    const cap = info.day >= 5 ? 2 : 1;
+    const p = s.player;
+    if (cnt < cap && !nearFire(p.x, p.y, 8) && spawnDayWolf()) toast("🐺 Có sói lảng vảng ở vùng xa trại. Cẩn thận!");
   }
   // ===================== VÒNG 7: GIAO TIẾP, BẢN ĐỒ NHỎ, TRỰC QUAN, ĐỒ HOẠ =====================
 
@@ -8598,6 +9747,7 @@ body.kid .tb[data-act="bag"] { display: none; }
     if (s.chest) out.push({ x: s.chest.x + 0.5, y: s.chest.y + 0.5, k: "home" });
     if (!mp) for (const a of s.animals) if (ANIMALS[a.kind] && ANIMALS[a.kind].pet) out.push({ x: a.x, y: a.y, k: "paw" });
     if (s.station) out.push({ x: s.station.x + 0.5, y: s.station.y + 0.5, k: "goal" });
+    if (s.mys) out.push({ x: s.mys.x + 0.5, y: s.mys.y + 0.5, k: "goal" });
     for (const sv of s.survivors || []) if (!sv.saved) out.push({ x: sv.x + 0.5, y: sv.y + 0.5, k: "goal" });
     if (s.l2 && s.l2.shrines) for (const sh of s.l2.shrines) if (!sh.used) out.push({ x: sh.x + 0.5, y: sh.y + 0.5, k: "goal" });
     return out;
@@ -9660,6 +10810,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         r.spear = !!m.s;
         r.acc = validAcc(m.q);
         r.z = !!m.z;
+        if (typeof m.p === "string" && /^[a-z0-9]{8,16}$/.test(m.p)) r.pid = m.p;
         r.seen = nowS();
         return;
       }
@@ -9877,10 +11028,10 @@ body.kid .tb[data-act="bag"] { display: none; }
   function mpSnapshot() {
     const s = state;
     const p = s.player;
-    const pl = [{ i: mp.id, n: mp.name, c: s.char, x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), m: p.moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0 }];
+    const pl = [{ i: mp.id, n: mp.name, c: s.char, x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), m: p.moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0, p: lbPid() }];
     for (const id in s.remotes) {
       const r = s.remotes[id];
-      pl.push({ i: id, n: r.name, c: r.char, x: r2(r.tx), y: r2(r.ty), fx: r2(r.fx), fy: r2(r.fy), m: r.moving ? 1 : 0, a: r.axe ? 1 : 0, s: r.spear ? 1 : 0, q: r.acc || "none", z: r.z ? 1 : 0 });
+      pl.push({ i: id, n: r.name, c: r.char, x: r2(r.tx), y: r2(r.ty), fx: r2(r.fx), fy: r2(r.fy), m: r.moving ? 1 : 0, a: r.axe ? 1 : 0, s: r.spear ? 1 : 0, q: r.acc || "none", z: r.z ? 1 : 0, p: r.pid || "" });
     }
     return {
       T: r2(s.time), k: s.weather.kind, kt: Math.round(s.weather.t),
@@ -9989,6 +11140,7 @@ body.kid .tb[data-act="bag"] { display: none; }
       r.spear = !!d.s;
       r.acc = validAcc(d.q);
       r.z = !!d.z;
+      if (typeof d.p === "string" && /^[a-z0-9]{8,16}$/.test(d.p)) r.pid = d.p;
       keep[d.i] = true;
     }
     for (const id in s.remotes) {
@@ -10070,7 +11222,7 @@ body.kid .tb[data-act="bag"] { display: none; }
         m.wasZ = zz;
         m.lastPos = now;
         m.wasMoving = moving;
-        mpPub({ t: "pos", x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), mv: moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0 });
+        mpPub({ t: "pos", x: r2(p.x), y: r2(p.y), fx: r2(p.fx), fy: r2(p.fy), mv: moving ? 1 : 0, a: s.inv.axe ? 1 : 0, s: s.inv.spear ? 1 : 0, q: myAcc, z: s.sv && s.sv.sleep ? 1 : 0, p: lbPid() });
       }
     }
     return true;
@@ -10181,7 +11333,9 @@ body.kid .tb[data-act="bag"] { display: none; }
   }
 
   function restartGame() {
+    const wasCh = state && state.ch === dayKeyVN() && !lastMp;
     showScreen("start");
+    if (wasCh) return chStart();
     if (lastMp && lastMp.host) return mpHost();
     if (lastMp && !lastMp.host) return mpJoin(lastMp.code);
     startNewGame();
@@ -10223,10 +11377,18 @@ body.kid .tb[data-act="bag"] { display: none; }
       else toast("Mã phòng: " + m.code);
     });
     bindButton("btnLb", openLb);
+    bindButton("btnDaily", chStart);
+    bindButton("btnBadges", openBadges);
+    bindButton("btnBadgeClose", function () { $("badgeModal").classList.add("hidden"); buildAccList(); });
+    bindButton("btnGiftOk", function () { $("giftModal").classList.add("hidden"); refreshDailyUI(); });
+    bindButton("btnRateLb", openRate);
+    bindButton("btnRateSend", sendRate);
+    bindButton("btnRateClose", function () { $("rateModal").classList.add("hidden"); });
+    document.querySelectorAll("#rateStars button").forEach(function (b, i) { b.addEventListener("click", function () { rateStars = i + 1; paintStars(); Sound.play("pick"); }); });
     bindButton("btnLbEnd", openLb);
     bindButton("btnLbClose", function () { $("lbModal").classList.add("hidden"); });
     document.querySelectorAll(".lbTab").forEach(function (b) {
-      b.addEventListener("click", function () { lbTab = b.getAttribute("data-tab") === "week" ? "week" : "day"; renderLb(); });
+      b.addEventListener("click", function () { const tb = b.getAttribute("data-tab"); lbTab = tb === "week" || tb === "ch" ? tb : "day"; renderLb(); });
     });
     $("lbName").addEventListener("input", function () {
       const v = mpClean($("lbName").value, "");
@@ -10754,6 +11916,20 @@ body.kid .tb[data-act="bag"] { display: none; }
   bindButton("btnSlotClose", function () { closeSlots(); });
   bindButton("btnRestart", restartGame);
   bindButton("btnSound", toggleSound);
+  function applyVolumes() {
+    Sound.setMusicVolume(Settings.mv); Sound.setSfxVolume(Settings.sv);
+    if (window.SMAudio && SMAudio.setVolume) SMAudio.setVolume((KID ? 0.25 : 0.5) * Settings.sv);
+    document.querySelectorAll(".volMus").forEach(function (e) { e.value = Math.round(Settings.mv * 100); });
+    document.querySelectorAll(".volSfx").forEach(function (e) { e.value = Math.round(Settings.sv * 100); });
+  }
+  document.querySelectorAll(".volMus,.volSfx").forEach(function (el) {
+    el.addEventListener("input", function () {
+      if (el.classList.contains("volMus")) Settings.mv = el.value / 100; else Settings.sv = el.value / 100;
+      Sound.init(); applyVolumes(); saveSettings();
+    });
+    el.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  });
+  applyVolumes();
   bindButton("btnSoundStart", toggleSound);
   bindButton("btnFull", toggleFull);
   bindButton("btnFullStart", toggleFull);
@@ -10879,7 +12055,10 @@ body.kid .tb[data-act="bag"] { display: none; }
     get mp() { return mp; }, stashMove: stashMove, stashTarget: stashTarget, guestHitWolf: guestHitWolf, attackWolf: attackWolf, lbRecord: lbRecord, dayKeyVN: dayKeyVN, weekKeyVN: weekKeyVN,
     lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss,
     get chatLog() { return chatLog; }, get mp() { return mp; }, mpHandoff: mpHandoff, openHandoff: openHandoff, get talking() { return talking; }, chatSend: chatSend, toggleChat: toggleChat, openBigMap: openBigMap, openPets: openPets, get fps() { return fpsNow; }, setGfx: setGfx, get gfxLow() { return gfxLow; },
-    curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet };
+    curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet, Sound: Sound,
+    tick: function (dt, n) { let k = 0; for (; k < n; k++) { if (screen !== "play" || !state || gamePaused()) break; update(dt); } return k; },
+    input: input, analog: analog, craftRecipe: craftRecipe, tileAt: tileAt, get RULE() { return RULE; }, get WIN() { return WIN_TIME; }, get MH() { return MAP_H; }, get MOD() { return MOD; },
+    shelterAt: shelterAt, nearFire: nearFire, nearestAnimal: nearestAnimal, nearestWolf: nearestWolf, doInteract: doInteract, get life() { return prog.life; } };
   // Vòng 7: nút và ô mới
   buildChatUI();
   bindButton("btnPaste", pasteCode);

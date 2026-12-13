@@ -2,7 +2,8 @@ name: Bang xep hang
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # Gộp mỗi 5 phút (GitHub có thể chạy trễ vài phút khi đông máy)
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:

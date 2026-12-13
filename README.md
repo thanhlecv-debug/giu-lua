@@ -42,11 +42,41 @@ Chỉ hiện đói và thể lực, túi không giới hạn, đồ ăn không h
 - Lều, rương, kho thóc dựng ra là kho chung của cả phòng. Mỗi người có thể lực, thân nhiệt, túi đồ riêng. Ai cũng đánh được sói và trùm; hạ trùm thì cả phòng nhận Than Hồng và trang bị.
 - Phòng chơi đi qua máy chủ trung gian công khai, nên cần Internet. Không gửi thông tin cá nhân nào ngoài tên bạn tự đặt.
 
-## Phụ kiện
-Chọn khăn, nón, kính, lông chim… dưới phần chọn nhân vật để bạn bè nhận ra bạn trong phòng chơi và trên bảng xếp hạng.
+## Phụ kiện, huy hiệu, bộ sưu tập
+- Chọn khăn, nón, kính, lông chim… dưới phần chọn nhân vật để bạn bè nhận ra bạn trong phòng chơi và trên bảng xếp hạng.
+- 18 huy hiệu (🏅 Huy hiệu & bộ sưu tập): nhóm lửa, sống sót, hạng S, chinh phục vùng, thợ săn, kiến trúc sư, đồng đội, thử thách, chuỗi ngày… Một số huy hiệu mở phụ kiện mới (👑 Vương miện, 🔥 Đốm lửa, 🧭 La bàn, 💛 Trái tim vàng).
+- Cấp người chơi tăng theo XP và hiện trên bảng xếp hạng.
 
-## Bảng xếp hạng ngày và tuần
-- Hết mỗi ván, game gửi điểm cao nhất của bạn (tên tự đặt, nhân vật, phụ kiện, vùng, số ngày, điểm). Chế độ bé không tính điểm.
-- GitHub Action trong kho (`.github/workflows/leaderboard.yml`) chạy khoảng 30 phút một lần, gộp điểm vào `leaderboard.json`. Bảng **Hôm nay** làm mới lúc 0 giờ, bảng **Tuần này** làm mới sáng thứ Hai, theo giờ Việt Nam.
+## Mỗi ngày có gì mới
+- **🎯 Thử thách hôm nay**: mọi người chơi cùng một vùng, một nhân vật, một bản đồ và một biến cố (đêm trăng máu, nắng gắt, mùa đói, mùa bão, rừng đầy thú). Có bảng xếp hạng riêng.
+- **🎁 Quà mỗi ngày**: vào chơi ngày liền nhau để nhận quà lớn dần trong chuỗi 7 ngày (XP, gỗ, quả, đá, thịt, Than Hồng).
+- **✨ Rương bí ẩn**: có ngày xuất hiện một rương phát sáng gần trại (đánh dấu sao trên bản đồ nhỏ).
+
+## Ngày và đêm
+- Khoảng 18 giây trước khi tối: tiếng tù và, viền màn hình chuyển cam, đồng hồ đếm ngược và mũi tên chỉ về lửa trại hoặc lều. Trời sáng có tiếng chuông báo an toàn. Chế độ bé dùng cảnh báo nhẹ màu xanh.
+- Sói đông dần theo ngày, từ ngày 3 có bầy nhỏ, từ ngày 2 có sói lang thang ban ngày ở vùng xa trại. Ngày 1 giữ nhẹ cho người mới.
+
+## Điểm và xếp loại
+Điểm = số ngày × 100 + gỗ + đá + quả × 2 + thú × 10, thắng +500, hoàn thành mục tiêu vùng +300 (làm được một phần thì được một phần), thắng mà máu chưa từng dưới 50 thì +80. Thắng thôi thường được hạng A; hạng S cần làm mục tiêu vùng hoặc chơi rất tốt.
+
+## Bảng xếp hạng
+- Chơi riêng hay chơi chung đều lên bảng (cột ghi 👤 Riêng hoặc 👥 Chung). Chế độ bé không tính điểm.
+- Ba bảng: **Hôm nay**, **Tuần này** và **🎯 Thử thách**, theo giờ Việt Nam.
+- Hết ván là điểm của bạn hiện ngay. Khi mở bảng, game đọc trực tiếp điểm mới trên máy chủ phòng chơi (ghi ⚡ trực tiếp) rồi gộp với `leaderboard.json`.
+- GitHub Action (`.github/workflows/leaderboard.yml`) gộp và lưu bảng khoảng 5 phút một lần; GitHub có thể chạy trễ hơn lịch khi đông.
+- ❤ Thả tim cho người chơi khác, 👏 khen đồng đội tốt nhất sau ván chơi chung, ⭐ chấm điểm game kèm một câu nhận xét ngắn. Nhận xét tự bỏ đường link và từ tục cơ bản.
 - Bảng chỉ để vui: máy chủ trung gian không có đăng nhập nên ai rành kỹ thuật vẫn có thể gửi điểm giả. Script chỉ loại các điểm vượt mức có thể đạt được.
 
+## Âm thanh
+Nhạc nền tự sáng tác bằng Web Audio (không dùng nhạc có bản quyền), khác nhau theo từng vùng và theo ban ngày, ban đêm, lúc nguy hiểm, khi gặp trùm, phòng chờ và khi thắng. Có hai thanh chỉnh âm lượng riêng cho 🎵 nhạc và 🔔 hiệu ứng.
+
+## Giới hạn đã biết
+- Chơi chung và bảng xếp hạng dùng máy chủ MQTT công cộng miễn phí: có lúc chậm hoặc mất kết nối, tin nhắn không mã hoá đầu cuối.
+- Chuyển giọng nói thành chữ dùng dịch vụ nhận dạng của trình duyệt (Google hoặc Apple xử lý), không có trên mọi trình duyệt.
+- Tiến trình, huy hiệu, quà ngày lưu trong trình duyệt; xoá dữ liệu trình duyệt là mất.
+- Bản tiếng Anh, chế độ cho trẻ chưa biết chữ, nhân vật mới và đồ hoạ vẽ lại đang làm ở đợt sau.
+
+Xem thêm: [So sánh với các game sinh tồn khác](docs/so-sanh.md).
+
+## English (short)
+**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file). Survive 7 days (Level 2: 30 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Play solo or with 2–4 friends via a room code. Daily challenge, daily gifts, badges, live leaderboard (day/week/challenge), likes and star ratings. No ads, no purchases. Online: https://thanhlecv-debug.github.io/giu-lua/ . A full English interface is coming in the next update.
