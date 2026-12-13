@@ -49,6 +49,8 @@ function lbcEntry(id, e, key) {
   if (lbcWord(e.tw)) o.tw = lbcWord(e.tw);
   if (lbcInt(e.lv, 1, 999)) o.lv = e.lv;
   if (lbcWord(e.bd)) o.bd = lbcWord(e.bd);
+  if (e.df === "h" || e.df === "x") o.df = e.df;
+  if (typeof e.lk === "string" && /^[0-9a-z]{8}$/.test(e.lk)) o.lk = e.lk;
   return o;
 }
 // old: bảng cũ (leaderboard.json); msgs: [{id, day, week, ch}]; likes: [{id, wk, to, ku}]; rates: [{id, st, c, n, t}]
