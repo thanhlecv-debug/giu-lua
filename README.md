@@ -8,9 +8,32 @@ Trò chơi sinh tồn nhẹ nhàng chạy ngay trên trình duyệt, chơi đư�
 - Trên điện thoại nên xoay ngang để có màn hình rộng hơn.
 
 ## Mục tiêu
-Sống sót đủ số ngày của vùng đã chọn (4 ngày ở Cấp 1). Thắng bản 4 ngày ở vùng nào thì vùng đó mở **Cấp độ 2**: 7 ngày, bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 5, 7 và cả bầy sói tràn tới đêm 4, 6. Tám vùng đều chọn được ngay từ đầu, mỗi vùng có số sao độ khó và nét riêng.
+Game có hai phần: **luyện tập** và **Ultra**.
 
-Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc, tìm trạm canh rừng). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn (Cấp 1 sớm nhất ngày 3, Cấp 2 sớm nhất ngày 4), và bạn phải giữ lửa sống tới lúc đó. Bảng góc phải ghi rõ ngày cứu hộ tới.
+**Luyện tập (Cấp 1 và Cấp 2)** chỉ có 3 vùng: Đảo Dưa Đỏ, Làng Trống Đồng, Đồi Thông Sương. Sống sót đủ số ngày (Cấp 1: 4 ngày; Cấp 2: 7 ngày, bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 5, 7). Thắng bản 4 ngày ở vùng nào thì vùng đó mở Cấp 2. Ở luyện tập bạn thu phục thú và gom đồ: thắng một ván thì đồ còn lại trong túi được cất vào **🎒 hành trang Ultra** (mỗi món có mức trần, dụng cụ giữ 1 chiếc).
+
+Một số vùng có **mục tiêu riêng** (thả dưa gọi thuyền, cứu người lạc). Làm xong mục tiêu là đã gửi tín hiệu: cứu hộ tới vào sáng một ngày hẹn, và bạn phải giữ lửa sống tới lúc đó.
+
+## 🔥 Ultra 1 «Hành trình»
+- Mở khi thắng một ván luyện tập bất kỳ. Không có ở chế độ bé.
+- Câu chuyện: Ngọn Lửa Mẹ ở bốn vùng phía tây đã tắt. Bạn mang đốm than cuối cùng đi qua **Bãi Cát Trắng → Rừng Đa Cổ → Núi Mây → Hang Đá Khổng Lồ**, các vùng nối liền nhau.
+- Mỗi vùng có 3 nhiệm vụ: **thu phục thú của vùng**, **hạ thần gác** ở ổ, rồi mang 6 🪵 và 3 🪨 tới **đèn hiệu** để thắp. Thắp xong là sang vùng sau, kèm kho tiếp tế (+40 máu, +2 món chín, đỡ đói khát).
+- Ở lại càng lâu càng nguy hiểm: đêm có ma lửa và sói bóng, sau 4 phút thú dữ săn cả ban ngày, sau 7 phút bóng tối dày hơn.
+- 🔥 **Lửa mang theo** cạn dần khi xa lửa trại (tự đốt gỗ trong túi khi sắp tắt). Lửa tắt là thua.
+- Cả hành trình tối đa **30 phút**, không lưu giữa chừng. Bắt đầu, hành trang được dùng hết; luôn được phát 1 bình và 2 ngụm nước.
+- Mang theo **1 thú đồng hành** đã thu phục ở luyện tập để chiến đấu cùng. Thú của vùng Ultra sau khi quy phục sẽ về trại chờ, không thay bạn đồng hành.
+- Ultra 2 «Chinh phục» (thêm 4 vùng và trùm cuối) sẽ mở ở đợt sau.
+
+## Thú thu phục: mỗi vùng một loài, một cách
+| Vùng | Thú | Cách thu phục |
+|---|---|---|
+| Đảo Dưa Đỏ | 🐢 Rùa Biển | Cho dưa, quả 3 lần |
+| Làng Trống Đồng | 🐕 Chó | Ném thịt sống 3 lần |
+| Đồi Thông Sương | 🐐 Dê núi | Cho cỏ khô 3 lần |
+| Bãi Cát Trắng (Ultra) | 🐪 Lạc Đà | Cho uống nước 2 lần |
+| Rừng Đa Cổ (Ultra) | 🦅 Đại Bàng | Gỡ lưới bẫy 4 lần |
+| Núi Mây (Ultra) | 🐃 Trâu Rừng | Cho cỏ 4 lần |
+| Hang Đá (Ultra) | 🦇 Dơi Hang | Cho quả 2 lần, chỉ lúc tối |
 
 ## Thời lượng
 - Mỗi ngày đêm dài khoảng 85 giây: ban ngày 60 giây (Ác mộng khoảng 53 giây) để đi kiếm đồ, săn và thuần hoá thú, đêm khoảng 25 giây.
@@ -109,7 +132,7 @@ Nhạc nền tự sáng tác bằng Web Audio (không dùng nhạc có bản quy
 Xem thêm: [So sánh với các game sinh tồn khác](docs/so-sanh.md).
 
 ## English (short)
-**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Survive 4 days of about 85 seconds each (Level 2: 7 days) in one of 8 regions: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
+**Giữ Lửa – Keep the Fire** is a free browser survival game (phone and desktop, single HTML file, full English interface: it follows your browser language, or switch with 🇻🇳 / 🇬🇧 on the start screen). Practice in 3 regions (Level 1: 4 days of about 85 seconds; Level 2: 7 days), tame each region's creature and fill your pack, then take on **Ultra 1 «Journey»**: 4 linked regions in at most 30 minutes, with a companion, night monsters and no saving. In each region, tame its creature, defeat the guardian and light the beacon. Practice: gather, craft, build a shelter, keep your fire burning and watch hunger, thirst, stamina and warmth. Some regions have a goal (drop melons to call a boat, rescue lost people, find the ranger station); finishing it sends a signal, and you must keep the fire alive until rescue arrives on the morning shown in the top-right panel. Play solo or with 2–4 friends via a room code. A run takes about 5 minutes (Level 2: about 10). Three difficulties (Normal, Hard, Nightmare; score ×1, ×1.5, ×2) unlock in turn.
 
 - **Characters**: 12 chibi characters with active and passive skills, plus a creator with many options (eyes, face, shoes, hats, wings, capes, auras…). Your own characters come first in the list. When saved, a name gets 4 digits (e.g. `Lan #4821`); type that full name on another device to load it. **Share look** sends a link or `GL-…` code that only copies the look.
 - **Kid mode** works without reading: a bouncing hand points where to go, the button to press glows, prompts are read aloud (🔊 to hear again), and there is no losing.

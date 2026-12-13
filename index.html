@@ -1134,6 +1134,42 @@ body.kid .joinBox { display: none !important; }
   body #micFabHint { right: auto; left: max(12px, env(safe-area-inset-left)); }
 }
 </style>
+  <style>
+/* ===== Bảng chế tạo dạng lưới, không cuộn ===== */
+#craftPanel.craft, #hud #craftPanel.craft { width: min(420px, 94vw); max-height: none; padding: 10px 12px; background: rgba(14,20,28,0.94); }
+#craftPanel h3 { margin: 0 0 6px; font-size: 16px; }
+.craftList, .overlay .craftList { display: block; max-height: none; overflow: visible; }
+.cTabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.cTab { position: relative; padding: 9px 4px; font-size: 14px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); }
+.cTab.on { background: rgba(255,214,102,0.22); border-color: #ffd666; color: #fff3c4; font-weight: 700; }
+.cTab i { position: absolute; top: -6px; right: -4px; min-width: 18px; height: 18px; line-height: 18px; border-radius: 9px; background: #4caf50; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; }
+.cGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cTile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 62px; padding: 6px 2px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.10); }
+.cTile .cIc { font-size: 24px; line-height: 1; }
+.cTile .cNm { font-size: 11px; line-height: 1.15; text-align: center; opacity: 0.92; }
+.cTile.ok { border-color: rgba(120,220,120,0.7); }
+.cTile.no { opacity: 0.55; }
+.cTile.have { opacity: 0.6; }
+.cTile.sel { border-color: #ffd666; background: rgba(255,214,102,0.16); opacity: 1; }
+.cTile em { position: absolute; top: 2px; right: 5px; font-style: normal; color: #9be38a; font-size: 12px; font-weight: 700; }
+.cDet { margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); }
+.cDetTop b { font-size: 15px; }
+.cUse { font-size: 13px; color: #d9e6d2; margin: 3px 0 6px; line-height: 1.35; }
+.cDetRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cCost { display: flex; flex-wrap: wrap; gap: 4px; }
+.cCost span { font-size: 12.5px; padding: 3px 6px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.cCost span.y { color: #b8f5a8; }
+.cCost span.n { color: #ffb0a0; background: rgba(255,90,70,0.14); }
+.cCost span.w { color: #ffe08a; }
+.cGo { min-width: 86px; padding: 10px 14px; font-size: 15px; }
+@media (max-height: 560px) { .cTile { min-height: 48px; } .cTile .cIc { font-size: 20px; } .cTile .cNm { font-size: 10px; } }
+  </style>
+<style>
+.modeRow .ultraBtn { grid-column: 1 / -1; }
+.modeBtn.ultraBtn.on { background: linear-gradient(135deg, #b0283a, #5a1630); border-color: #ff9a7a; }
+#mapFit .uPet { font-size: 12px; padding: 5px 8px; margin: 3px; border-radius: 14px; }
+#mapFit .uPet.on { background: linear-gradient(135deg, #f2a43a, #d2691e); border-color: #ffd98a; color: #fff; }
+</style>
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -1296,7 +1332,7 @@ body.kid .joinBox { display: none !important; }
         <div id="mapCardName" class="mapName2"></div>
         <div id="mapTraits" class="mapTraits"></div>
         <div id="mapFit" class="mapFit"></div>
-        <div class="modeRow"><button id="btnMode1" class="modeBtn on">Cấp độ 1 · 4 ngày</button><button id="btnMode2" class="modeBtn">🔒 Cấp độ 2 · 7 ngày</button></div>
+        <div class="modeRow"><button id="btnMode1" class="modeBtn on">Cấp độ 1 · 4 ngày</button><button id="btnMode2" class="modeBtn">🔒 Cấp độ 2 · 7 ngày</button><button id="btnMode3" class="modeBtn ultraBtn">🔒 Ultra · Hành trình</button></div>
         <div id="modeInfo" class="small modeInfo"></div>
         <select id="mapSelect" class="hidden"></select>
         <p id="mapStory" class="story"></p>
@@ -2451,7 +2487,12 @@ body.kid .joinBox { display: none !important; }
     // Thú hoang có thể thu phục (chỉ chơi đơn): ném thịt 3 lần để thành thú cưng
     dog: { name: "Chó Vàng", r: 0.3, hp: 2, speed: 1.5, flee: 2.6, drop: { meat: 0, hide: 0 }, pet: true },
     cat: { name: "Mèo Mướp", r: 0.2, hp: 1, speed: 1.6, flee: 2.8, drop: { meat: 0, hide: 0 }, pet: true },
-    goat: { name: "Dê Núi", r: 0.3, hp: 2, speed: 1.4, flee: 2.4, drop: { meat: 0, hide: 0 }, pet: true }
+    goat: { name: "Dê Núi", r: 0.3, hp: 2, speed: 1.4, flee: 2.4, drop: { meat: 0, hide: 0 }, pet: true },
+    turtle: { name: "Rùa Biển", r: 0.3, hp: 2, speed: 0.8, flee: 1.6, drop: { meat: 0, hide: 0 }, pet: true },
+    camel: { name: "Lạc Đà", r: 0.35, hp: 3, speed: 1.3, flee: 2.2, drop: { meat: 0, hide: 0 }, pet: true },
+    eagle: { name: "Đại Bàng", r: 0.3, hp: 2, speed: 0, flee: 0, drop: { meat: 0, hide: 0 }, pet: true },
+    buffalo: { name: "Trâu Rừng", r: 0.4, hp: 4, speed: 1.2, flee: 2.0, drop: { meat: 0, hide: 0 }, pet: true },
+    bat: { name: "Dơi Hang", r: 0.2, hp: 1, speed: 0, flee: 0, drop: { meat: 0, hide: 0 }, pet: true }
   };
 
   // Công thức chế tạo. place = loại công trình đặt trước mặt; need = điều kiện phụ.
@@ -2479,6 +2520,34 @@ body.kid .joinBox { display: none !important; }
     { id: "wall", cat: "build", name: "🧱 Tường gỗ", note: "4 gỗ · chặn sói; sói sẽ đập dần tường", cost: { wood: 4 }, place: "wall" },
     { id: "spike", cat: "build", name: "🪤 Bẫy gai", note: "3 gỗ + 1 đá · sói và thú giẫm phải bị thương", cost: { wood: 3, stone: 1 }, place: "spike" }
   ];
+  // Công dụng một dòng + chỗ dùng (mũi tên chỉ đường sau khi chế tạo)
+  (function () {
+    const U = {
+      pick: ["Đập đá lấy 🪨, ra chỗ có tảng đá", "rock", "Cuốc"],
+      axe: ["Chặt cây nhanh gấp đôi, đỡ mệt", "tree", "Rìu"],
+      spear: ["Đánh sói, săn thú mạnh gấp đôi", "", "Giáo"],
+      rod: ["Ra mép nước, bấm Làm việc để câu 🐟", "water", "Cần câu"],
+      bottle: ["Múc 4 ngụm nước ở sông, hồ, hứng mưa", "water", "Bình"],
+      filter: ["Uống nước hồ, sông không đau bụng", "water", "Lọc nước"],
+      coat: ["Đỡ rét ban đêm, mất nhiệt chậm 40%", "", "Áo da"],
+      bag: ["Túi rộng từ 8 lên 12 ô", "", "Túi da"],
+      cook: ["Thịt, cá sống thành món chín, no lâu hơn", "", "Nướng"],
+      smoke: ["Thịt nướng thành thịt khô, không bao giờ hỏng", "", "Hun khói"],
+      boil: ["Nước sống trong bình thành nước sạch", "", "Đun nước"],
+      kiln: ["Đá thành gạch để xây nhà gạch", "", "Nung gạch"],
+      fire: ["Sưởi ấm, xua sói, nấu ăn; đặt ở ô trước mặt", "", "Lửa trại"],
+      fireup: ["Lửa to hơn, vùng an toàn rộng hơn (tối đa cấp 3)", "", "Nâng lửa"],
+      tent: ["Ngủ hồi sức, che mưa, cất 10 ô đồ", "", "Lều"],
+      chest: ["Cất 16 ô đồ ở trại", "", "Rương"],
+      wood: ["Ấm cả đêm, cửa chặn sói, hồi máu, chống bão", "", "Nhà gỗ"],
+      brick: ["Nhà chắc nhất, hồi máu nhanh", "", "Nhà gạch"],
+      kitchen: ["Nấu ăn, đun nước ngay cạnh nhà", "", "Bếp"],
+      granary: ["Cất 12 ô đồ ăn, không bị hỏng", "", "Kho thóc"],
+      wall: ["Chặn sói; sói sẽ đập dần", "", "Tường"],
+      spike: ["Sói, thú giẫm phải bị thương", "", "Bẫy gai"]
+    };
+    for (const r of RECIPES) { const u = U[r.id]; if (u) { r.use = u[0]; r.ping = u[1]; r.short = u[2]; } }
+  })();
 
   // Nhiệm vụ: hoàn thành để nhận kinh nghiệm (XP)
   const MISSIONS = [
@@ -2527,8 +2596,35 @@ body.kid .joinBox { display: none !important; }
     da_lat: { cold: 1, goal: "station", hint: "Đêm rét đậm, thân nhiệt tụt rất nhanh: ngồi gần lửa, vào lều hoặc nhà, may áo da ấm. Tìm trạm canh rừng để thoát sớm." },
     pho_bien: { flood: 1, goal: "rescue", need: 3, hint: "Nước ngập phố. Tìm 3 người bị mắc kẹt, đứng gần rồi bấm E để cứu. Cứu đủ 3 người, xuồng sẽ đến. Tránh xa mép nước." }
   };
-  const PET_KINDS = ["dog", "cat", "goat"];
-  const PET_LOOK = { dog: { body: "#d9a441", dark: "#8a5e1f" }, cat: { body: "#e07a2c", dark: "#8a4515" }, goat: { body: "#e6dcc7", dark: "#a79c86" } };
+  const PET_KINDS = ["turtle", "dog", "goat", "camel", "eagle", "buffalo", "bat", "cat"];
+  // Mỗi vùng một loài; vùng luyện tập: Đảo Dưa Đỏ, Làng Trống Đồng, Đồi Thông Sương
+  const REGION_PET = { nga_son: "turtle", van_lang: "dog", da_lat: "goat", chu_xa: "camel", rung_gia: "eagle", tan_vien: "buffalo", son_doong: "bat", pho_bien: "cat" };
+  const PRACTICE = ["nga_son", "van_lang", "da_lat"];
+  function isPractice(id) { return PRACTICE.indexOf(id) >= 0; }
+  // Cách thu phục: món cần cho, số lần
+  const TAME = {
+    dog: { item: "meat", n: 3, verb: "Ném thịt", what: "thịt sống", ic: "🍖" },
+    cat: { item: "fish", n: 2, verb: "Cho cá", what: "cá", ic: "🐟" },
+    goat: { item: "fiber", n: 3, verb: "Cho cỏ khô", what: "sợi cỏ", ic: "🧵" },
+    turtle: { item: "berries", n: 3, verb: "Cho dưa, quả", what: "quả", ic: "🍉" },
+    camel: { item: "water", alt: "rawwater", n: 2, verb: "Cho uống nước", what: "nước trong bình", ic: "💧" },
+    eagle: { item: "", n: 4, verb: "Gỡ lưới", what: "", ic: "🕸" },
+    buffalo: { item: "fiber", n: 4, verb: "Cho cỏ", what: "sợi cỏ", ic: "🌾" },
+    bat: { item: "berries", n: 2, verb: "Cho quả", what: "quả", ic: "🫐", night: true }
+  };
+  // Sức chiến đấu của bạn đồng hành trong Ultra
+  const PET_FIGHT = {
+    dog: { atk: 2, cd: 1.4, range: 2.2, hp: 45, word: "Cắn" },
+    cat: { atk: 1, cd: 0.9, range: 2.0, hp: 32, word: "Cào" },
+    goat: { atk: 2, cd: 1.8, range: 1.8, hp: 50, word: "Húc" },
+    turtle: { atk: 1, cd: 1.6, range: 1.8, hp: 75, word: "Đớp", armor: 0.35 },
+    camel: { atk: 2, cd: 1.7, range: 2.0, hp: 60, word: "Đá" },
+    eagle: { atk: 1, cd: 1.0, range: 4.5, hp: 34, word: "Bổ" },
+    buffalo: { atk: 3, cd: 2.0, range: 2.0, hp: 85, word: "Húc", armor: 0.15 },
+    bat: { atk: 1, cd: 0.8, range: 3.2, hp: 28, word: "Cắn" }
+  };
+  const PET_LOOK = { dog: { body: "#d9a441", dark: "#8a5e1f" }, cat: { body: "#e07a2c", dark: "#8a4515" }, goat: { body: "#e6dcc7", dark: "#a79c86" },
+    turtle: { body: "#3f9a6a", dark: "#1f5c3c" }, camel: { body: "#d6a865", dark: "#9a7038" }, buffalo: { body: "#4a4a55", dark: "#2a2a33" }, eagle: { body: "#6b4526", dark: "#4f311a" }, bat: { body: "#3c3048", dark: "#2a2133" } };
   function huntBonus() { return (charById(state ? state.char : selectedChar).huntBonus || 0) + (state && state.player.skBuff && state.player.skBuff.k === "hunt" ? 2 : 0); }
   function hasPet(k) { return !mp && !!state && state.pets.some(function (p) { return p.kind === k; }); }
 
@@ -3217,6 +3313,421 @@ body.kid .joinBox { display: none !important; }
   // Mở khi đã chinh phục đủ 8 vùng ở Cấp độ 1. Mỗi vùng kéo dài 30 ngày, bản đồ rộng gấp rưỡi, thú dữ mạnh dần.
   // Đêm 10, 20, 30: trùm của vùng xuất hiện. Đêm 15, 25: cả bầy tràn tới. Ba Đền Lửa cổ cất giữ trang bị huyền thoại.
   let L2 = false;
+  // ===================== ULTRA · CẤP 3: HÀNH TRÌNH GIỮ LỬA (13/12) =====================
+  // Bốn vùng nối nhau, đi bằng ngọn lửa mang theo. Mỗi vùng ba việc: thu phục thú của vùng, hạ thần gác,
+  // đốt đèn hiệu, rồi lên đường. Càng ở lại lâu, vùng càng nguy hiểm. Cả hành trình tối đa 30 phút, không lưu giữa chừng.
+  let ULTRA = false, UMODE = false;
+  const ULTRA_ROUTE = ["chu_xa", "rung_gia", "tan_vien", "son_doong"];
+  const ULTRA_MAX = 1800;
+  const ULTRA_TIER = [1, 2, 2, 3];
+  const KIT_CAP = { wood: 12, stone: 8, fiber: 6, hide: 4, berries: 6, meat: 3, fish: 3, cooked: 4, dried: 6, water: 4 };
+  const KIT_TOOLS = ["axe", "pick", "spear", "rod", "bottle", "filter", "coat", "bag"];
+  const KIT_IC = { wood: "🪵", stone: "🪨", fiber: "🧵", hide: "🟫", berries: "🍓", meat: "🍖", fish: "🐟", cooked: "🍗", dried: "🥓", water: "💧" };
+  const ULTRA_STORY = {
+    start: [["narr", "Ngọn Lửa Mẹ ở bốn vùng phía tây đã tắt. Thú dữ và ma lửa tràn về bóng tối."],
+      ["narr", "Bạn mang theo đốm than cuối cùng. Mỗi vùng có một đèn hiệu cũ: thu phục thú của vùng, hạ thần gác, rồi thắp đèn để mở đường."],
+      ["narr", "🔥 Lửa mang theo cần gỗ để cháy. Ở lại càng lâu, vùng càng nguy hiểm. Cả hành trình không quá 30 phút."]],
+    chu_xa: [["narr", "Bãi Cát Trắng. Gió nóng thổi tắt mọi ngọn lửa, chỉ lạc đà biết chỗ có nước."], ["narr", "Cho lạc đà uống nước để nó dẫn đường. Thần gác cát nằm trong hang đá đỏ."]],
+    rung_gia: [["narr", "Rừng Đa Cổ. Một con đại bàng mắc lưới thợ săn trên cây đa, kêu suốt đêm."], ["narr", "Gỡ lưới cứu nó. Sâu trong rừng có quái gác giữ đèn hiệu."]],
+    tan_vien: [["narr", "Núi Mây mùa lũ. Trâu rừng đứng trên gò cao, đói vì cỏ ngập hết."], ["narr", "Mang cỏ khô cho trâu. Sói lũ đen canh lối lên đèn hiệu."]],
+    son_doong: [["narr", "Hang Đá Khổng Lồ. Không ánh mặt trời, chỉ có lửa của bạn và đàn dơi trên trần hang."], ["narr", "Dơi chỉ xuống ăn quả trong bóng tối. Đèn hiệu cuối cùng nằm sau ổ của Bóng Hang Sâu."]],
+    win: "Đèn hiệu cuối cùng bừng sáng. Từ Hang Đá, ánh lửa nối về Núi Mây, Rừng Đa Cổ và Bãi Cát Trắng. Ngọn Lửa Mẹ đã cháy lại."
+  };
+
+  function ultraUnlocked() { return PRACTICE.some(function (id) { return (prog.cleared && prog.cleared[id]) || (prog.cleared2 && prog.cleared2[id]); }); }
+  function practiceIdx() { return MAPS.map(function (m, i) { return isPractice(m.id) ? i : -1; }).filter(function (i) { return i >= 0; }); }
+  function mapStep(d) {
+    if (ULTRA) return;
+    const L = practiceIdx();
+    let k = L.indexOf(mapIdx);
+    k = ((k < 0 ? 0 : k + d) % L.length + L.length) % L.length;
+    showMapCard(L[k]);
+  }
+
+  // ----- Hành trang: đồ mang ra từ các ván luyện tập -----
+  function kitMerge(s) {
+    if (!s || !s.inv || KID || mp || s.u) return "";
+    const k = prog.kit = prog.kit || {};
+    let got = "";
+    for (const id in KIT_CAP) {
+      const add = Math.max(0, Math.min(KIT_CAP[id] - (k[id] || 0), Math.floor(s.inv[id] || 0)));
+      if (add > 0) { k[id] = (k[id] || 0) + add; got += KIT_IC[id] + add + " "; }
+    }
+    for (const t of KIT_TOOLS) if (s.inv[t] && !k[t]) { k[t] = true; got += TOOL_ICON[t] + " "; }
+    return got.trim();
+  }
+  function kitText() {
+    const k = prog.kit || {};
+    let t = "";
+    for (const id in KIT_CAP) if (k[id]) t += KIT_IC[id] + k[id] + " ";
+    for (const x of KIT_TOOLS) if (k[x]) t += TOOL_ICON[x];
+    return t.trim() || "trống";
+  }
+  function ultraPet() {
+    const tm = prog.tamed || {};
+    if (prog.uPet && tm[prog.uPet]) return prog.uPet;
+    let best = "", bl = 0;
+    PET_KINDS.forEach(function (k) { const lv = (prog.petLv && prog.petLv[k]) || 1; if (tm[k] && lv > bl) { best = k; bl = lv; } });
+    return best;
+  }
+
+  // ----- Thẻ trên màn hình bắt đầu -----
+  function ultraCard() {
+    const i0 = MAPS.findIndex(function (m) { return m.id === ULTRA_ROUTE[0]; });
+    mapIdx = i0;
+    $("mapSelect").value = ULTRA_ROUTE[0];
+    const un = ultraUnlocked();
+    drawMapThumb(MAPS[i0], !un);
+    $("mapCardName").textContent = (un ? "🔥 " : "🔒 ") + "Ultra 1 · Hành trình";
+    const best = prog.ultra || {};
+    $("mapStory").textContent = un
+      ? "Đi qua 4 vùng: " + ULTRA_ROUTE.map(function (id) { return mapById(id).name; }).join(" → ") +
+        ". Mỗi vùng: thu phục thú, hạ thần gác, thắp đèn hiệu. Tối đa 30 phút, không lưu giữa chừng." +
+        "\n\n🎒 Hành trang mang theo: " + kitText() + " (dùng hết khi lên đường)." +
+        (best.best ? "\n🏁 Kỷ lục: " + best.best + "/4 vùng" + (best.time ? " · thắng trong " + Math.ceil(best.time / 60) + " phút" : "") + "." : "")
+      : "Thắng một ván luyện tập (Cấp 1 hoặc 2) để mở Ultra. Thú thu phục và đồ mang ra từ luyện tập sẽ theo bạn vào hành trình.";
+    $("btnNew").disabled = !un;
+    $("mapTraits").innerHTML = '<span class="stars">★★★</span> 🐺 Quái đêm · 👻 Ma lửa · ⏱ 30 phút · 🏆 Ultra 2 «Chinh phục» sắp mở';
+    const box = $("mapFit");
+    box.innerHTML = "";
+    const tm = prog.tamed || {};
+    const kinds = PET_KINDS.filter(function (k) { return tm[k]; });
+    if (!kinds.length) { box.textContent = "Chưa có thú đồng hành: thu phục thú ở các vùng luyện tập để mang theo."; return; }
+    const cur = ultraPet();
+    const lab = document.createElement("span"); lab.textContent = "Bạn đồng hành: "; box.appendChild(lab);
+    kinds.forEach(function (k) {
+      const b = document.createElement("button");
+      b.className = "uPet" + (k === cur ? " on" : "");
+      const lv = (prog.petLv && prog.petLv[k]) || 1;
+      b.textContent = ((PET_INFO[k] && PET_INFO[k].ic) || "🐾") + " " + ANIMALS[k].name + " · cấp " + lv;
+      b.addEventListener("click", function () { prog.uPet = k; saveProg(); ultraCard(); });
+      box.appendChild(b);
+    });
+  }
+
+  // ----- Nhịp ván: ngày dài hơn, hao chậm hơn cấp luyện tập -----
+  function ultraTiming() {
+    DAY_LENGTH = 100;
+    NIGHT_AT = 0.58;
+    TSC = 1.3;
+    TOTAL_DAYS = 99;
+    WIN_TIME = Infinity;
+  }
+  function ultraPhase() {
+    const u = state.u;
+    return Math.max(1, Math.min(7, Math.floor(1 + u.stage * 1.2 + u.regT / 90)));
+  }
+
+  function startUltra(stage, carry) {
+    stage = stage || 0;
+    const mapId = ULTRA_ROUTE[stage];
+    chTwistNow = null;
+    UMODE = true;
+    if (!carry) DIFF = diffForStart();
+    applyMode(false);
+    ultraTiming();
+    setMap(mapId);
+    const seed = Math.floor(Math.random() * 1e9) + 1;
+    const old = carry;
+    state = newState(seed, mapId, selectedChar, null);
+    const s = state;
+    s.l2 = null; s.ch = null; s.tw = null; s.minHp = 100; s.builds = [];
+    if (old) {
+      s.u = old.u;
+      s.inv = old.inv;
+      s.stats = old.stats;
+      s.time = old.time;
+      s.lastDay = dayInfo(s.time).day;
+      s.sv = { fresh: old.sv.fresh, dur: old.sv.dur, sickT: old.sv.sickT || 0, piles: [] };
+      const p = s.player, q = old.player;
+      ["hp", "maxHp", "hunger", "thirst", "sta", "temp", "speedMul", "hungerMul", "chop"].forEach(function (k) { if (typeof q[k] === "number") p[k] = q[k]; });
+      s.pets = old.pets.map(function (pt) { pt.x = p.x - 0.9; pt.y = p.y + 0.7; return pt; });
+    } else {
+      s.u = { stage: 0, t: 0, regT: 0, flame: 100, kills: 0, regions: 0, pet0: ultraPet() };
+      const k = prog.kit || {};
+      for (const id in KIT_CAP) if (k[id]) s.inv[id] = (s.inv[id] || 0) + k[id];
+      for (const t of KIT_TOOLS) if (k[t]) s.inv[t] = true;
+      s.inv.bottle = true;
+      s.inv.water = (s.inv.water || 0) + 2;
+      prog.kit = {};
+      prog.ultra = prog.ultra || {};
+      prog.ultra.runs = (prog.ultra.runs || 0) + 1;
+      saveProg();
+      if (s.u.pet0) {
+        const pt = petJoin(s.u.pet0, s.player.x - 0.9, s.player.y + 0.7);
+        pt.face = 1;
+      }
+    }
+    const u = s.u;
+    u.stage = stage; u.regT = 0; u.tamed = false; u.boss = 0; u.bossId = null; u.lit = false; u.next = 0; u.warned = {};
+    u.wispT = 8;
+    u.lair = findFreeGrass(13, 26) || { x: SPAWN_X + 12, y: SPAWN_Y };
+    let bc = null;
+    for (let i = 0; i < 20 && !bc; i++) {
+      const f = findFreeGrass(12, 26);
+      if (f && Math.hypot(f.x - u.lair.x, f.y - u.lair.y) > 10) bc = f;
+    }
+    u.beacon = bc || findFreeGrass(8, 30) || { x: SPAWN_X - 10, y: SPAWN_Y };
+    refreshFires();
+    seedAnimals();
+    setupRules();
+    survInit(s);
+    if (RULE.dark) s.inv.battery = Math.max(s.inv.battery || 0, 2);
+    spawnAnimal(REGION_PET[mapId]);
+    skillReset();
+    SMFX.clear();
+    showScreen("play");
+    const intro = (stage === 0 ? ULTRA_STORY.start : []).concat(ULTRA_STORY[mapId] || []);
+    showDialog(intro, function () { say("start", true); });
+  }
+
+  function ultraTamed(kind) {
+    const u = state.u;
+    if (!u || u.tamed || kind !== REGION_PET[state.mapId]) return;
+    u.tamed = true;
+    toast("✓ Đã thu phục " + ANIMALS[kind].name + ". Tiếp theo: hạ thần gác ở ổ (mũi tên vàng).");
+  }
+
+  function ultraTarget() {
+    const u = state.u;
+    if (!u) return null;
+    if (!u.tamed) {
+      const a = state.animals.find(function (x) { return x.kind === REGION_PET[state.mapId]; });
+      return a ? { x: a.x, y: a.y } : null;
+    }
+    if (u.boss < 2) {
+      const b = u.bossId && state.wolves.find(function (w) { return w.id === u.bossId; });
+      return b ? { x: b.x, y: b.y } : { x: u.lair.x + 0.5, y: u.lair.y + 0.5 };
+    }
+    return { x: u.beacon.x + 0.5, y: u.beacon.y + 0.5 };
+  }
+
+  function ultraSpawnGuardian() {
+    const s = state, u = s.u;
+    const tier = ULTRA_TIER[u.stage] || 1;
+    const t = L2_TALES[s.mapId] || {};
+    const hp = Math.round([0, 12, 18, 26][tier] * diffK("boss"));
+    const b = { id: ++uid, x: u.lair.x + 0.5, y: u.lair.y + 0.6, fx: 0, fy: 1, cd: 1.2, bob: 0, wt: 0, wvx: 0, wvy: 0, hp: hp, maxHp: hp, trapCD: 0, wallT: 0,
+      boss: true, l2: true, ug: true, tier: tier, big: 1.6 + tier * 0.2, dmg: 8 + tier * 3, name: (t.bosses || ["Thần gác"])[tier - 1] || "Thần gác", tint: t.tint || null };
+    s.wolves.push(b);
+    u.bossId = b.id;
+    u.boss = 1;
+    SMFX.shake(8, 0.7);
+    Sound.play("roar");
+    showDialog([["narr", b.name + " lao ra khỏi ổ!"], ["self", (BARKS[s.char] || BARKS.an_tiem).wolf[0]]]);
+  }
+
+  function ultraSpawnWisp() {
+    const s = state, p = s.player;
+    for (let i = 0; i < 40; i++) {
+      const a = Math.random() * PI2, d = 8 + Math.random() * 6;
+      const x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d;
+      const c = tileAt(Math.floor(x), Math.floor(y));
+      if (!c || SOLID[c.t]) continue;
+      s.wolves.push({ id: ++uid, x: x, y: y, fx: 0, fy: 1, cd: 0.5, bob: Math.random() * 6, wt: 0, wvx: 0, wvy: 0, hp: 1, maxHp: 1, trapCD: 0, wallT: 0, wisp: true, spd: 1.25, dmg: 4 });
+      return true;
+    }
+    return false;
+  }
+  function ultraShade() {
+    const n = state.wolves.length;
+    spawnWolf();
+    const w = state.wolves[n];
+    if (!w) return;
+    w.shade = true; w.hp = w.maxHp = 6; w.dmg = 13; w.spd = 1.1;
+    w.tint = { fur: "#2b2638", dark: "#120f1a", light: "#4a4260", glow: "#b388ff" };
+  }
+
+  function ultraTick(dt, info) {
+    const s = state, u = s.u;
+    if (!u || s.ended) return;
+    if (u.next) {
+      if (u.next === 2) { u.goT = (u.goT || 0) + dt; if (u.goT > 8) { u.goT = 0; u.next = 1; } }
+      ultraGo();
+      return;
+    }
+    u.t += dt;
+    u.regT += dt;
+    const p = s.player;
+    // Lửa mang theo
+    const fireNear = nearFire(p.x, p.y, 2.6);
+    if (fireNear) u.flame = Math.min(100, u.flame + 9 * dt);
+    else u.flame -= (info.night > 0.5 ? 0.8 : 0.5) * dt * (DIFF === "x" ? 1.15 : 1);
+    if (u.flame < 25 && s.inv.wood > 0 && !fireNear) {
+      s.inv.wood -= 1;
+      u.flame = Math.min(100, u.flame + 30);
+      SMFX.float(p.x * TILE, p.y * TILE - 30, "🔥 +1 🪵 vào lửa", "#ffcf6b");
+    }
+    if (u.flame < 20 && !u.warned.flame) { u.warned.flame = 1; toast("🔥 Lửa mang theo sắp tắt! Nhặt gỗ hoặc đứng cạnh lửa trại."); }
+    if (u.flame > 40) u.warned.flame = 0;
+    if (u.flame <= 0) { u.flame = 0; s.cause = "ngọn lửa mang theo đã tắt"; return endGame(false); }
+    // Giới hạn 30 phút
+    const left = ULTRA_MAX - u.t;
+    if (left < 300 && !u.warned.t5) { u.warned.t5 = 1; toast("⏱ Còn 5 phút cho cả hành trình!"); }
+    if (left < 60 && !u.warned.t1) { u.warned.t1 = 1; toast("⏱ Còn 1 phút! Lửa sắp tàn."); }
+    if (left <= 0) { s.cause = "hết 30 phút, lửa tàn"; return endGame(false); }
+    // Ở lâu: nguy hiểm tăng
+    if (u.regT > 240 && !u.warned.long) { u.warned.long = 1; toast("⚠ Bạn ở vùng này đã lâu: thú dữ bắt đầu săn cả ban ngày."); }
+    if (u.regT > 420 && !u.warned.long2) { u.warned.long2 = 1; toast("⚠ Bóng tối dày lên quanh bạn. Hoàn thành nhiệm vụ rồi đi tiếp!"); }
+    // Thần gác thức dậy khi đến gần ổ
+    if (u.tamed && u.boss === 0 && Math.hypot(p.x - u.lair.x - 0.5, p.y - u.lair.y - 0.5) < 9) ultraSpawnGuardian();
+    if (u.boss === 0 && !u.tamed && Math.hypot(p.x - u.lair.x - 0.5, p.y - u.lair.y - 0.5) < 5 && !u.warned.lair) { u.warned.lair = 1; toast("Ổ của thần gác. Thu phục thú của vùng trước đã."); }
+    if (u.boss === 1 && !s.wolves.some(function (w) { return w.id === u.bossId; })) {
+      u.boss = 2; u.bossId = null; u.kills++;
+      s.stats.kills += 3;
+      s.inv.meat += 2;
+      prog.embers = (prog.embers || 0) + 2;
+      spawnParticles(p.x * TILE, p.y * TILE - 10, 24, { col: "#ffd36b", size: 3, up: 160, sx: 160, life: 1.1 });
+      showDialog([["narr", "Thần gác đã gục. +2 🔥 Than Hồng, +2 🍖."], ["narr", "Mang 6 🪵 gỗ và 3 🪨 đá đến đèn hiệu để thắp lửa."]]);
+    }
+    // Quái đêm
+    if (info.night > 0.5) {
+      u.wispT -= dt;
+      const wisps = s.wolves.filter(function (w) { return w.wisp; }).length;
+      if (u.wispT <= 0) {
+        u.wispT = Math.max(5, 14 - u.stage * 2 - u.regT / 60);
+        if (wisps < 1 + u.stage + (u.regT > 300 ? 2 : 0)) ultraSpawnWisp();
+        if (u.stage >= 1 && Math.random() < 0.25 + u.stage * 0.1) ultraShade();
+      }
+    } else if (u.regT > 420) {
+      u.wispT -= dt;
+      if (u.wispT <= 0) { u.wispT = 30; if (Math.random() < 0.5) ultraShade(); }
+    }
+  }
+
+  function nearBeacon(r) {
+    const u = state.u;
+    return !!(u && u.beacon && Math.hypot(state.player.x - u.beacon.x - 0.5, state.player.y - u.beacon.y - 0.5) < r);
+  }
+  function ultraLight() {
+    const s = state, u = s.u, inv = s.inv;
+    if (u.lit) return;
+    if (!u.tamed) return toast("🗼 Đèn hiệu chưa nhận lửa: thu phục " + ANIMALS[REGION_PET[s.mapId]].name + " trước.");
+    if (u.boss < 2) return toast("🗼 Thần gác còn canh đèn hiệu. Hạ nó ở ổ trước.");
+    if (inv.wood < 6 || inv.stone < 3) return toast("🗼 Cần 6 🪵 và 3 🪨 để thắp đèn hiệu (đang có " + inv.wood + " 🪵, " + inv.stone + " 🪨).");
+    inv.wood -= 6; inv.stone -= 3;
+    u.lit = true;
+    u.regions = u.stage + 1;
+    u.flame = 100;
+    // Kho tiếp tế cạnh đèn hiệu: hồi sức để đi tiếp
+    const pl = s.player;
+    pl.hp = Math.min(pl.maxHp, pl.hp + 40);
+    pl.hunger = Math.min(100, pl.hunger + 30);
+    pl.thirst = Math.min(100, pl.thirst + 30);
+    inv.cooked = (inv.cooked || 0) + 2;
+    SMFX.float(pl.x * TILE, pl.y * TILE - 30, "+40 ❤ · +2 🍖 kho tiếp tế", "#ffd27a");
+    pl.actionCD = 0.8;
+    Sound.play("win");
+    SMFX.shake(4, 0.4);
+    spawnParticles((u.beacon.x + 0.5) * TILE, u.beacon.y * TILE - 10, 40, { col: "#ffb347", size: 3, up: 220, sx: 120, life: 1.3 });
+    prog.ultra = prog.ultra || {};
+    if ((prog.ultra.best || 0) < u.regions) prog.ultra.best = u.regions;
+    saveProg();
+    u.next = 1;
+    if (u.stage + 1 >= ULTRA_ROUTE.length) { showDialog([["narr", ULTRA_STORY.win]]); return; }
+    const nx = ULTRA_ROUTE[u.stage + 1];
+    showDialog([["narr", "Đèn hiệu " + mapById(s.mapId).name + " bừng sáng (" + u.regions + "/4). Lửa mang theo đầy lại."], ["narr", "Đường tới " + mapById(nx).name + " đã mở."]]);
+  }
+  // Lên đường sau khi đọc xong lời kể (không phụ thuộc vào hộp thoại, tránh kẹt khi có hộp thoại khác chen vào)
+  function ultraGo() {
+    const s = state, u = s.u;
+    if (u.next !== 1) return;
+    u.next = 2;
+    if (u.stage + 1 >= ULTRA_ROUTE.length) return endGame(true);
+    const nx = ULTRA_ROUTE[u.stage + 1];
+    const carry = { u: u, inv: s.inv, stats: s.stats, time: s.time, sv: s.sv, player: s.player, pets: s.pets };
+    transitionTo(nx, function () { if (state === s && !s.ended) startUltra(u.stage + 1, carry); });
+  }
+
+  function ultraGoalText() {
+    const u = state.u;
+    const mm = Math.max(0, Math.ceil((ULTRA_MAX - u.t) / 60));
+    const pet = ANIMALS[REGION_PET[state.mapId]];
+    return "🎯 " + (u.tamed ? "✓" : "○") + pet.name + " " + (u.boss >= 2 ? "✓" : "○") + "Thần gác " + (u.lit ? "✓" : "○") + "Đèn hiệu · 🔥" + Math.round(u.flame) + " · ⏱" + mm + " phút";
+  }
+
+  function drawLair(u, now) {
+    const px = u.lair.x * TILE, py = u.lair.y * TILE;
+    drawShadow(px + 16, py + 28, 22, 7);
+    ctx.fillStyle = "#4a3f3a";
+    ctx.beginPath(); ctx.ellipse(px + 16, py + 20, 24, 15, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#6b5d55";
+    ctx.beginPath(); ctx.ellipse(px + 10, py + 10, 9, 6, -0.3, 0, PI2); ctx.fill();
+    ctx.fillStyle = "#15111a";
+    ctx.beginPath(); ctx.ellipse(px + 16, py + 21, 11, 9, 0, Math.PI, 0); ctx.closePath(); ctx.fill();
+    if (u.boss < 2) {
+      const bl = Math.sin(now * 2.3) > 0.92 ? 0 : 1;
+      ctx.fillStyle = "rgba(255,90,60," + (0.85 * bl) + ")";
+      ctx.beginPath(); ctx.arc(px + 12, py + 16, 1.8, 0, PI2); ctx.arc(px + 20, py + 16, 1.8, 0, PI2); ctx.fill();
+      ctx.font = "14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("⚔", px + 16, py - 6 + Math.sin(now * 3) * 2);
+    }
+  }
+  function drawBeacon(u, now) {
+    const px = u.beacon.x * TILE, py = u.beacon.y * TILE;
+    drawShadow(px + 16, py + 30, 14, 5);
+    ctx.fillStyle = "#7d776c";
+    ctx.beginPath(); ctx.moveTo(px + 6, py + 30); ctx.lineTo(px + 10, py - 6); ctx.lineTo(px + 22, py - 6); ctx.lineTo(px + 26, py + 30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#615b52";
+    for (let k = 0; k < 4; k++) ctx.fillRect(px + 8 + k * 0.5, py + 2 + k * 7, 16 - k, 1.5);
+    ctx.fillStyle = "#3b332c";
+    rr(px + 5, py - 11, 22, 6, 2); ctx.fill();
+    if (u.lit) {
+      const f = Math.sin(now * 9) * 2;
+      const g = ctx.createRadialGradient(px + 16, py - 18, 2, px + 16, py - 18, 46);
+      g.addColorStop(0, "rgba(255,210,90,0.65)"); g.addColorStop(1, "rgba(255,140,40,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px + 16, py - 18, 46, 0, PI2); ctx.fill();
+      ctx.fillStyle = "#ff7a1a";
+      ctx.beginPath(); ctx.moveTo(px + 6, py - 10); ctx.quadraticCurveTo(px + 16, py - 40 + f, px + 26, py - 10); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffe08a";
+      ctx.beginPath(); ctx.moveTo(px + 11, py - 10); ctx.quadraticCurveTo(px + 16, py - 28 + f, px + 21, py - 10); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.font = "15px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(u.tamed && u.boss >= 2 ? "🔥" : "🗼", px + 16, py - 18 + Math.sin(now * 3) * 2);
+    }
+  }
+  function drawWisp(w, now) {
+    const x = w.x * TILE, y = w.y * TILE + 2 + Math.sin(now * 5 + w.id) * 3;
+    const g = ctx.createRadialGradient(x, y, 1, x, y, 16);
+    g.addColorStop(0, "rgba(190,255,230,0.95)"); g.addColorStop(0.4, "rgba(80,220,200,0.55)"); g.addColorStop(1, "rgba(40,120,160,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 16, 0, PI2); ctx.fill();
+    ctx.fillStyle = "#0b2a2a";
+    ctx.beginPath(); ctx.arc(x - 3, y - 1, 1.4, 0, PI2); ctx.arc(x + 3, y - 1, 1.4, 0, PI2); ctx.fill();
+  }
+
+  function ultraEnd(win) {
+    const s = state, u = s.u;
+    s.ended = true;
+    const lvBefore = lvlOf(prog.xp);
+    const regions = u.regions || 0;
+    const score = regions * 600 + u.kills * 80 + s.stats.kills * 10 + (win ? 1500 + Math.max(0, Math.round((ULTRA_MAX - u.t) / 2)) : 0);
+    const grade = win ? (u.t < 1200 ? "S" : "A") : regions >= 3 ? "B" : regions >= 1 ? "C" : "D";
+    const xpGain = Math.round(score / 10);
+    prog.life.games++;
+    if (win) xStat("wins", 1);
+    addXp(xpGain);
+    prog.ultra = prog.ultra || {};
+    if (win) { prog.ultra.wins = (prog.ultra.wins || 0) + 1; if (!prog.ultra.time || u.t < prog.ultra.time) prog.ultra.time = Math.round(u.t); }
+    if ((prog.ultra.best || 0) < regions) prog.ultra.best = regions;
+    checkMissions();
+    saveProg();
+    const mins = Math.floor(u.t / 60) + " phút " + Math.floor(u.t % 60) + " giây";
+    if (win) {
+      $("endTitle").textContent = "HÀNH TRÌNH HOÀN THÀNH!";
+      $("endText").textContent = ULTRA_STORY.win + "\n\nBạn thắp đủ 4 đèn hiệu trong " + mins + ". Ultra 2 «Chinh phục» sắp mở.";
+      Sound.play("win");
+    } else {
+      $("endTitle").textContent = "LỬA ĐÃ TẮT";
+      $("endText").textContent = "Hành trình dừng ở " + mapById(s.mapId).name + " (vùng " + (u.stage + 1) + "/4). Thời gian: " + mins + ". Nguyên nhân: " + (s.cause || "kiệt sức") +
+        ". Đã thắp " + regions + "/4 đèn hiệu.\n\nLuyện tập thêm để có thú mạnh hơn và hành trang đầy hơn.";
+      Sound.play("lose");
+    }
+    $("endGrade").textContent = "Xếp loại: " + grade + " · " + score + " điểm";
+    checkBadges(false);
+    endExtras(win, score, grade, xpGain, null, lvBefore);
+    $("endStats").textContent = "Ultra: " + regions + "/4 đèn hiệu · " + u.kills + " thần gác · " + s.stats.kills + " quái · +" + xpGain + " XP";
+    showScreen(win ? "win" : "lose");
+  }
   function applyMode(l2) {
     L2 = !!l2;
     let chm = false;
@@ -3225,8 +3736,8 @@ body.kid .joinBox { display: none !important; }
     TOTAL_DAYS = L2 ? 7 : 4;
     WIN_TIME = DAY_LENGTH * TOTAL_DAYS;
   }
-  function lday(d) { return state && state.l2 ? 1 + (d - 1) * 29 / 6 : [1, 2, 4, 7][Math.max(0, Math.min(3, d - 1))]; }
-  function phaseDay(d) { return state && state.l2 ? Math.max(1, Math.ceil(lday(d) * 7 / 30)) : lday(d); }
+  function lday(d) { if (state && state.u) return ultraPhase(); return state && state.l2 ? 1 + (d - 1) * 29 / 6 : [1, 2, 4, 7][Math.max(0, Math.min(3, d - 1))]; }
+  function phaseDay(d) { if (state && state.u) return ultraPhase(); return state && state.l2 ? Math.max(1, Math.ceil(lday(d) * 7 / 30)) : lday(d); }
   function l2Unlocked() { return MAPS.some(function (m) { return prog.cleared && prog.cleared[m.id]; }); }
   function mapOpen2(i) { return !!(prog.cleared && prog.cleared[MAPS[i].id]); }
 
@@ -3519,24 +4030,34 @@ body.kid .joinBox { display: none !important; }
   function refreshModeUI() {
     const un = l2Unlocked();
     if (!un && L2) applyMode(false);
-    $("btnMode1").classList.toggle("on", !L2);
-    $("btnMode2").classList.toggle("on", L2);
+    if (ULTRA && (KID || !ultraUnlocked())) ULTRA = false;
+    $("btnMode1").classList.toggle("on", !L2 && !ULTRA);
+    $("btnMode2").classList.toggle("on", L2 && !ULTRA);
+    $("btnMode3").classList.toggle("on", ULTRA);
+    $("btnMode3").classList.toggle("hidden", KID);
+    $("btnMode3").textContent = (ultraUnlocked() ? "🔥 " : "🔒 ") + "Ultra · Hành trình 4 vùng · ⏱ tối đa 30 phút";
     $("btnMode2").textContent = (un ? "🔥 " : "🔒 ") + "Cấp độ 2 · 7 ngày · ⏱ ~" + modeMinutes("l2") + " phút";
     $("btnMode1").textContent = "Cấp độ 1 · 4 ngày · ⏱ ~" + modeMinutes("l1") + " phút";
-    const n1 = Object.keys(prog.cleared || {}).length;
-    const n2 = Object.keys(prog.cleared2 || {}).length;
-    $("modeInfo").textContent = L2
-      ? "Bản nâng cấp của vùng đã thắng: 7 ngày, bản đồ rộng gấp rưỡi, đổi mùa, trùm vào đêm 3, 5, 7. Đã mở " + n1 + "/" + MAPS.length + " vùng, vượt " + n2 + "."
-      : "Chọn vùng nào cũng được. Thắng bản 4 ngày ở vùng nào thì vùng đó mở Cấp độ 2 (7 ngày). Đã thắng " + n1 + "/" + MAPS.length + ".";
+    const n1 = PRACTICE.filter(function (id) { return prog.cleared && prog.cleared[id]; }).length;
+    const n2 = PRACTICE.filter(function (id) { return prog.cleared2 && prog.cleared2[id]; }).length;
+    $("modeInfo").textContent = ULTRA
+      ? "Thử thách thật: 4 vùng nối nhau, quái đêm, không lưu giữa chừng. Mang thú đã thu phục và hành trang từ luyện tập."
+      : L2
+      ? "Bản nâng cấp của vùng đã thắng: 7 ngày, bản đồ rộng gấp rưỡi, đổi mùa, trùm vào đêm 3, 5, 7. Đã mở " + n1 + "/" + PRACTICE.length + " vùng, vượt " + n2 + "."
+      : "Luyện tập ở 3 vùng: thu phục thú, gom đồ vào hành trang. Thắng bản 4 ngày ở vùng nào thì mở Cấp độ 2 vùng đó và mở Ultra. Đã thắng " + n1 + "/" + PRACTICE.length + ".";
     refreshDiffUI();
   }
   function setMap(id) {
     const m = MAPS.find(function (x) { return x.id === id; }) || MAPS[0];
-    MAP_W = L2 ? Math.round(m.w * 1.5) : m.w;   // Cấp độ 2: bản đồ rộng gấp rưỡi
-    MAP_H = L2 ? Math.round(m.h * 1.5) : m.h;
+    MAP_W = L2 ? Math.round(m.w * 1.5) : UMODE && !mp ? Math.round(m.w * 1.2) : m.w;   // Cấp độ 2: bản đồ rộng gấp rưỡi
+    MAP_H = L2 ? Math.round(m.h * 1.5) : UMODE && !mp ? Math.round(m.h * 1.2) : m.h;
     PAL = Object.assign({}, m.pal, { base: m.pal.base.map(function (c) { return lightenHex(c, 0.14); }) });
     MOD = applyTwist(m.mods);
     RULE = MAP_RULES[m.id] || {};
+    if (UMODE && !mp) {
+      MOD = Object.assign({}, MOD, { wolf: Math.max(1, MOD.wolf || 0) });
+      RULE = Object.assign({}, RULE, { goal: "", need: 0, boss: 0, siege: 0 });
+    }
     TREE_KIND = m.tk || "oak";
     CUR_MAP_ID = m.id;
     SPAWN_X = Math.floor(MAP_W / 2);
@@ -4007,24 +4528,39 @@ body.kid .joinBox { display: none !important; }
     const s = state;
     const p = s.player;
     const def = ANIMALS[a.kind];
+    const t = tameDef(a.kind);
     if (mp) { toast("Thú hoang chỉ thuần hóa khi chơi một mình."); return; }
-    if (hasPet(a.kind)) { toast("Bạn đã có " + def.name.toLowerCase() + " đồng hành rồi."); return; }
-    if (s.inv.meat < 1) { toast("Cần 1 thịt để ném dụ " + def.name.toLowerCase() + " (3 lần)."); return; }
-    s.inv.meat -= 1;
+    if (!s.u && hasPet(a.kind)) { toast("Bạn đã có " + def.name.toLowerCase() + " đồng hành rồi."); return; }
+    if (t.night && !(dayInfo(s.time).night > 0.5 || RULE.dark)) { toast(t.ic + " " + def.name + " đang ngủ. Chờ trời tối rồi " + t.verb.toLowerCase() + "."); return; }
+    if (tameHave(t) < 1) { toast("Cần " + t.ic + " " + t.what + " để " + t.verb.toLowerCase() + " cho " + def.name.toLowerCase() + "."); return; }
+    tameUse(t);
+    if (!t.item) { survUse(3, false); }
     p.actionCD = 0.5;
     a.tame = (a.tame || 0) + 1;
     Sound.play("pick");
     spawnParticles(a.x * TILE, a.y * TILE - 6, 6, { col: "#fff3c4", size: 2, up: 50, sx: 60, life: 0.5 });
-    const tameNeed = charById(s.char).tameNeed || 3;
-    if (a.tame < tameNeed) {
-      SMFX.float(a.x * TILE, a.y * TILE - 18, "Dụ " + a.tame + "/" + tameNeed, "#ffe08a");
+    const need = tameNeedOf(a.kind);
+    if (a.tame < need) {
+      SMFX.float(a.x * TILE, a.y * TILE - 18, t.verb + " " + a.tame + "/" + need, "#ffe08a");
       return;
     }
     s.animals = s.animals.filter(function (x) { return x !== a; });
-    s.pets.push({ kind: a.kind, x: p.x, y: p.y, cd: 0, bob: 0, moving: false });
-    SMFX.float(p.x * TILE, p.y * TILE - 22, def.name + " theo bạn!", "#9ff0a8");
-    toast(def.name + " đã thuần hóa và đi theo bạn.");
+    if (s.u && s.pets.length) {
+      // Ultra: đã có bạn chiến đấu thì thú của vùng quy phục, về trại chờ
+      SMFX.float(a.x * TILE, a.y * TILE - 22, def.name + " quy phục!", "#9ff0a8");
+      spawnParticles(a.x * TILE, a.y * TILE - 6, 14, { col: "#fff3c4", size: 2, up: 90, sx: 90, life: 0.8 });
+      toast(def.name + " đã quy phục và về trại chờ bạn. " + ANIMALS[s.pets[0].kind].name + " vẫn chiến đấu cùng bạn.");
+    } else {
+      petJoin(a.kind, a.x, a.y);
+      SMFX.float(p.x * TILE, p.y * TILE - 22, def.name + " theo bạn!", "#9ff0a8");
+      toast(def.name + " đã thu phục và đi theo bạn. " + (PET_INFO[a.kind] ? PET_INFO[a.kind].what : ""));
+    }
+    prog.tamed = prog.tamed || {};
+    if (!KID && !prog.tamed[a.kind]) { prog.tamed[a.kind] = 1; setTimeout(function () { toast("🐾 " + def.name + " đã vào bộ sưu tập: mang theo được trong hành trình Ultra."); }, 1600); }
+    saveProg();
+    if (s.u) ultraTamed(a.kind);
   }
+  // Thêm thú vào đoàn; trong Ultra chỉ có một bạn chiến đấu, thú mới thay thú cũ và giữ cấp
 
   // Thú cưng đi theo sau người chơi; chó cắn sói gần, mèo mang về thịt mỗi 30 giây
   function updatePets(dt) {
@@ -4034,44 +4570,225 @@ body.kid .joinBox { display: none !important; }
     s.pets.forEach(function (pt, i) {
       pt.bob += dt * 8;
       pt.cd = Math.max(0, pt.cd - dt);
+      pt.cd2 = Math.max(0, (pt.cd2 == null ? 20 : pt.cd2) - dt);
+      if (pt.down > 0) {
+        // Bị hạ: nằm nghỉ cạnh bạn rồi đứng dậy
+        pt.down -= dt;
+        pt.moving = false;
+        if (pt.down <= 0) { pt.down = 0; pt.hp = Math.round(pt.maxHp * 0.5); SMFX.float(pt.x * TILE, pt.y * TILE - 20, ANIMALS[pt.kind].name + " đã dậy!", "#9ff0a8"); }
+        return;
+      }
       const side = i % 2 ? 0.9 : -0.9;
-      const tx = p.x + side, ty = p.y + 0.7 + 0.35 * Math.floor(i / 2);
+      const fly = pt.kind === "eagle" || pt.kind === "bat";
+      const tx = p.x + side, ty = p.y + (fly ? -0.4 : 0.7) + 0.35 * Math.floor(i / 2);
       const dx = tx - pt.x, dy = ty - pt.y;
       const d = Math.hypot(dx, dy);
       pt.moving = d > 0.25;
       if (d > 7) {
-        pt.x = tx; pt.y = ty;   // lạc quá xa thì chạy theo ngay
+        pt.x = tx; pt.y = ty;
       } else if (d > 0.25) {
         const step = Math.min(d, 3.4 * dt);
         const nx = pt.x + dx / d * step, ny = pt.y + dy / d * step;
         if (Math.abs(dx) > 0.15) pt.face = dx < 0 ? -1 : 1;
         const c = tileAt(Math.floor(nx), Math.floor(ny));
-        if (c && !SOLID[c.t]) { pt.x = nx; pt.y = ny; }
+        if (fly || (c && !SOLID[c.t])) { pt.x = nx; pt.y = ny; }
       }
-      if (pt.kind === "dog" && pt.cd <= 0) {
-        let best = null, bd = 2.2;
-        for (const w of s.wolves) {
-          const dd = Math.hypot(w.x - pt.x, w.y - pt.y);
-          if (dd < bd) { bd = dd; best = w; }
-        }
-        if (best) {
-          best.hp -= 1;
-          pt.cd = 1.8;
-          SMFX.float(best.x * TILE, best.y * TILE - 18, "Chó cắn sói!", "#ffd08a");
-          SMFX.shake(2, 0.15);
-        }
-      } else if (pt.kind === "cat" && pt.cd <= 0) {
-        pt.cd = 30;
-        s.inv.meat += 1;
-        SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+1 Thịt (mèo tìm được)", "#f5deb3");
-      } else if (pt.kind === "goat" && pt.cd <= 0) {
-        pt.cd = 45;
-        p.hunger = Math.min(100, p.hunger + 8);
-        SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+8 Đói (sữa dê)", "#e8f5e9");
-      }
+      if (s.u && pt.lv) { petFight(pt, dt); return; }
+      petSupport(pt, p, s);
     });
   }
+  // Tài riêng của từng loài (khi luyện tập)
 
+
+  // ===================== THÚ RIÊNG TỪNG VÙNG (13/12) =====================
+  // Mỗi vùng một loài, mỗi loài một cách thu phục. Thú đã thu phục được ghi vào bộ sưu tập,
+  // mang theo làm bạn chiến đấu trong hành trình Ultra.
+  function tameDef(kind) { return TAME[kind] || TAME.dog; }
+  function tameNeedOf(kind) {
+    const t = tameDef(kind);
+    const cn = state ? charById(state.char).tameNeed : 0;
+    return cn ? Math.max(1, Math.min(t.n, t.n - (3 - cn))) : t.n;
+  }
+  function tameHave(t) {
+    if (!t.item) return 99;
+    const inv = state.inv;
+    return (inv[t.item] || 0) + (t.alt ? inv[t.alt] || 0 : 0);
+  }
+  function tameUse(t) {
+    if (!t.item) return;
+    const inv = state.inv;
+    if (inv[t.item] > 0) inv[t.item] -= 1;
+    else if (t.alt && inv[t.alt] > 0) inv[t.alt] -= 1;
+  }
+  function petJoin(kind, x, y) {
+    const s = state;
+    const pt = { kind: kind, x: x, y: y, cd: 2, cd2: 20, bob: 0, moving: false };
+    if (s.u) {
+      const old = s.pets[0];
+      const lv = Math.max(old ? old.lv || 1 : 1, (prog.petLv && prog.petLv[kind]) || 1);
+      if (old) toast("🏡 " + ANIMALS[old.kind].name + " về nghỉ ở trại nhà. " + ANIMALS[kind].name + " nhận cấp " + lv + ".");
+      s.pets = [];
+      petStats(pt, lv);
+    }
+    s.pets.push(pt);
+    return pt;
+  }
+  function petStats(pt, lv) {
+    const c = PET_FIGHT[pt.kind] || PET_FIGHT.dog;
+    pt.lv = Math.max(1, Math.min(10, lv || 1));
+    pt.maxHp = c.hp + (pt.lv - 1) * 8;
+    pt.hp = pt.maxHp;
+    pt.xp = pt.xp || 0;
+    pt.down = 0;
+  }
+  function petLevelUp(pt, gain) {
+    if (!pt.lv) return;
+    pt.xp = (pt.xp || 0) + gain;
+    const need = 20 + pt.lv * 15;
+    if (pt.xp >= need && pt.lv < 10) {
+      pt.xp -= need;
+      pt.lv++;
+      pt.maxHp += 8;
+      pt.hp = pt.maxHp;
+      prog.petLv = prog.petLv || {};
+      if ((prog.petLv[pt.kind] || 1) < pt.lv) prog.petLv[pt.kind] = pt.lv;
+      SMFX.float(pt.x * TILE, pt.y * TILE - 26, "⬆ " + ANIMALS[pt.kind].name + " cấp " + pt.lv, "#ffe08a");
+      Sound.play("level");
+    }
+  }
+  function nearestWolfTo(x, y, r) {
+    let best = null, bd = r;
+    for (const w of state.wolves) {
+      const d = Math.hypot(w.x - x, w.y - y);
+      if (d < bd) { bd = d; best = w; }
+    }
+    return best;
+  }
+  // Thú cưng đi theo sau người chơi và giúp theo cách riêng của loài
+  function petSupport(pt, p, s) {
+    const k = pt.kind;
+    if (k === "dog" && pt.cd <= 0) {
+      const w = nearestWolfTo(pt.x, pt.y, 2.2);
+      if (w) { w.hp -= 1; pt.cd = 1.8; SMFX.float(w.x * TILE, w.y * TILE - 18, "Chó cắn sói!", "#ffd08a"); SMFX.shake(2, 0.15); }
+    } else if (k === "cat" && pt.cd <= 0) {
+      pt.cd = 30; s.inv.meat += 1;
+      SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+1 Thịt (mèo tìm được)", "#f5deb3");
+    } else if (k === "goat" && pt.cd <= 0) {
+      pt.cd = 45; p.hunger = Math.min(100, p.hunger + 8);
+      SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+8 Đói (sữa dê)", "#e8f5e9");
+    } else if (k === "turtle" && pt.cd <= 0) {
+      pt.cd = 40; s.inv.fish = (s.inv.fish || 0) + 1;
+      SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+1 🐟 (rùa bắt được)", "#9fe0ff");
+    } else if (k === "camel" && pt.cd <= 0) {
+      pt.cd = 35; p.thirst = Math.min(100, p.thirst + 8);
+      SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+8 Khát (lạc đà chia nước)", "#9fe0ff");
+    } else if (k === "eagle" && pt.cd <= 0) {
+      const w = nearestWolfTo(pt.x, pt.y, 5);
+      if (w) { w.hp -= 1; pt.cd = 4; SMFX.float(w.x * TILE, w.y * TILE - 18, "Đại bàng bổ xuống!", "#ffd08a"); }
+    } else if (k === "buffalo") {
+      if (pt.cd <= 0) {
+        const w = nearestWolfTo(pt.x, pt.y, 1.8);
+        if (w) { w.hp -= 2; pt.cd = 3; SMFX.float(w.x * TILE, w.y * TILE - 18, "Trâu húc!", "#ffd08a"); SMFX.shake(3, 0.2); }
+      }
+      if (pt.cd2 <= 0) { pt.cd2 = 40; s.inv.wood += 2; SMFX.float(pt.x * TILE, pt.y * TILE - 18, "+2 🪵 (trâu kéo gỗ)", "#f5deb3"); }
+    } else if (k === "bat" && pt.cd <= 0) {
+      pt.cd = 25;
+      if (s.sk) makePing(["water", "bush"], 10);
+      SMFX.float(pt.x * TILE, pt.y * TILE - 18, "🦇 Dơi dò đường", "#d9c8ff");
+    }
+  }
+  // Trong Ultra: bạn đồng hành có máu, đánh quái, lên cấp
+  function petFight(pt, dt) {
+    const c = PET_FIGHT[pt.kind] || PET_FIGHT.dog;
+    let near = 0;
+    for (const w of state.wolves) {
+      const d = Math.hypot(w.x - pt.x, w.y - pt.y);
+      if (d < 1.05) near += w.boss ? 7 : w.shade ? 4.5 : w.wisp ? 1.5 : 3;
+    }
+    if (near > 0) {
+      pt.hp -= near * dt * (1 - (c.armor || 0));
+      if (pt.hp <= 0) {
+        pt.hp = 0; pt.down = 20;
+        SMFX.float(pt.x * TILE, pt.y * TILE - 20, ANIMALS[pt.kind].name + " bị hạ, nghỉ 20 giây", "#ff9a8a");
+        return;
+      }
+    } else if (pt.hp < pt.maxHp) pt.hp = Math.min(pt.maxHp, pt.hp + dt * 0.8);
+    if (pt.cd > 0) return;
+    const w = nearestWolfTo(pt.x, pt.y, c.range);
+    if (!w) return;
+    const dmg = c.atk + Math.floor(pt.lv / 3);
+    w.hp -= dmg;
+    w.flashT = 0.15;
+    pt.cd = c.cd;
+    if (Math.abs(w.x - pt.x) > 0.1) pt.face = w.x < pt.x ? -1 : 1;
+    if (c.range < 3) { pt.x += (w.x - pt.x) * 0.3; pt.y += (w.y - pt.y) * 0.3; }
+    SMFX.float(w.x * TILE, w.y * TILE - 18, c.word + " -" + dmg, "#ffd08a");
+    petLevelUp(pt, w.hp <= 0 ? (w.boss ? 40 : 12) : 3);
+    if (w.hp <= 0 && !w.boss) state.stats.kills++;
+    // tài phụ vẫn còn trong Ultra
+    if (pt.kind === "camel" && Math.random() < 0.08) state.player.thirst = Math.min(100, state.player.thirst + 4);
+    if (pt.kind === "goat" && Math.random() < 0.08) state.player.hunger = Math.min(100, state.player.hunger + 4);
+  }
+
+  // ----- Vẽ thú bay: đại bàng, dơi -----
+  function drawFlyer(kind, px, py, now, face, tame, obj) {
+    const eagle = kind === "eagle";
+    const wild = !tame;
+    const perch = wild;   // đại bàng mắc lưới, dơi treo ngủ
+    const fl = perch ? 0.15 : Math.sin(now * (eagle ? 7 : 13) + px) ;
+    const hy = perch ? 0 : -14 + Math.sin(now * 2.4 + px) * 2;
+    ctx.save();
+    ctx.translate(px, py + 8);
+    ctx.fillStyle = "rgba(0,0,0,0.22)";
+    ctx.beginPath(); ctx.ellipse(0, 4, eagle ? 9 : 6, 2.6, 0, 0, PI2); ctx.fill();
+    ctx.translate(0, hy);
+    ctx.scale(face < 0 ? -1 : 1, 1);
+    ctx.strokeStyle = BOL; ctx.lineWidth = 1.3; ctx.lineJoin = "round";
+    const body = eagle ? "#6b4526" : "#3c3048", wing = eagle ? "#4f311a" : "#2a2133", belly = eagle ? "#e9d6b4" : "#5c4c70";
+    // cánh
+    for (const sd of [-1, 1]) {
+      ctx.save();
+      ctx.rotate(sd * (0.25 + fl * 0.55));
+      ctx.fillStyle = wing;
+      ctx.beginPath();
+      if (eagle) {
+        ctx.moveTo(0, -4); ctx.quadraticCurveTo(sd * 10, -14, sd * 18, -6); ctx.lineTo(sd * 14, -3); ctx.lineTo(sd * 16, 0); ctx.lineTo(sd * 11, 0); ctx.quadraticCurveTo(sd * 6, 2, 0, 1);
+      } else {
+        ctx.moveTo(0, -4); ctx.lineTo(sd * 13, -9); ctx.lineTo(sd * 11, -3); ctx.lineTo(sd * 8, -5); ctx.lineTo(sd * 6, 0); ctx.lineTo(sd * 3, -2); ctx.lineTo(0, 1);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    // thân
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.ellipse(0, -2, eagle ? 6 : 4.6, eagle ? 7 : 5.4, 0, 0, PI2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = belly; ctx.beginPath(); ctx.ellipse(0.8, 0, eagle ? 3.6 : 2.6, eagle ? 4.4 : 3.2, 0, 0, PI2); ctx.fill();
+    // đầu
+    const hx = eagle ? 2.5 : 1.5, hyy = eagle ? -10 : -8;
+    ctx.fillStyle = eagle ? "#f5f0e6" : body;
+    ctx.beginPath(); ctx.arc(hx, hyy, eagle ? 4.6 : 4, 0, PI2); ctx.fill(); ctx.stroke();
+    if (eagle) {
+      ctx.fillStyle = "#f2b630"; ctx.beginPath(); ctx.moveTo(hx + 3.6, hyy - 1); ctx.lineTo(hx + 8, hyy + 1); ctx.lineTo(hx + 3.4, hyy + 2.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = body;
+      for (const ex of [-1.8, 2.4]) { ctx.beginPath(); ctx.moveTo(hx + ex - 1.6, hyy - 2.6); ctx.lineTo(hx + ex, hyy - 7); ctx.lineTo(hx + ex + 1.6, hyy - 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    }
+    const sleep = !eagle && wild && !(dayInfo(state ? state.time : 0).night > 0.5 || RULE.dark);
+    ctx.fillStyle = sleep ? "transparent" : "#1a1420";
+    if (sleep) { ctx.strokeStyle = "#1a1420"; ctx.beginPath(); ctx.moveTo(hx + 0.4, hyy); ctx.lineTo(hx + 2.6, hyy); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(hx + 1.6, hyy - 0.6, 1.2, 0, PI2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hx + 2, hyy - 1, 0.45, 0, PI2); ctx.fill(); }
+    if (tame) { ctx.fillStyle = "#e0313b"; ctx.fillRect(hx - 3, hyy + 3, 5, 1.6); }
+    ctx.restore();
+    // lưới bẫy quanh đại bàng hoang
+    if (eagle && wild) {
+      ctx.save(); ctx.translate(px, py + 4);
+      ctx.strokeStyle = "rgba(230,220,190,0.85)"; ctx.lineWidth = 1;
+      for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(-14 + k * 6, -16); ctx.lineTo(-8 + k * 6, 4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-14, -12 + k * 4 + 6); ctx.lineTo(14, -10 + k * 4 + 6); ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+
+  // Trên đầu thú hoang: chấm thu phục, và gợi ý món cần khi bạn ở gần
   function attackAnimal(a) {
     const s = state;
     const p = s.player;
@@ -4116,6 +4833,7 @@ body.kid .joinBox { display: none !important; }
     const p = s.player;
     if (p.actionCD > 0) return;
     if (s.sv && s.sv.sleep) return survWake("Bạn đã thức dậy.");
+    if (s.u && !s.u.lit && s.u.boss >= 2 && nearBeacon(1.9)) { ultraLight(); return; }
     const animal = nearestAnimal(1.6);
     if (animal) {
       if (ANIMALS[animal.kind].pet) tamePet(animal);
@@ -4139,6 +4857,7 @@ body.kid .joinBox { display: none !important; }
       attackWolf(wolf);
       return;
     }
+    if (s.u && !s.u.lit && nearBeacon(1.9)) { ultraLight(); return; }
     const pile = nearestPile(1.3);
     if (pile) {
       let got = 0;
@@ -4410,6 +5129,7 @@ body.kid .joinBox { display: none !important; }
       prog.life[r.id] = true;
       Sound.play("craft");
       toast("Đã chế tạo " + r.name + "!");
+      craftHint(r);
     }
     if (r.yields) {
       for (const k in r.yields) inv[k] += r.yields[k];
@@ -4425,37 +5145,88 @@ body.kid .joinBox { display: none !important; }
 
   function buildCraftList() {
     const box = $("craftList");
-    box.innerHTML = "";
-    const heads = { tool: "Công cụ: mỗi món mở khóa một việc", food: "Nấu nướng: cần đứng gần lửa hoặc bếp", build: "Nơi ở, kho và lửa" };
-    let lastCat = "";
-    for (const r of RECIPES) {
-      if (r.cat !== lastCat) {
-        lastCat = r.cat;
-        const hd = document.createElement("div");
-        hd.className = "craftHead";
-        hd.textContent = heads[r.cat] || "";
-        box.appendChild(hd);
-      }
-      const row = document.createElement("div");
-      row.className = "recipe";
-      const info = document.createElement("div");
-      const b = document.createElement("b");
-      b.textContent = r.name;
-      const sm = document.createElement("small");
-      const have = r.once && state.inv[r.id];
-      sm.textContent = r.note + (have ? " · đang có" + (TOOL_DUR[r.id] && state.sv && !KID ? ", còn " + (state.sv.dur[r.id] || TOOL_DUR[r.id]) + " lần" : "") : "");
-      info.appendChild(b);
-      info.appendChild(sm);
-      const btn = document.createElement("button");
-      btn.textContent = have ? "✓" : r.act ? "Làm" : r.place ? "Đặt" : "Làm";
-      btn.disabled = !!have || !canAfford(r);
-      btn.addEventListener("click", (function (id) {
-        return function () { craftRecipe(id); };
-      })(r.id));
-      row.appendChild(info);
-      row.appendChild(btn);
-      box.appendChild(row);
+    if (!box || !state) return;
+    const inv = state.inv;
+    const tabs = [["tool", "🛠 Công cụ"], ["food", "🍖 Nấu"], ["build", "🏠 Xây"]];
+    if (!craftUI.tab) craftUI.tab = "tool";
+    const list = RECIPES.filter(function (r) { return r.cat === craftUI.tab; });
+    let sel = list.find(function (r) { return r.id === craftUI.sel; });
+    if (!sel) {
+      sel = list.find(function (r) { return !(r.once && inv[r.id]) && canAfford(r); }) ||
+        list.find(function (r) { return !(r.once && inv[r.id]); }) || list[0];
+      craftUI.sel = sel.id;
     }
+    box.innerHTML = "";
+    const tb = document.createElement("div");
+    tb.className = "cTabs";
+    for (const t of tabs) {
+      const b = document.createElement("button");
+      b.className = "cTab" + (t[0] === craftUI.tab ? " on" : "");
+      b.textContent = t[1];
+      const n = RECIPES.filter(function (r) { return r.cat === t[0] && !(r.once && inv[r.id]) && canAfford(r); }).length;
+      if (n) { const dot = document.createElement("i"); dot.textContent = n; b.appendChild(dot); }
+      b.addEventListener("click", function () { craftUI.tab = t[0]; craftUI.sel = ""; buildCraftList(); });
+      tb.appendChild(b);
+    }
+    box.appendChild(tb);
+    const grid = document.createElement("div");
+    grid.className = "cGrid";
+    for (const r of list) {
+      const have = r.once && inv[r.id];
+      const ok = !have && canAfford(r);
+      const tile = document.createElement("button");
+      tile.className = "cTile" + (r.id === sel.id ? " sel" : "") + (have ? " have" : ok ? " ok" : " no");
+      const m = /^(\S+)\s+(.*)$/.exec(r.name) || [0, "❔", r.name];
+      const ic = document.createElement("span"); ic.className = "cIc"; ic.textContent = m[1];
+      const nm = document.createElement("span"); nm.className = "cNm"; nm.textContent = r.short || m[2];
+      tile.appendChild(ic); tile.appendChild(nm);
+      if (have) { const ck = document.createElement("em"); ck.textContent = "✓"; tile.appendChild(ck); }
+      tile.addEventListener("click", function () { craftUI.sel = r.id; buildCraftList(); });
+      grid.appendChild(tile);
+    }
+    box.appendChild(grid);
+    // Thanh chi tiết: tên, công dụng, nguyên liệu có/cần, nút làm
+    const r = sel;
+    const have = r.once && inv[r.id];
+    const det = document.createElement("div");
+    det.className = "cDet";
+    const top = document.createElement("div"); top.className = "cDetTop";
+    const b = document.createElement("b"); b.textContent = r.name;
+    top.appendChild(b);
+    const use = document.createElement("div"); use.className = "cUse";
+    use.textContent = (r.use || r.note) + (have ? " · đang có" + (TOOL_DUR[r.id] && state.sv && !KID ? ", còn " + (state.sv.dur[r.id] || TOOL_DUR[r.id]) + " lần" : "") : "");
+    const cost = document.createElement("div"); cost.className = "cCost";
+    if (r.cost) {
+      for (const k in r.cost) {
+        const c = document.createElement("span");
+        const hv = inv[k] || 0, nd = r.cost[k];
+        c.className = hv >= nd ? "y" : "n";
+        c.textContent = ((ITEM[k] && ITEM[k][0]) || k) + " " + Math.min(hv, 99) + "/" + nd;
+        cost.appendChild(c);
+      }
+    }
+    if (r.need === "fire" || r.act) { const c = document.createElement("span"); c.className = "w"; c.textContent = "🔥 đứng gần lửa"; cost.appendChild(c); }
+    if (r.near === "house") { const c = document.createElement("span"); c.className = "w"; c.textContent = "🏠 cạnh nhà"; cost.appendChild(c); }
+    const btn = document.createElement("button");
+    btn.className = "cGo primary";
+    btn.textContent = have ? "✓ Đã có" : r.place ? "Đặt" : "Chế tạo";
+    btn.disabled = !!have || !canAfford(r);
+    btn.addEventListener("click", function () { craftRecipe(r.id); });
+    const row = document.createElement("div"); row.className = "cDetRow";
+    row.appendChild(cost); row.appendChild(btn);
+    det.appendChild(top); det.appendChild(use); det.appendChild(row);
+    box.appendChild(det);
+  }
+
+  // Sau khi chế tạo: nhắc món này để làm gì và chỉ chỗ dùng
+
+  let craftUI = { tab: "", sel: "" };
+
+  function craftHint(r) {
+    if (!r || !r.use || !state) return;
+    toast("💡 " + r.name + ": " + r.use);
+    const k = r.ping;
+    if (k && state.sk) makePing([k], 12);
   }
 
   function toggleCraft() {
@@ -4505,7 +5276,8 @@ body.kid .joinBox { display: none !important; }
     if (!mp) {
       // Thú hoang có thể thuần hóa: tối đa 2 con hoang cùng lúc, mỗi loài đồng hành một lần
       const wild = s.animals.filter(function (a) { return ANIMALS[a.kind].pet; }).length;
-      const free = PET_KINDS.filter(function (k) { return !hasPet(k) && count(k) === 0; });
+      const rk = REGION_PET[s.mapId] || "dog";
+      const free = [rk].filter(function (k) { return (s.u ? !s.u.tamed : !hasPet(k)) && count(k) === 0; });
       if (wild < 2 && free.length && (push || Math.random() < 0.5)) spawnAnimal(free[Math.floor(Math.random() * free.length)]);
     }
     const pd = phaseDay(day);
@@ -4517,6 +5289,7 @@ body.kid .joinBox { display: none !important; }
     const s = state;
     for (const a of s.animals) {
       const def = ANIMALS[a.kind];
+      if (def.speed === 0) { a.moving = false; a.flashT = Math.max(0, (a.flashT || 0) - dt); continue; }
       a.cd = Math.max(0, a.cd - dt);
       a.flashT = Math.max(0, (a.flashT || 0) - dt);
       a.bob += dt * (a.kind === "bear" ? 6 : 10) * (a.moving ? 1 : 0.2);
@@ -4664,7 +5437,7 @@ body.kid .joinBox { display: none !important; }
       if (chasing) {
         vx = ddx / d;
         vy = ddy / d;
-        sp = WOLF_CHASE_SPEED;
+        sp = WOLF_CHASE_SPEED * (w.spd || 1);
       } else {
         w.wt -= dt;
         if (w.wt <= 0) {
@@ -4695,7 +5468,11 @@ body.kid .joinBox { display: none !important; }
           w.y += (w.y - np.y) / dd * 1.5;
           SMFX.float(w.x * TILE, w.y * TILE - 18, "Sói làm nũng!", "#ffd0e0");
         }
-        hurtTarget(np, w.dmg || WOLF_DAMAGE, w.l2 ? w.name + " tấn công" : "sói tấn công");
+        if (w.wisp) {
+          w.hp = 0;
+          if (state.u && np.local) { state.u.flame = Math.max(0, state.u.flame - 15); SMFX.float(np.x * TILE, np.y * TILE - 30, "-15 🔥 ma lửa", "#7ff0d8"); }
+        }
+        hurtTarget(np, w.dmg || WOLF_DAMAGE, w.l2 ? w.name + " tấn công" : w.wisp ? "ma lửa" : w.shade ? "sói bóng tấn công" : "sói tấn công");
         w.cd = 1.0;
       }
     }
@@ -4778,6 +5555,7 @@ body.kid .joinBox { display: none !important; }
     }
     updateBarks(dt, info);
     updateL2(dt, info);
+    if (state.u) { ultraTick(dt, info); if (state.ended) return; }
     mysUpdate(dt);
     if (!state.sk) skillReset();
     skillTick(dt);
@@ -5562,6 +6340,8 @@ body.kid .joinBox { display: none !important; }
 
   // Thú hoang có thể thuần hóa và thú cưng: vẽ đơn giản bằng hình khối
   function drawPetBody(px, py, kind, now, moving, face, tame, obj) {
+    if (kind === "eagle" || kind === "bat") return drawFlyer(kind, px, py, now, face, tame, obj);
+    if (obj && tame && obj.down > 0) { ctx.save(); ctx.globalAlpha = 0.55; cbBeast(kind, px, py + 12, { now: now, face: face, pose: "sleep", ph: 0, tame: true }); ctx.restore(); return; }
     let pose = moving ? "walk" : "idle";
     if (obj) {
       const m = beastMotion(obj, now);
@@ -5573,7 +6353,7 @@ body.kid .joinBox { display: none !important; }
         else if (dp < 2.4 && m.still < 4) pose = "happy";
       } else if (!tame && pose === "idle" && m.still > 3 && beastNight() > 0.45) pose = "sleep";
     } else if (tame && !moving && now === 0) pose = "happy";
-    cbBeast(PET_LOOK[kind] ? kind : "dog", px, py + 12, { now: now, face: face, pose: pose, ph: obj ? animPh(obj, now, 5) : now * 10, tame: tame, collar: tame ? "#e0313b" : null });
+    cbBeast(BEAST[kind] ? kind : "dog", px, py + 12, { now: now, face: face, pose: pose, ph: obj ? animPh(obj, now, 5) : now * 10, tame: tame, collar: tame ? "#e0313b" : null });
   }
   // Chim nhỏ tròn xoe, vỗ cánh
 
@@ -5647,6 +6427,7 @@ body.kid .joinBox { display: none !important; }
   }
 
   function drawWolf(w, now, night) {
+    if (w.wisp) return drawWisp(w, now);
     const x = w.x * TILE, y = w.y * TILE + 11;
     if (w.face == null) w.face = 1;
     if (Math.abs(w.fx || 0) > 0.2) w.face = w.fx < 0 ? -1 : 1;
@@ -5921,6 +6702,11 @@ body.kid .joinBox { display: none !important; }
     if (s.l2 && s.l2.shrines) {
       for (const shp of s.l2.shrines) list.push({ y: (shp.y + 0.9) * TILE, f: function () { drawShrine(shp, now); } });
     }
+    if (s.u && s.u.lair) {
+      const uu = s.u;
+      list.push({ y: (uu.lair.y + 0.9) * TILE, f: function () { drawLair(uu, now); } });
+      list.push({ y: (uu.beacon.y + 0.95) * TILE, f: function () { drawBeacon(uu, now); } });
+    }
     if (s.station) {
       const st = s.station;
       list.push({ y: (st.y + 0.9) * TILE, f: function () { drawStation(st, now); } });
@@ -6037,7 +6823,7 @@ body.kid .joinBox { display: none !important; }
     invHtml += (typeof gearChips === "function" ? gearChips() : "");
     invHtml += petChip();
     if (invHtml !== s._invHtml) { s._invHtml = invHtml; $("invList").innerHTML = invHtml; }
-    $("dayLabel").textContent = (s.l2 ? "Cấp 2 · " + SEASONS[seasonOf(info.day)] + " · " : "") + "Ngày " + info.day + "/" + TOTAL_DAYS + " · " + SMEvents.phaseName[SMEvents.phaseOf(phaseDay(info.day))];
+    $("dayLabel").textContent = s.u ? "🔥 Ultra · Vùng " + (s.u.stage + 1) + "/4 · " + SMEvents.phaseName[SMEvents.phaseOf(phaseDay(info.day))] : (s.l2 ? "Cấp 2 · " + SEASONS[seasonOf(info.day)] + " · " : "") + "Ngày " + info.day + "/" + TOTAL_DAYS + " · " + SMEvents.phaseName[SMEvents.phaseOf(phaseDay(info.day))];
     $("timeLabel").textContent = pad(info.hh) + ":" + pad(info.mm) + " · " + (info.night > 0.5 ? "Ban đêm 🌙" : "Ban ngày ☀");
     $("timeLabel").setAttribute("data-kid", info.night > 0.5 ? "🌙" : "☀️");
     let dots = "";
@@ -6050,7 +6836,7 @@ body.kid .joinBox { display: none !important; }
     $("shelterLabel").textContent = "Nơi trú: " + (sh ? buildName(sh) : "ngoài trời");
     const gt = goalText();
     $("mapLabel").textContent = mapById(s.mapId).name + " · " + charById(s.char).name;
-    const gl = KID ? kidGoal() : (gt ? "🎯 " + gt : "🎯 Sống sót đến ngày " + TOTAL_DAYS) + (typeof l2GoalText === "function" ? l2GoalText() : "");
+    const gl = KID ? kidGoal() : s.u ? ultraGoalText() : (gt ? "🎯 " + gt : "🎯 Sống sót đến ngày " + TOTAL_DAYS) + (typeof l2GoalText === "function" ? l2GoalText() : "");
     if ($("goalLine").textContent !== gl) $("goalLine").textContent = gl;
     updateMissionHud();
     updateMiniMap();
@@ -6115,6 +6901,8 @@ body.kid .joinBox { display: none !important; }
   // byHost: ván kết thúc vì chủ phòng (nhận từ mạng), nên không gửi lại gì
   function endGame(win, byHost) {
     const s = state;
+    if (s.u) return ultraEnd(win);
+    if (win && !mp && !KID) { const kg = kitMerge(s); if (kg) setTimeout(function () { toast("🎒 Cất vào hành trang Ultra: " + kg); }, 2600); }
     const score = scoreOf(win);
     const grade = gradeOf(Math.round(score / diffK("score")));
     s.ended = true;
@@ -6322,7 +7110,7 @@ body.kid .joinBox { display: none !important; }
     // Nắng gắt ban ngày khi đứng ngoài bóng cây
     if (RULE.sun && !KID && info.night < 0.3 && !shadeNear(px, py)) {
       rt.heat += dt;
-      if (rt.heat >= 4) { rt.heat = 0; hurt(1, "nắng gắt"); }
+      if (rt.heat >= (state.u ? 7 : 4)) { rt.heat = 0; hurt(1, "nắng gắt"); }
     } else {
       rt.heat = 0;
     }
@@ -6403,7 +7191,7 @@ body.kid .joinBox { display: none !important; }
     if (w.hp > 0) return;
     s.wolves = s.wolves.filter(function (x) { return x !== w; });
     SMFX.float(w.x * TILE, w.y * TILE - 18, w.boss ? "Hạ quái rừng!" : "Hạ sói!", "#9ff0a8");
-    toast(w.boss ? "Đã hạ quái rừng!" : "Đã hạ một con sói.");
+    toast(w.boss ? (w.name ? "Đã hạ " + w.name + "!" : "Đã hạ quái rừng!") : w.wisp ? "Đã dập một đốm ma lửa." : w.shade ? "Đã hạ một sói bóng." : "Đã hạ một con sói.");
   }
 
   function nearestSurvivor(r) {
@@ -6496,6 +7284,8 @@ body.kid .joinBox { display: none !important; }
     lastMp = null;
     const chc = chNext;
     chNext = null;
+    UMODE = false;
+    if (!chc && ULTRA && !KID) return startUltra(0, null);
     chTwistNow = chc ? chc.tw : null;
     const mapId = chc ? chc.map : $("mapSelect").value;
     const seed = chc ? chc.seed : Math.floor(Math.random() * 1e9) + 1;
@@ -6611,14 +7401,14 @@ body.kid .joinBox { display: none !important; }
     l2NewDay(day);
     survNewDay(day);
     if (!isGuest()) mysNewDay(day);
-    toast("Ngày " + day + "/" + TOTAL_DAYS + " · " + SMEvents.phaseName[ph] + ". " + SMEvents.phaseText[ph]);
+    toast((s.u ? "🔥 Ultra · " : "Ngày " + day + "/" + TOTAL_DAYS + " · ") + SMEvents.phaseName[ph] + ". " + SMEvents.phaseText[ph]);
     if (day > 1 && !mp) autoSave();
     if (day > 1) say("day", true);
   }
 
   // Bản tự động: ghi khi sang ngày mới (chỉ chơi đơn)
   function autoSave() {
-    if (!state || mp) return;
+    if (!state || mp || state.u) return;
     storeSet(AUTO_KEY, JSON.stringify(serialize()));
   }
 
@@ -6775,6 +7565,7 @@ body.kid .joinBox { display: none !important; }
     if (!d || !Array.isArray(d.grid)) throw new Error("dữ liệu không hợp lệ");
     const m = mapById(d.map);
     DIFF = KID ? "n" : validDiff(d.df);
+    UMODE = false;
     applyMode(!!d.l2);
     const sc2 = d.l2 ? 1.5 : 1;
     if (d.grid.length !== Math.round(m.w * sc2) * Math.round(m.h * sc2)) throw new Error("bản đồ đã lưu không khớp");
@@ -7922,7 +8713,7 @@ body.kid .joinBox { display: none !important; }
     const s = state;
     if (!s || KID) return null;
     const score = scoreOf(win);
-    const days = win && !(s.goal && s.goal.won) ? TOTAL_DAYS : dayInfo(s.time).day;
+    const days = s.u ? dayInfo(s.time).day : win && !(s.goal && s.goal.won) ? TOTAL_DAYS : dayInfo(s.time).day;
     const e = { n: lbName(), c: s.char, a: myAcc, m: s.mapId, l2: s.l2 ? 1 : 0, d: days, s: score, w: win ? 1 : 0, mp: mp ? 1 : 0, t: Date.now(), lv: lvlOf(prog.xp), df: DIFF };
     if (s.char === "custom") { e.lk = myCustom.lk; e.n = e.n || myCustom.n; }
     let me = {};
@@ -8132,7 +8923,8 @@ body.kid .joinBox { display: none !important; }
   function dailyCh(ms) {
     const k = dayKeyVN(ms);
     const h = hash32("giu-lua|" + k);
-    const m = MAPS[h % MAPS.length];
+    const PM = MAPS.filter(function (x) { return isPractice(x.id); });
+    const m = PM[h % PM.length];
     const ch = CHARS[(h >>> 4) % CHARS.length];
     let tws = Object.keys(TWISTS);
     if (!m.mods.wolf) tws = tws.filter(function (t) { return t !== "trang_mau"; });
@@ -8594,7 +9386,7 @@ body.kid .joinBox { display: none !important; }
     const sc = document.createElement("div"); sc.className = "endScore"; sc.textContent = score + " điểm";
     box.appendChild(sc);
     const cards = document.createElement("div"); cards.className = "endCards";
-    const days = win && !(s.goal && s.goal.won) ? TOTAL_DAYS : dayInfo(s.time).day;
+    const days = s.u ? dayInfo(s.time).day : win && !(s.goal && s.goal.won) ? TOTAL_DAYS : dayInfo(s.time).day;
     [["📅", days, "ngày"], ["🪵", s.stats.wood, "gỗ"], ["🪨", s.stats.stone, "đá"], ["🍓", s.stats.berries, "quả"], ["🏹", s.stats.kills, "con thú"]].forEach(function (c) {
       const d = document.createElement("div"); d.className = "endCard";
       d.innerHTML = "<span></span><b></b><small></small>";
@@ -8816,6 +9608,7 @@ body.kid .joinBox { display: none !important; }
   }
   function dayWolves(dt, info) {
     const s = state;
+    if (s.u && s.u.regT < 240) return;
     if (KID || !(MOD.wolf > 0) || info.day < 2 || info.night > 0.2) return;
     // Sói ban ngày rời đi nếu lạc vào gần lửa hoặc quá xa người chơi
     s.wolves = s.wolves.filter(function (w) {
@@ -10258,7 +11051,11 @@ body.kid .joinBox { display: none !important; }
     rabbit: { sc: 0.72, body: "#d2bea4", dark: "#9c856a", belly: "#f6ecdc", ear: "long", tail: "puff", snout: 0, leg: 2.2, nose: "#ff8fa0" },
     dog:    { sc: 0.86, body: "#d9a441", dark: "#8a5e1f", belly: "#f3dfb8", ear: "flop", tail: "wag", snout: 0.8, leg: 3.6, nose: "#2a1d10" },
     cat:    { sc: 0.8, body: "#e07a2c", dark: "#8a4515", belly: "#ffe1c2", ear: "cat", tail: "cat", snout: 0, leg: 3.2, nose: "#ff8fa0", stripes: 1 },
-    goat:   { sc: 0.92, body: "#eee5d2", dark: "#a79c86", belly: "#fffaf0", ear: "side", tail: "stub", snout: 0.5, leg: 5, nose: "#6b5e4a", horns: "goat", beard: 1 }
+    goat:   { sc: 0.92, body: "#eee5d2", dark: "#a79c86", belly: "#fffaf0", ear: "side", tail: "stub", snout: 0.5, leg: 5, nose: "#6b5e4a", horns: "goat", beard: 1 },
+    turtle: { sc: 0.86, body: "#4fae78", dark: "#22603f", belly: "#d7ecb8", ear: "none", tail: "stub", snout: 0, leg: 1.8, nose: "#1f2a20", chunky: 1, shell: "#8a6430" },
+    camel:  { sc: 1.12, body: "#d6a865", dark: "#9a7038", belly: "#f0d6a8", ear: "side", tail: "stub", snout: 0.9, leg: 8.5, nose: "#5a3a1a", hump: 1 },
+    buffalo:{ sc: 1.28, body: "#55555f", dark: "#2c2c35", belly: "#8f8f9b", ear: "side", tail: "stub", snout: 0.9, leg: 4.4, nose: "#1a1a20", chunky: 1, horns: "buffalo" },
+    shade:  { sc: 1.08, body: "#2b2638", dark: "#120f1a", belly: "#4a4260", ear: "point", tail: "bushy", snout: 1, leg: 4.8, nose: "#0a0810" }
   };
   const BOL = "#1f1a2a";
   // Ước lượng tốc độ và thời gian đứng yên từ vị trí giữa các khung hình
@@ -10352,6 +11149,14 @@ body.kid .joinBox { display: none !important; }
     ctx.fillStyle = g; ctx.strokeStyle = BOL; ctx.lineWidth = 1.5;
     bEll(0, by, bw, bh); ctx.fill(); ctx.stroke();
     ctx.fillStyle = belly; bEll(bw * 0.12, by + bh * 0.42, bw * 0.62, bh * 0.42); ctx.fill();
+    if (B.hump) { ctx.fillStyle = body; ctx.strokeStyle = BOL; ctx.lineWidth = 1.4; bEll(-1.5, by - bh * 0.95, 4.6, 4.2); ctx.fill(); ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,0.2)"; bEll(-2.5, by - bh * 1.2, 2, 1.2); ctx.fill(); }
+    if (B.shell) {
+      ctx.fillStyle = B.shell; ctx.strokeStyle = BOL; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(-0.5, by - 1, bw * 1.02, bh * 1.15, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(40,25,8,0.55)"; ctx.lineWidth = 1;
+      for (const k of [-4.5, 0, 4.5]) { ctx.beginPath(); ctx.moveTo(k, by - 1); ctx.lineTo(k * 0.7, by - bh * 0.95); ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(-0.5, by - bh * 0.45, bw * 0.7, bh * 0.4, 0, Math.PI, 0); ctx.stroke();
+    }
     ctx.fillStyle = "rgba(255,255,255,0.22)"; bEll(-bw * 0.2, by - bh * 0.55, bw * 0.5, bh * 0.22, -0.15); ctx.fill();
     if (B.spots) { ctx.fillStyle = "rgba(255,245,225,0.85)"; for (const s of [[-4, -2], [0, -3.2], [3.6, -1.8], [-1.8, 0.4]]) { bEll(s[0], by + s[1], 1.2, 0.9); ctx.fill(); } }
     if (B.stripes) { ctx.strokeStyle = dark; ctx.lineWidth = 1.3; for (const k of [-4, -1, 2]) { ctx.beginPath(); ctx.moveTo(k, by - bh + 0.6); ctx.lineTo(k + 1.4, by - bh * 0.2); ctx.stroke(); } }
@@ -10416,6 +11221,14 @@ body.kid .joinBox { display: none !important; }
       for (const ex of [-2.6, 2]) { ctx.beginPath(); ctx.moveTo(hx + ex, hy - hr * 0.75); ctx.quadraticCurveTo(hx + ex - 4, hy - hr - 5, hx + ex - 6, hy - hr); ctx.stroke(); }
       ctx.strokeStyle = "#cbbd99"; ctx.lineWidth = 1.8;
       for (const ex of [-2.6, 2]) { ctx.beginPath(); ctx.moveTo(hx + ex, hy - hr * 0.75); ctx.quadraticCurveTo(hx + ex - 4, hy - hr - 5, hx + ex - 6, hy - hr); ctx.stroke(); }
+    }
+    if (B.horns === "buffalo") {
+      for (const sd of [-1, 1]) {
+        ctx.strokeStyle = BOL; ctx.lineWidth = 3.6;
+        ctx.beginPath(); ctx.moveTo(hx + sd * 3, hy - hr * 0.6); ctx.quadraticCurveTo(hx + sd * 12, hy - hr * 0.9, hx + sd * 9, hy - hr - 6); ctx.stroke();
+        ctx.strokeStyle = "#e6dcc4"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(hx + sd * 3, hy - hr * 0.6); ctx.quadraticCurveTo(hx + sd * 12, hy - hr * 0.9, hx + sd * 9, hy - hr - 6); ctx.stroke();
+      }
     }
     if (B.stripes) { ctx.strokeStyle = dark; ctx.lineWidth = 1.2; for (const k of [-2, 0.5, 3]) { ctx.beginPath(); ctx.moveTo(hx + k, hy - hr * 0.92); ctx.lineTo(hx + k * 0.8, hy - hr * 0.55); ctx.stroke(); } }
     if (o.crown) {
@@ -10977,6 +11790,86 @@ body.kid .joinBox { display: none !important; }
     ctx.restore();
   }
   const I18N_EN = {"ô":"tile","Dụ":"Lure","Gỗ":"Wood","Mũ":"Hat","Né":"Dodge","gỗ":"wood","vì":"because","Ăn":"Eat","Đá":"Stone","đá":"stone","Búi":"Bun","Bạn":"You","Bật":"On","Chờ":"Wait","Cấp":"Level","Dài":"Long","Gấu":"Bear","Gọn":"Neat","Gửi":"Send","Huỷ":"Cancel","Hồi":"Heal","Khó":"Hard","Làm":"Do","Máu":"HP","Mức":"Level","Ngủ":"Sleep","Quả":"Fruit","Rìu":"Axe","Sợi":"Fiber","Thỏ":"Rabbit","Tên":"Name","Túi":"Bag","Tắt":"Off","Vừa":"Medium","bão":"storm","bếp":"kitchen","cấp":"level","lần":"times","món":"dishes","năm":"five","quả":"melons","sợi":"fiber","Đói":"Hungry","Đặt":"Place","Đổi":"Swap","đói":"hungry","(hồi":"(heals","Cuốc":"Pickaxe","Dáng":"Build","Dựng":"Build","Giáo":"Spear","Gạch":"Brick","Hợp:":"Fits:","Khát":"Thirsty","Khôi":"Khoi","Kính":"Glasses","Lỗi:":"Error:","Mẹo:":"Tip:","Ngày":"Day","Ngắn":"Short","Nhận":"Get","Nhặt":"Pick up","Nước":"Water","Thấp":"Short","Thịt":"Meat","Tròn":"Round","Trùm":"Boss","Trạm":"Station","Tuấn":"Tuan","Tuần":"Week","Túi:":"Bag:","Xoăn":"Curly","bước":"steps","giây":"seconds","gãy!":"broke!","gạch":"bricks","gỗ ·":"wood ·","khát":"thirsty","ngày":"days","phút":"min","thịt":"meat","và 💧":"and 💧","Ăn ·":"Eat ·","Đóng":"Close","Đồng":"Dong","điểm":"points","đá ·":"stone ·","🌿 Có":"🌿 Has","(bạn)":"(you)",", còn":", left","Ba lô":"Backpack","Chuỗi":"Streak","Cất 1":"Store 1","Khách":"Guest","Không":"No","Lấy 1":"Take 1","Mò cá":"Fish by hand","Ngủ ·":"Sleep ·","Phòng":"Room","Tự do":"Free","giây)":"sec)","giây.":"sec.","gạch.":"bricks.","gỗ, +":"wood, +","máu).":"HP).","người":"people","quả ·":"melons ·","sạch,":"clean,","sống)":"raw)","viên.":"pieces.","· cấp":"· level","Ăn ít":"Eat less","điểm.":"points.","⛈ Bão":"⛈ Storm","⬆ Lấy":"⬆ Take","⬇ Cất":"⬇ Store","🌇 Còn":"🌇 Left","🌧 Mưa":"🌧 Rain","🍲 Bếp":"🍲 Kitchen","🪓 Rìu":"🪓 Axe","+1 Sợi":"+1 Fiber","Bạn có":"You have","Bỏ 1 ô":"Drop 1 slot","Bỏ qua":"Skip","Chuông":"Bell","Cất đồ":"Store items","Dê Núi":"Mountain Goat","Hạ gấu":"Beat the bear","Hạng S":"Rank S","La bàn":"Compass","Màu da":"Skin color","Màu áo":"Shirt color","Mũ len":"Wool hat","Mở đầu":"Prologue","Nâng ·":"Upgrade ·","Nón lá":"Leaf hat","Sơ cứu":"First aid","Thường":"Normal","Thợ đá":"Stonemason","Tiếp ▶":"Next ▶","Trống.":"Empty.","Túi da":"Hide bag","Túi đồ":"Bag","Tự tạo":"Custom","lều da":"hide tent","ngày ·":"days ·","ngày ở":"days in","người!":"people!","nhà gỗ":"wooden house","· Ngày":"· Day","Đã cất":"Stored","Đã gửi":"Sent","Đã xây":"Built","đã tới":"has reached","🍖 thịt":"🍖 meat","🔱 Giáo":"🔱 Spear",": trống":": empty","Băng bó":"Bandage","Băng đô":"Headband","Bản đồ:":"Map:","Bầy sói":"Wolf pack","Bắt đầu":"Start","Bền sức":"Endurance","Bữa dưa":"Melon meal","Chưa có":"None yet","Chế tạo":"Craft","Cá sống":"Raw fish","Cơ chế:":"How it works:","Cấp 2 ·":"Level 2 ·","Cất hết":"Store all","Cần câu":"Fishing rod","GIỮ LỬA":"KEEP THE FIRE","Giữ Lửa":"Keep the Fire","Hai bím":"Two braids","Ham học":"Studious","Hôm nay":"Today","Hạ sói!":"Wolf down!","Hậu cần":"Logistics","Khăn đỏ":"Red scarf","Kỹ năng":"Skill","Lên cấp":"Level up","Lấy hết":"Take all","Màu tóc":"Hair color","Mùa bão":"Storm season","Mùa đói":"Hunger season","No bụng":"Full belly","Nón hoa":"Flower hat","Thả dưa":"Drop melon","Thể lực":"Stamina","Thợ săn":"Hunter","Thợ xây":"Builder","Tự động":"Auto","con thú":"animals","giá rét":"freezing cold","hôm nay":"today","lên cấp":"level up","nước lũ":"flood water","· Bình:":"· Bottle:","· thắng":"· won","· đã dụ":"· lured","· ⚔ đêm":"· ⚔ night","· 🏮 Đền":"· 🏮 Shrine","Ác mộng":"Nightmare","Ăn/uống":"Eat/drink","Đo GNSS":"GNSS survey","Đã hiểu":"Got it","Đã xong":"Done","Đã đánh":"Marked","Đã đổi:":"Swapped:","Đèn pha":"Headlight","Đốm lửa":"Ember","Đồ hoạ:":"Graphics:","để cất.":"to store.","Ấm quá!":"So warm!","⛏️ Cuốc":"⛏️ Pickaxe","👤 Riêng":"👤 Solo","🔥 Chuỗi":"🔥 Streak","(3 lần).":"(3 times).","+1 🧵 Sợi":"+1 🧵 Fiber","Bình tre":"Bamboo bottle","Bạn chơi":"Player","Bị động:":"Passive:","Chó Vàng":"Yellow Dog","Chăm chỉ":"Hardworking","Chơi lại":"Play again","Chủ động":"Active","Chữa trị":"Treat","Càn quét":"Sweep","Dưới đất":"On the ground","Huy hiệu":"Badges","Khéo tay":"Handy","Kiểu tóc":"Hairstyle","Kính râm":"Sunglasses","Làm quen":"Getting started","Làm việc":"Work","Lá thuốc":"Herb leaves","Lưu game":"Save game","Màu quần":"Pants color","Mèo Mướp":"Tabby Cat","Mật khẩu":"Password","Ngày 1/4":"Day 1/4","Nhà gạch":"Brick house","Nhận quà":"Claim gift","Né tránh":"Dodge","Nơi trú:":"Shelter:","Nắng gắt":"Scorching sun","Phụ kiện":"Accessory","Sương mù":"Fog","Sống sót":"Survived","Sự kiện:":"Event:","Tay khỏe":"Strong arms","Thác Mây":"Cloud Falls","Thịt khô":"Dried meat","Thời xưa":"Old times","Tiếp sức":"Boost","Tiều phu":"Woodcutter","Trụ vững":"Stand firm","Tuần này":"This week","Tải game":"Load game","Vai trò:":"Role:","Vèo vèo!":"Whoosh!","Vòng hoa":"Flower crown","Vùng sau":"Next region","kho thóc":"granary","không có":"none","kiệt sức":"exhausted","lửa trại":"campfire","nhiệm vụ":"missions","nhà gạch":"brick house","nắng gắt":"scorching sun","rương gỗ":"wooden chest","tuần này":"this week","tường gỗ":"wooden wall","tấn công":"attack","Áo da ấm":"Warm leather coat","Âm thanh":"Sound","Đau quá…":"Ouch…","Đồng đội":"Teammates","đang nói":"is talking","⛺ Lều da":"⛺ Hide tent","✨ Tự tạo":"✨ Custom","✨ Đã lưu":"✨ Saved","🎒 Túi da":"🎒 Hide bag","🎒 Túi đồ":"🎒 Bag","🎨 Đồ hoạ":"🎨 Graphics","🏠 Nhà gỗ":"🏠 Wooden house","📋 Dán mã":"📋 Paste code","🗺 Bản đồ":"🗺 Map","🙏 Cảm ơn":"🙏 Thanks","🪨 Cần đá":"🪨 Need stone","🪵 Cần gỗ":"🪵 Need wood","Ban đêm 🌙":"Night 🌙","Bạn đã có":"You already have","Chưa xong":"Not done","Chủ phòng":"Host","Chủ động:":"Active:","Cứu người":"Rescue","Di chuyển":"Move","Hành động":"Actions","Kiệt sức!":"Exhausted!","Lông chim":"Bird feather","Lưu / tải":"Save / load","Mã phòng:":"Room code:","Mũ bảo hộ":"Hard hat","Nhân vật:":"Character:","Nó để lại":"It left behind","Nước sạch":"Clean water","Nước sống":"Raw water","Phòng chờ":"Lobby","Rìu Đá Mẹ":"Mother Stone Axe","Săn rương":"Chest hunt","THUA CUỘC":"GAME OVER","Thịt sống":"Raw meat","Trinh sát":"Scout","Trồng dưa":"Plant melons","Xin chào,":"Hello,","Xếp loại:":"Rating:","theo bạn!":"follows you!","· bạn đạt":"· you reached","· đang có":"· now has","Đi tiếp ➜":"Go on ➜","Điểm yếu:":"Weakness:","Đuôi ngựa":"Ponytail","Đã dán mã":"Code pasted","Đăng nhập":"Sign in","Đăng xuất":"Sign out","Đập 10 đá":"Break 10 stones","để cất đồ":"to store items","🌧 Mùa mưa":"🌧 Rainy season","🌸 Mùa khô":"🌸 Dry season","🎣 Cần câu":"🎣 Fishing rod","🎨 Đồ hoạ:":"🎨 Graphics:","👏 Đã khen":"👏 Praised","🪤 Bẫy gai":"🪤 Spike trap","(đang nhẹ)":"(light mode)","(đang đẹp)":"(pretty mode)",". Chủ động":". Active","Ban ngày ☀":"Daytime ☀","Chân nhanh":"Quick feet","Chặt 20 gỗ":"Chop 20 wood","Chờ bạn bè":"Waiting for friends","Cấp độ 2 ·":"Level 2 ·","Hái 10 quả":"Pick 10 berries","Khỏe người":"Tough body","Ngày yên ả":"A calm day","Người chơi":"Player","Ngủ ở đâu?":"Where to sleep?","Nhắn ngắn…":"Short message…","Né tránh ·":"Dodge ·","Rìu & cung":"Axe & bow","Rừng Đa Cổ":"Ancient Banyan Forest","Sói Cát Đỏ":"Red Sand Wolf","Sói Lũ Đen":"Black Flood Wolf","Thân nhiệt":"Body heat","Thịt nướng":"Grilled meat","Trò chuyện":"Chat","Vùng trước":"Previous region","Vương miện":"Crown","Xây nhà gỗ":"Build a wooden house","ngoài trời":"outdoors","người chấm":"ratings","vào rương.":"into the chest.","vùng, vượt":"regions, beat","· Bị động:":"· Passive:","· Cấp độ 2":"· Level 2","· hỏng sau":"· breaks after","Ít máu hồi":"Heals less HP","Đang mang:":"Carrying:","Đã chế tạo":"Crafted","Đảo Dưa Đỏ":"Red Melon Island","đã có rồi.":"you already have it.","⏸ Tạm dừng":"⏸ Pause","⚠ Đêm nay:":"⚠ Tonight:","❄️ Mùa rét":"❄️ Cold season","⭐ mục tiêu":"⭐ goal","🌾 Kho thóc":"🌾 Granary","🍖 Cần thịt":"🍖 Need meat","🍖 Đã nướng":"🍖 Grilled","🏯 Nhà gạch":"🏯 Brick house","🐺 Sói kìa!":"🐺 Wolf there!","🐾 Thú cưng":"🐾 Pets","👋 Lại đây!":"👋 Come here!","💧 Đun nước":"💧 Boil water","🔥 Lửa trại":"🔥 Campfire","🔥 Trang bị":"🔥 Gear","🔥 lửa trại":"🔥 campfire","🥓 Hun khói":"🥓 Smoke meat","🧥 Áo da ấm":"🧥 Warm leather coat","🧰 Rương gỗ":"🧰 Wooden chest","🧱 Tường gỗ":"🧱 Wooden wall","🧴 Bình tre":"🧴 Bamboo bottle","3 gỗ → 2 đá":"3 wood → 2 stone","Bạn đang có":"You have","Bộ lọc nước":"Water filter","Chúa Bầy Hú":"Howling Pack King","Chạm để tạo":"Tap to create","Chế tạo (C)":"Craft (C)","Chế tạo Rìu":"Craft an Axe","Dựng lều da":"Build a hide tent","Hang pha lê":"Crystal Cave","Hòm tiếp tế":"Supply crate","Hải đăng cũ":"Old Lighthouse","Khắc nghiệt":"Harsh","Mắt thợ săn":"Hunter's eye","Người tử tế":"Kind soul","Qua Ác mộng":"Beat Nightmare","Qua đêm đầu":"Survive the first night","Sói Đêm Bão":"Storm Night Wolf","Thương nhân":"Merchant","Thả tim cho":"Send a heart to","Xác tàu đắm":"Shipwreck","bị tấn công":"was attacked","con thú · +":"animals · +","Đi nhanh 7%":"Move 7% faster","Đá đã vỡ! +":"Stone broke! +","Đã mở phòng":"Room opened","Đã săn được":"Hunted","Đã tải slot":"Loaded slot","▶ Chơi tiếp":"▶ Continue","⚡ trực tiếp":"⚡ live","✂️ khéo tay":"✂️ handy","🆘 Giúp với!":"🆘 Help me!","🎒 Túi đầy (":"🎒 Bag full (","🎯 Thử thách":"🎯 Challenge","🏠 Tạo phòng":"🏠 Create room","💤 Ngủ trong":"💤 Sleep in","💤 Ngủ ở đây":"💤 Sleep here","💤 Đang ngủ…":"💤 Sleeping…","🔑 Vào phòng":"🔑 Join room","🔓 Đã mở mức":"🔓 Unlocked level","🚪 Rời phòng":"🚪 Leave room","🧱 Nung gạch":"🧱 Fire bricks","+8 gỗ, +5 đá":"+8 wood, +5 stone","2 gỗ → 3 sợi":"2 wood → 3 fiber","Bạn không có":"You don't have","CHIẾN THẮNG!":"VICTORY!","Chó cắn sói!":"Dog bites wolf!","Chúa Gió Cát":"Sand Wind Lord","Chúa Nước Dữ":"Raging Water Lord","Chúa Đêm Bão":"Storm Night Lord","Chế tạo Giáo":"Craft a Spear","Cá sổng mất…":"The fish got away…","Cây đã đổ! +":"Tree down! +","Hòm tiếp tế:":"Supply crate:","Hạ 3 con gấu":"Beat 3 bears","Kiến trúc sư":"Architect","Lửa lên rồi!":"The fire is up!","Lửa đẹp ghê!":"What a lovely fire!","Mũ lưỡi trai":"Baseball cap","Rương bí ẩn!":"Mystery chest!","Rừng đầy thú":"Forest full of animals","Sói Bão Biển":"Sea Storm Wolf","Sự kiện ngày":"Daily event","Tháp canh đá":"Stone Watchtower","Tốc độ (+5%)":"Speed (+5%)","Vượt mức Khó":"Beat Hard","Xây nhà gạch":"Build a brick house","gấu tấn công":"bear attack","ngày) · hạng":"days) · rank","sói tấn công":"wolf attack","Áo Tơi Lá Cọ":"Palm Leaf Raincoat","Đánh thú yếu":"Weak at fighting","Đã nung được":"Fired","Đã thu thập:":"Collected:","Đã vào phòng":"Joined room","Đói chậm 12%":"Hunger 12% slower","▶ Chơi riêng":"▶ Play solo","⬆ Lấy tất cả":"⬆ Take all","⬇ Cất tất cả":"⬇ Store all","🌤 Trời quang":"🌤 Clear sky","🎒 Túi đồ (B)":"🎒 Bag (B)","🎲 Ngẫu nhiên":"🎲 Random","💬 Trò chuyện":"💬 Chat","📦 Bọc đồ rơi":"📦 Dropped bundle","🔥 Than Hồng:":"🔥 Ember Coals:","🧸 Chế độ bé:":"🧸 Kid mode:","(cần huy hiệu":"(needs badge","+1 💧 nước mưa":"+1 💧 rainwater","1 🔥 Than Hồng":"1 🔥 Ember Coal","2 thịt → 2 da":"2 meat → 2 hide","3 đá → 2 gạch":"3 stone → 2 bricks","Bãi Cát Trắng":"White Sand Beach","Bóng Hang Sâu":"Deep Cave Shadow","Băng bó xong!":"Bandaged!","Bạn chưa đói.":"You're not hungry.","Chòi quan sát":"Lookout Hut","Chúa Bão Biển":"Sea Storm Lord","Chúa Bóng Tối":"Shadow Lord","Chúa Rừng Già":"Old Forest Lord","Chưa tìm thấy":"Not found yet","Chạy nước rút":"Sprint","Chặt cây chậm":"Slow chopping","Chọn nhân vật":"Choose a character","Dưa ngọt quá!":"So sweet, this melon!","Dựng lửa trại":"Build a campfire","Huy hiệu mới:":"New badge:","Hạ quái rừng!":"Forest monster down!","Không hồi máu":"No healing","Mình đói rồi.":"I'm hungry.","Nhà thám hiểm":"Explorer","Quái Rừng Gai":"Thorn Forest Monster","Sói Sương Bạc":"Silver Mist Wolf","Sói làm nũng!":"The wolf is being cute!","Thắng một ván":"Win a game","Thử thách gia":"Family challenge","Trái tim vàng":"Heart of gold","Trời đã tạnh.":"The rain stopped.","Tạo tài khoản":"Create account","Tải thất bại:":"Load failed:","trùm của vùng":"boss of the region","· Trong rương":"· In the chest","Áo phản quang":"Reflective vest","Âm lượng nhạc":"Music volume","Đã có toạ độ!":"Got the coordinates!","Đã rời phòng.":"Left the room.","Đêm trăng máu":"Blood moon night","Đổ đầy bình +":"Bottle filled +","điểm nâng cấp":"upgrade points","⛑️ Tự hồi máu":"⛑️ Self heal","✔ Lưu và chọn":"✔ Save and pick","🎒 Túi đã đầy.":"🎒 Bag is full.","📍 Đã tìm thấy":"📍 Found","📦 Rương chung":"📦 Shared chest","🔥 Về lửa trại":"🔥 Back to the fire","🥓 Đã hun khói":"🥓 Smoked","🫙 Bộ lọc nước":"🫙 Water filter","+2 🔥 Than Hồng":"+2 🔥 Ember Coals","+3 thịt, +2 da":"+3 meat, +2 hide","Chúa Sương Giá":"Frost Lord","Chương truyện:":"Story chapter:","Chặt cây +1 gỗ":"Chop tree +1 wood","Chủ phòng chọn":"Host picks","Khát nhanh hơn":"Gets thirsty faster","Khát nước ghê!":"So thirsty!","Người nhóm lửa":"Fire starter","Nhiệm vụ xong:":"Mission done:","Núi Mây mùa lũ":"Cloud Mountain in flood season","Sói Lũ Đầu Đàn":"Flood Wolf Alpha","Săn được 3 con":"Hunted 3 animals","Sơ cứu hồi máu":"First aid heals HP","Trống đồng lớn":"Great Bronze Drum","hay ở bìa rừng":"often at the forest edge","huy hiệu · Cấp":"badges · Level","làm chủ phòng…":"is the host…","tin nhắn giọng":"voice message","· bảng lưu lúc":"· board saved at","· giờ Việt Nam":"· Vietnam time","Ít mất sức 22%":"Uses 22% less stamina","Đang tìm phòng":"Looking for room","Điểm nâng cấp:":"Upgrade points:","Đạt xếp loại S":"Reach rank S","đồng hành rồi.":"is your companion now.","▶ Bắt đầu trận":"▶ Start match","✨ Rương bí ẩn:":"✨ Mystery chest:","🎁 Quà mỗi ngày":"🎁 Daily gift","🎙 Bạn đang nói":"🎙 You are talking","🔥 Nâng cấp lửa":"🔥 Upgrade fire","🧗 Đi nhanh 10%":"🧗 Move 10% faster","+8 Đói (sữa dê)":"+8 Food (goat milk)","Bão kéo đến dày":"Storms come often","Bạn đã hạ trùm!":"You beat the boss!","Cây đa ngàn năm":"Thousand-year Banyan","Kỹ năng còn hồi":"Skill still recharging","Làng Trống Đồng":"Bronze Drum Village","Mò cá, đi nhanh":"Hand-fishing, moves fast","Người kể chuyện":"Storyteller","Sói Bão Đầu Đàn":"Storm Wolf Alpha","Sói Cát Đầu Đàn":"Sand Wolf Alpha","Thắng cả 8 vùng":"Win all 8 regions","Thủ Lĩnh Bầy Hú":"Howling Pack Leader","Tải game đã lưu":"Load saved game","Tự chọn kỹ năng":"Pick your own skill","Tự hồi máu chậm":"Slow self-healing","· đang tắt nghe":"· listening off","Đã cứu 1 người!":"Saved 1 person!","Đã lưu vào slot":"Saved to slot","Đói bụng quá à.":"So hungry.","Đập tổng 200 đá":"Break 200 stones in total","Để tôi chặn nó!":"Let me block it!","Đốm lửa về làng":"Ember back to the village","Đồi Thông Sương":"Misty Pine Hills","⏸ Dừng cả phòng":"⏸ Pause the room","⛶ Toàn màn hình":"⛶ Fullscreen","🏆 Bảng xếp hạng":"🏆 Leaderboard","🐾 Thuần hoá thú":"🐾 Tame animals","🔇 Âm thanh: Tắt":"🔇 Sound: Off","🔊 Âm thanh: Bật":"🔊 Sound: On","+20% kinh nghiệm":"+20% experience","06:00 · Ban ngày":"06:00 · Daytime","Bạn chưa có điểm":"You have no points yet","Bạn đã thức dậy.":"You woke up.","Bầu Nước Ông Lái":"Old Sailor's Gourd","Bậc thầy kỹ năng":"Skill master","Bắt được cá rồi!":"Caught a fish!","Chơi chung 3 ván":"Play together 3 games","Chặt tổng 300 gỗ":"Chop 300 wood in total","Chỉ là vết xước!":"Just a scratch!","Hang Đá Khổng Lồ":"Giant Stone Cave","Hoàn thành 1 ván":"Finish 1 game","Hãy gõ mã vào ô.":"Type the code in the box.","Không có thêm đồ":"No more items","Lá thuốc hồi máu":"Herbs heal HP","Lửa trại lên cấp":"Campfire leveled up","Lửa ấm quá trời!":"The fire is so warm!","Máu tối đa (+10)":"Max HP (+10)","Mở 5 rương bí ẩn":"Open 5 mystery chests","Mở bằng huy hiệu":"Unlock with a badge","Nhiều thú để săn":"Lots of animals to hunt","Nhân vật của bạn":"Your character","Năm thanh chỉ số":"Five stat bars","Nồi Lửa Đất Nung":"Clay Fire Pot","Phố Biển sau bão":"Seaside Town after the storm","Sáo Trúc Gọi Bầy":"Bamboo Pack Flute","Sói ra nhiều hơn":"More wolves appear","Trận bắt đầu với":"Match starts with","Tên (3–16 ký tự)":"Name (3–16 characters)","Tôi ổn, đi tiếp!":"I'm fine, let's go!","Tạm dừng và menu":"Pause and menu","Xây một nhà gạch":"Build a brick house","· Cấp 1 (4 ngày)":"· Level 1 (4 days)","Ái chà, đau ghê!":"Ouch, that hurts!","ô (mỗi ô 20 món)":"slots (20 items each)","Đo GNSS, cắm mốc":"GNSS survey, place markers","Đã chép mã phòng":"Room code copied","Đã hạ quái rừng!":"Forest monster defeated!","Để mình làm cho!":"Let me do it!","⏺ Đang ghi · còn":"⏺ Recording · left","⭐ Chấm điểm game":"⭐ Rate the game","⭐ Cấp & nhiệm vụ":"⭐ Level & missions","🌇 Trời sắp tối ·":"🌇 Getting dark ·","🍖 Nướng thịt, cá":"🍖 Grill meat, fish","👑 Trao chủ phòng":"👑 Hand over host","🧸 Chế độ bé: Tắt":"🧸 Kid mode: Off",", hồi 12 thể lực.":", restores 12 stamina.","Bạn đã nghỉ xong.":"You're rested.","Chinh phục 4 vùng":"Conquer 4 regions","Chinh phục 8 vùng":"Conquer 8 regions","Chạm để tiếp tục.":"Tap to continue.","Có sông là có cá!":"A river means fish!","Cấp độ & nhiệm vụ":"Level & missions","Cấp độ 1 · 4 ngày":"Level 1 · 4 days","Cắn sói ở gần bạn":"Bites wolves near you","Cứu hộ, mang nặng":"Rescue, carries a lot","Khéo tay hay làm!":"Handy and hardworking!","Leo dây, đi nhanh":"Rope climber, moves fast","Lưu game vào slot":"Save game to slot","Mưa to! Trú thôi!":"Heavy rain! Take cover!","Nâng cấp nhân vật":"Upgrade character","Nơi ở, kho và lửa":"Home, storage and fire","Nước trong bình (":"Water in bottle (","Quái Rừng Đầu Đàn":"Forest Monster Alpha","Sói Sương Đầu Đàn":"Mist Wolf Alpha","hay ở gần bụi cây":"often near bushes","tiếp sức cho bạn.":"boosts you.","· Cấp 2 (7 ngày)":"· Level 2 (7 days)","Âm lượng hiệu ứng":"Effects volume","Đang tạo phòng...":"Creating room...","Đã tạo tài khoản.":"Account created.","Đêm 3, 5 và 7,":"Nights 3, 5 and 7,","Đói nhanh, ít thú":"Gets hungry fast, few animals","Để mình băng lại.":"Let me bandage it.","Đốm lửa không tắt":"The ember never dies","Đốm lửa vượt biển":"Ember across the sea","đã vào lại phòng.":"rejoined the room.","↻ Chơi lại từ đầu":"↻ Restart from the beginning","✨ Tự tạo nhân vật":"✨ Create a character","🌿 Tự hồi máu chậm":"🌿 Slow self-healing","🎁 Quà ngày đầu: +":"🎁 First-day gift: +","🎨 Đồ hoạ: Tự động":"🎨 Graphics: Auto","🏠 Về màn hình đầu":"🏠 Back to start screen","🏠 lều, nhà, rương":"🏠 tent, house, chest","🪓 Chặt và đánh +1":"🪓 Chop and hit +1",". Bấm 🔑 Vào phòng.":". Tap 🔑 Join room.","Bóng Hang Khổng Lồ":"Giant Cave Shadow","Băng bó, học nhanh":"Bandages, learns fast","Bạn đã sống sót đủ":"You survived all","Chế tạo & xây dựng":"Craft & build","Cảm ơn bạn! Đã gửi":"Thank you! Sent","Giáo Đồng Mũi Sóng":"Wave-tip Bronze Spear","Hành trình 7 ngày":"7-day journey","Hạ tổng 40 con thú":"Beat 40 animals in total","Hồi 40 máu, +4 quả":"Heal 40 HP, +4 berries","Mỗi thứ để làm gì?":"What is each thing for?","Sáng rồi. Đi tiếp.":"Morning. Let's move on.","Tìm trạm canh rừng":"Find the forest ranger station","Uống ngụm nước đã.":"Let me take a sip of water first.","giờ là chủ phòng 👑":"is now the host 👑","hay ở bãi cỏ trống":"often on open grass","ô)! Rơi xuống đất:":"slots)! Dropped on the ground:","Đuổi theo mình nè!":"Chase me!","Đã hạ một con sói.":"Took down a wolf.","Đạt hạng B trở lên":"Reach rank B or higher","Đốm lửa qua sa mạc":"Ember across the desert","Ối, lệch một chút…":"Oops, a little off…","✅ Đang đi theo bạn":"✅ Following you","👑 Bạn là chủ phòng":"👑 You are the host","💪 Chặt +1, thêm gỗ":"💪 Chop +1, more wood","📤 Gửi link mời bạn":"📤 Send invite link","Cần nạp năng lượng.":"Need to recharge.","Giảm đói khát (+5%)":"Less hunger and thirst (+5%)","Hiện đại · Học sinh":"Modern · Student","Hành trình sinh tồn":"A survival journey","Hạ được một con gấu":"Took down a bear","Khéo tay, thuần thú":"Handy, tames animals","Không có thêm gỗ đá":"No more wood or stone","Mã phòng 4 đến 5 số":"Room code is 4 to 5 digits","Mắt ta không trượt!":"My eyes never miss!","Pin đèn yếu đi, còn":"Lamp battery is low, left","Thủ Lĩnh Bầy Hú Già":"Old Howling Pack Leader","Về màn hình bắt đầu":"Back to start screen","giây, chỉ mình bạn)":"sec, just you)","vừa chữa cho bạn (+":"just healed you (+","· rương bí ẩn đã mở":"· mystery chest opened","Đang đổi chủ phòng…":"Changing host…","Đây là cây ăn được.":"This plant is edible.","Đã nâng cấp tối đa.":"Fully upgraded.","Đốm lửa trong sương":"Ember in the mist","Đừng sợ, lửa ở đây!":"Don't be scared, the fire is here!","ở thử thách hôm nay":"in today's challenge","⭐ Cấp độ & nhiệm vụ":"⭐ Level & missions","🎯 Sống sót đến ngày":"🎯 Survive until day","📖 Mở đầu câu chuyện":"📖 Story prologue","🛡️ Tạm nghỉ an toàn":"🛡️ Safe break","🧭 Sống sót thế nào?":"🧭 How to survive?",") hợp vùng này nhất.":") fits this region best.","Chim khổng lồ cướp 1":"A giant bird stole 1","Chưa có bản tự động.":"No autosave yet.","Chế tạo & xây dựng ·":"Craft & build ·","Cần 1 thịt để ném dụ":"Need 1 meat to throw as bait","Cứu được một người (":"Rescued one person (","Không tìm thấy phòng":"Room not found","Sói Bão Biển Đầu Đàn":"Sea Storm Wolf Alpha","Sơ cứu xong, ổn rồi.":"First aid done, all good.","Vào chơi 3 ngày liền":"Play 3 days in a row","dữ liệu không hợp lệ":"invalid data","Đêm nay sao đẹp ghê.":"The stars are so pretty tonight.","Đốm lửa trên đỉnh lũ":"Ember on the flood peak","🎯 Thử thách hôm nay:":"🎯 Today's challenge:","🐾 thú thuần hoá được":"🐾 animals tamed","📖 Hướng dẫn sinh tồn":"📖 Survival guide","🔒 Cấp độ 2 · 7 ngày":"🔒 Level 2 · 7 days","🧭 Hướng dẫn sinh tồn":"🧭 Survival guide","Bão tới! Tìm chỗ trú!":"Storm coming! Find shelter!","Bếp lửa ấm như ở nhà.":"The fire is as warm as home.","Chơi 3 thử thách ngày":"Play 3 daily challenges","Chạy nhanh, hái nhanh":"Runs fast, picks fast","Lại đây! Ta không sợ!":"Come here! I'm not afraid!","Lấy nước có thể ra cá":"Getting water may bring fish","Lực chặt (+1 gỗ/nhát)":"Chop power (+1 wood/hit)","Mình sẽ giữ gìn nó. (":"I'll take good care of it. (","Mặt trời và mặt trăng":"Sun and moon","Một con sói? Dễ thôi.":"A wolf? Easy.","Mở khoá phụ kiện mới:":"New accessory unlocked:","Nhiệt độ ổn định rồi.":"Body heat is steady now.","Sống qua đêm đầu tiên":"Survive the first night","Trong rương không còn":"Nothing left in the chest","Tương tác / săn thú ·":"Interact / hunt ·","Ui da, trầy chân rồi.":"Ouch, scraped my leg.","ngày: +1 🔥 Than Hồng.":"days: +1 🔥 Ember Coal.","· chuỗi ngày dài nhất":"· longest streak","Điểm cao nhất của bạn":"Your best score","Ối, sói! Chạy về lửa!":"Oh no, a wolf! Run to the fire!","▶ Cả phòng chơi tiếp.":"▶ The whole room plays on.","⤢ Thoát toàn màn hình":"⤢ Exit fullscreen","🌊 Lũ dâng · ⛈ mưa bão":"🌊 Flood rising · ⛈ storms","🌙 Sắp tối, về nhà nhé":"🌙 Getting dark, head home","🛡️ Tạm nghỉ an toàn (":"🛡️ Safe break (","+1 Thịt (mèo tìm được)":"+1 Meat (found by cat)","Bạn giờ là chủ phòng 👑":"You are now the host 👑","Bạn được mời vào phòng":"You're invited to a room","Bật tắt nghe giọng nói":"Turn voice listening on/off","Chặt cây +1 gỗ mỗi cấp":"Chop +1 wood per level","Các vùng đã chinh phục":"Regions conquered","Có than là có hy vọng.":"Coals mean hope.","Cần nước, môi khô quá.":"Need water, lips are dry.","Cần đứng gần lửa trại.":"Must stand near a campfire.","Cần: 🍖🍖🍖 (ném 3 lần) ·":"Needs: 🍖🍖🍖 (throw 3 times) ·","Hiện đại · Lính cứu hộ":"Modern · Rescuer","Hiện đại · Sinh viên y":"Modern · Medical student","Mưa rồi, vào lều thôi.":"It's raining, into the tent.","Nhân vật hợp vùng này:":"Characters that fit this region:","Nhóm lửa trại đầu tiên":"Light your first campfire","Sai tên hoặc mật khẩu.":"Wrong name or password.","Sói kìa! Đứng gần lửa!":"Wolf! Stay near the fire!","Thiếu nguyên liệu: cần":"Missing materials: need","Tên trên bảng xếp hạng":"Name on the leaderboard","Vượt một vùng Cấp độ 2":"Beat a Level 2 region","Xây tổng 25 công trình":"Build 25 structures in total","· ✅ đã thắng, mở Cấp 2":"· ✅ won, Level 2 unlocked","Đang kết nối tới phòng":"Connecting to room","Đau quá… để ta đắp lá.":"Ouch… let me put a leaf on it.","Đốm lửa trong lòng đất":"Ember deep underground","⏱ Tiếp tục bản tự động":"⏱ Continue autosave","▶ Thôi nghỉ, chơi tiếp":"▶ Done resting, play on","⚡ Đã đọc trực tiếp lúc":"⚡ Read live at","🌊 Phố ngập · cứu người":"🌊 Flooded town · rescue people","🐾 Thú cưng & thuần hoá":"🐾 Pets & taming","🔑 Vào phòng của bạn bè":"🔑 Join a friend's room","🔥 Trang bị huyền thoại":"🔥 Legendary gear","Bão. Tìm chỗ khuất gió.":"Storm. Find a place out of the wind.","Bạn đã gục ngã vào ngày":"You fell on day","Cho mình ngụm nước nha.":"Give me a sip of water, please.","Cấp độ 1 · 4 ngày · ⏱ ~":"Level 1 · 4 days · ⏱ ~","Hiện đại · Kỹ sư đo đạc":"Modern · Survey engineer","Khen đồng đội tốt nhất:":"Praise the best teammate:","Kỹ năng bị động yếu hơn":"Weaker passive skill","Lửa cháy, sói tránh xa.":"Fire burning, wolves stay away.","Lửa giúp đun nước sạch.":"Fire helps boil clean water.","Ra sông uống nước thôi.":"Let's go drink at the river.","Săn thỏ, nai lấy 🍖 thịt":"Hunt rabbits and deer for 🍖 meat","Thả tim hoặc khen 5 lần":"Send hearts or praise 5 times","Thắng một ván ở mức Khó":"Win a game on Hard","Tên hiển thị (tùy chọn)":"Display name (optional)","Túi đầy hoặc kho trống.":"Bag full or storage empty.","ngày liền! Quà hôm nay:":"days in a row! Today's gift:","Đói chậm hơn 8% mỗi cấp":"Hunger 8% slower per level","Đói rồi, ăn chút gì đã.":"Hungry, let me eat something.","Ước gì có con cá nướng.":"I wish I had a grilled fish.","▶ Bạn đã quay lại chơi.":"▶ You're back in the game.","☰ Menu (phòng vẫn chạy)":"☰ Menu (room keeps running)","🏅 Huy hiệu & bộ sưu tập":"🏅 Badges & collection",". Chờ chủ phòng bắt đầu.":". Waiting for the host to start.","Chào buổi sáng, rừng ơi!":"Good morning, forest!","Chủ phòng đã đóng phòng.":"The host closed the room.","Cấp độ 2 · 7 ngày · ⏱ ~":"Level 2 · 7 days · ⏱ ~","Kỹ năng bị động (chọn 1)":"Passive skill (pick 1)","Mã phòng gồm 4–5 chữ số.":"Room codes have 4–5 digits.","Phải ăn mới có sức đánh.":"Must eat to have strength to fight.","Sáng rồi, đi mò cá thôi!":"Morning, let's go fishing!","Sống sót qua một cơn bão":"Survive a storm","Tối rồi, cá cũng đi ngủ.":"It's dark, the fish are asleep too.","bản đồ đã lưu không khớp":"saved map does not match","Đánh mạnh thêm 1 mỗi cấp":"Hit 1 harder per level","Đói nhanh khi đánh nhiều":"Gets hungry fast when fighting a lot","Đốm lửa giữa rừng thiêng":"Ember in the sacred forest","▶ Cho cả phòng chơi tiếp":"▶ Let the whole room play on","🧳 Thương nhân lang thang":"🧳 Wandering merchant","(chủ phòng) đã rời phòng.":"(host) left the room.",", hoặc chủ phòng đã đóng.":", or the host closed it.",", uống nước thác mát lạnh":", drank cool waterfall water","6 gỗ · cất 16 ô đồ ở trại":"6 wood · store 16 slots at camp","Bật đèn! Lũ thú tránh ra!":"Lights on! Animals, back off!","Hiện đại · Hướng dẫn viên":"Modern · Tour guide","Khát chậm hơn 10% mỗi cấp":"Thirst 10% slower per level","Kỹ năng chủ động (chọn 1)":"Active skill (pick 1)","Lửa trại đã ở cấp tối đa.":"Campfire is at max level.","Mình sẽ làm đồ thật khéo!":"I'll make things really well!","Mốc này để đội tìm đường.":"This marker helps the team find the way.","Sói kìa, mình lùi về lửa.":"A wolf, I'll back off to the fire.","Thiếu nguyên liệu để đổi.":"Not enough materials to trade.","Tên này đã có người dùng.":"This name is already taken.","Tìm dấu 🐾 trên bản đồ nhỏ":"Look for 🐾 on the mini map","Ui da… phải cẩn thận hơn.":"Ouch… I need to be more careful.","sắp gãy (còn 8 lần dùng).":"is about to break (8 uses left).","Đang nghe… thả tay để gửi":"Listening… release to send","Đo đạc cả ngày, đói thật.":"Surveying all day, so hungry.","Đêm đến, thú dữ cũng đến.":"Night comes, and so do the beasts.","⏸ Chủ phòng đang tạm dừng":"⏸ The host paused the game","🎯 Thử thách hôm nay · ⏱ ~":"🎯 Today's challenge · ⏱ ~","! Chọn ở màn hình bắt đầu.":"! Pick it on the start screen.","/3 thú cưng · trong túi có":"/3 pets · in the bag",": +10 máu, +20 sức, +15 XP":": +10 HP, +20 stamina, +15 XP","Bão lớn! Vào chỗ trú ngay!":"Big storm! Get to shelter now!","Bão: tránh bị ướt và lạnh.":"Storm: avoid getting wet and cold.","Chạm vào số sao trước nhé.":"Tap the stars first.","Mất kết nối với chủ phòng.":"Lost connection to the host.","Mỗi 30 giây mang về 1 thịt":"Brings back 1 meat every 30 sec","Mỗi 45 giây cho sữa, +8 no":"Gives milk every 45 sec, +8 food","Một ngày yên ả trong rừng.":"A calm day in the forest.","Uống nước đã rồi làm tiếp.":"Let me drink first, then keep working.","là nhân vật do bạn tạo ra.":"is a character you created.","Áp suất giảm, bão tới rồi.":"Pressure is dropping, a storm is coming.","Ăn ngay: +30 no, +15 nước.":"Eat now: +30 food, +15 water.","Đang đưa bạn đến vùng mới…":"Taking you to a new region…","Đây là công trình của bạn:":"This is your structure:","Đêm xuống. Ở gần ánh sáng.":"Night falls. Stay near the light.","▶ Chủ phòng cho chơi tiếp.":"▶ The host lets you play on.","⚡ Đang đọc điểm trực tiếp…":"⚡ Reading live scores…","🐟 Lấy nước ra cá, đi nhanh":"🐟 Water brings fish, moves fast","🗺️ Thấy thú dữ trên bản đồ":"🗺️ See beasts on the map","🤢 Đồ ăn trong túi đã hỏng:":"🤢 Food in your bag went bad:","Bị thương nhẹ. Vẫn đi được.":"A small wound. I can still walk.","Bị thương ít hơn 8% mỗi cấp":"8% less damage per level","Cố lên, không ai bị bỏ lại!":"Hang in there, no one gets left behind!","Khát quá, ra mép nước thôi.":"So thirsty, off to the water.","Không tải được bản tự động:":"Couldn't load autosave:","Lửa đây, nướng cá được rồi!":"Here's fire, time to grill fish!","Mưa to quá, vào nơi trú đi.":"Heavy rain, go to shelter.","Mất mạng, đang kết nối lại…":"Connection lost, reconnecting…","Một tường gỗ đã bị sói phá!":"A wolf broke a wooden wall!","Ngày mới, thêm dữ liệu mới.":"New day, new data.","Nhiều người chơi (qua mạng)":"Multiplayer (online)","Phòng đã có chủ phòng khác:":"The room already has another host:","Rìu sắc, tay khỏe. Đi thôi!":"Sharp axe, strong arms. Let's go!","Thắng một ván ở mức Ác mộng":"Win a game on Nightmare","Điểm gốc đây rồi: lửa trại.":"Here's the base point: the campfire.","Đã tiếp tục từ bản tự động.":"Continued from autosave.","Đã trao quyền chủ phòng cho":"Handed host to","⚠ Bị tấn công lúc đang ngủ!":"⚠ Attacked while sleeping!","⭐ Bạn thấy Giữ Lửa thế nào?":"⭐ How do you like Keep the Fire?","20% được trả lại nguyên liệu":"20% chance to get materials back","Bảy ngày. Mình làm được.":"Seven days. I can do it.","Chưa có ai khác trong phòng.":"No one else is in the room yet.","Dùng kỹ năng nhân vật 30 lần":"Use character skills 30 times","Hãy lùi lại một chút để đặt.":"Step back a little to place it.","Không ai bị bỏ lại phía sau.":"No one gets left behind.","Sói! Chạy thật nhanh về lửa!":"Wolf! Run to the fire fast!","Thắng một ván để mở mức Khó.":"Win a game to unlock Hard.","Trời sáng. Ta vẫn đứng vững.":"Morning. I'm still standing.","giây, phím F hoặc nút tròn):":"sec, F key or round button):","· đã gửi lên 🏆 bảng xếp hạng":"· sent to 🏆 leaderboard","· đồ ăn cất ở đây không hỏng":"· food stored here doesn't spoil","Đêm rồi, giữ lửa cho ấm nhé.":"It's night, keep the fire going for warmth.","đã thuần hóa và đi theo bạn.":"is tamed and follows you.","Ưu tiên: nước, lửa, nơi trú.":"Priorities: water, fire, shelter.","⭐ Chưa có ai chấm điểm game.":"⭐ No one has rated the game yet.","🍉 Đói chậm 15%, hái thêm quả":"🍉 Hunger 15% slower, picks extra berries","🎁 Quà mỗi ngày đã vào túi: +":"🎁 Daily gift added to your bag: +","🔥 Nướng bên lửa rồi ăn: no +":"🔥 Grill by the fire, then eat: food +",", nên phòng chơi đã kết thúc.":", so the room's game has ended.","Chim khổng lồ sà xuống cướp 1":"A giant bird swooped down and stole 1","Chỉ còn hai đêm nữa. Giữ lửa!":"Only two nights left. Keep the fire!","Chủ phòng đã gục ngã vào ngày":"The host fell on day","Chủ phòng đã rời đi. Đang chờ":"The host left. Waiting for","Có sói. Đừng chạy ra chỗ tối.":"Wolves around. Don't run into the dark.","Có sói… mình lùi về lửa thôi.":"A wolf… I'll back off to the fire.","Có thú. Lùi chậm về phía lửa.":"Beasts around. Back slowly toward the fire.","Hiện đại · Sinh viên nông lâm":"Modern · Forestry student","Mã phòng (chia sẻ cho bạn bè)":"Room code (share with friends)","Mật khẩu cần ít nhất 4 ký tự.":"Password needs at least 4 characters.","Ném đủ 3 lần, thú đi theo bạn":"Throw 3 times and the animal follows you","Phải ăn để còn sức cứu người.":"Must eat to have strength to rescue people.","Sống thêm một ngày, giỏi lắm!":"Survived another day, well done!","Trời sáng, tiếp tục nhiệm vụ.":"Morning, back to the mission.","Tối thui… mình ở gần lửa nha.":"Pitch dark… I'll stay near the fire.","con hoang trên bản đồ (dấu 🐾)":"wild ones on the map (🐾 marks)","Đã ghi điểm phần bạn đã chơi:":"Score recorded for the part you played:","Đất nào cũng nuôi được người!":"Every land can feed people!","Đứng gần nước: bắt ngay 2 cá.":"Stand near water: catch 2 fish right away.","đã đánh hơi thấy lửa của bạn!":"has sniffed out your fire!",": mưa nhiều hơn, nhớ che chắn.":": more rain, remember to take cover.","Bình chưa có nước sống để đun.":"The bottle has no raw water to boil.","Bụng réo rồi, ăn chút dưa nào.":"My tummy is rumbling, time for some melon.","Hiếm! +1 🔥 Than Hồng và +30 XP":"Rare! +1 🔥 Ember Coal and +30 XP","Rơi ra khi hạ trùm ở Cấp độ 2.":"Dropped by bosses in Level 2.","Thiếu nước rồi, uống trước đã.":"Low on water, drink first.","Trời tối rồi, về bên lửa thôi.":"It's dark, back to the fire.","Trời tối, nhóm lửa to lên nhé.":"It's dark, build the fire up.","Đang nghe… chạm lần nữa để gửi":"Listening… tap again to send","Đã thả một quả dưa xuống biển.":"Dropped a melon into the sea.","Ổn rồi. Có lửa là có điểm tựa.":"All good. Fire means a place to stand.","❄️ Giá rét về đêm · 🌫 sương mù":"❄️ Freezing nights · 🌫 fog","🎙 Giữ để nói · hoặc chạm 1 lần":"🎙 Hold to talk · or tap once","🔋 Ít mất sức 30%, hái thêm quả":"🔋 Uses 30% less stamina, picks extra berries","🔦 Tối mịt · ít cây, ít thức ăn":"🔦 Pitch dark · few trees, little food",". Bạn chơi tiếp cùng mọi người.":". You keep playing with everyone.","Chạm hoặc di chuyển để thức dậy":"Tap or move to wake up","Cần ít nhất 2 người để bắt đầu.":"Need at least 2 players to start.","Cần đứng gần lửa trại hoặc bếp.":"Must stand near a campfire or kitchen.","Mất nước sẽ mệt nhanh. Uống đã.":"Dehydration tires you fast. Drink first.","Năng lượng thấp, nạp thêm thôi.":"Low energy, time to refuel.","Thiếu nước làm đầu óc chậm lại.":"Lack of water slows the mind.","Thu thập gỗ đá và dựng nơi trú.":"Gather wood and stone and build a shelter.","Trời sáng, sai số nhỏ, đi tiếp!":"Morning, small error, moving on!","Tối rồi. Đánh dấu đường về lửa.":"It's dark. Mark the way back to the fire.","Đăng nhập để nâng cấp nhân vật.":"Sign in to upgrade your character.","Đường huyết đang thấp, ăn ngay.":"Blood sugar is low, eat now.","Đủ người rồi: bấm Bắt đầu trận.":"Enough players: tap Start match.","☀️ Trời sáng rồi! Đi chơi thôi!":"☀️ It's morning! Let's go play!","🌧 Trời mưa: nước được thu thêm.":"🌧 Rain: extra water collected.","🐺 Đợt tấn công cuối · nhiều thú":"🐺 Final attack wave · many beasts",". Chia sẻ mã này, cần 2–4 người.":". Share this code, needs 2–4 players.","2 da + 3 sợi · túi từ 8 lên 12 ô":"2 hide + 3 fiber · bag from 8 to 12 slots",": hồi đủ thể lực, ấm và an toàn.":": full stamina, warm and safe.","Gió lớn thật, nhưng ta vững hơn.":"Strong wind, but we're stronger.","Mục tiêu của vùng đã hoàn thành!":"Region goal complete!","Nhiệm vụ (hoàn thành để nhận XP)":"Missions (complete for XP)","Phụ kiện (để bạn bè nhận ra bạn)":"Accessory (so friends recognize you)","Sáng rồi! Hôm nay chạy đua tiếp!":"Morning! Racing on today!","Sơ cứu: tự hồi 2 máu mỗi 8 giây.":"First aid: heal 2 HP every 8 sec.","Thắng một ván Khó để mở Ác mộng.":"Win a Hard game to unlock Nightmare.","Trùm đã gục ngã! +3 🔥 Than Hồng.":"Boss down! +3 🔥 Ember Coals.","phần. Thịt nướng để được 5 ngày.":"portions. Grilled meat keeps 5 days.","vừa cắm mốc đo đạc (xem bản đồ).":"just placed a survey marker (see map).","Đang nghe giọng nói. Chạm để tắt":"Listening for voice. Tap to turn off","Đền Lửa bừng sáng. Trên bệ đá là":"The Fire Shrine lights up. On the stone altar is","🐺 Thú dữ · 🦅 chim lớn · nhiều gỗ":"🐺 Beasts · 🦅 big birds · lots of wood","Bản đồ nhỏ, chạm để mở bản đồ lớn":"Mini map, tap to open the big map","Công cụ: mỗi món mở khóa một việc":"Tools: each one unlocks a job","Cất trong một Đền Lửa ở Cấp độ 2.":"Stored in a Fire Shrine in Level 2.","Cần thịt nướng và gỗ để hun khói.":"Need grilled meat and wood to smoke.","Hãy đăng nhập để lưu và tải game.":"Please sign in to save and load games.","Lá thuốc đây, ai đau thì lại gần.":"Herbs here, come close if you're hurt.","Sói săn theo bầy, đừng tách đoàn!":"Wolves hunt in packs, stay together!","Trời sáng rồi! Thêm một ngày nữa.":"Morning! One more day.","Tên: 3–16 ký tự (chữ, số hoặc _).":"Name: 3–16 characters (letters, numbers or _).","Túi đồ · đứng cạnh lều, rương bấm":"Bag · stand next to a tent or chest and press","Tối rồi, mọi người tập trung lại.":"It's dark, everyone gather up.","Vào trận để đếm thú cưng của bạn.":"Start a game to count your pets.","phần thịt khô, để mãi không hỏng.":"portions of dried meat, never spoils.","⏸ Chủ phòng đã tạm dừng cả phòng.":"⏸ The host paused the whole room.","🌊 Đảo biển · ⛈ bão · không có sói":"🌊 Sea island · ⛈ storms · no wolves","🐟 Cần đứng sát mép nước để mò cá.":"🐟 Stand right at the water's edge to fish.","). Mọi người chơi cùng một bản đồ.":"). Everyone plays on the same map.","Chưa có thịt hay cá sống để nướng.":"No raw meat or fish to grill.","Cần đứng gần lửa trại để nâng cấp.":"Must stand near a campfire to upgrade.","Khát thì ra mép nước bấm Làm việc.":"Thirsty? Go to the water's edge and press Work.","Không có vật nào gần để tương tác.":"Nothing nearby to interact with.","món ăn cất ngoài kho thóc đã hỏng.":"food items stored outside the granary went bad.","Đang chờ chủ phòng bắt đầu trận...":"Waiting for the host to start the match...","Đã tắt nghe giọng nói. Chạm để bật":"Voice listening off. Tap to turn on","đã gãy. Mở Chế tạo để làm cái mới.":"broke. Open Craft to make a new one.","▶ Hết giờ tạm nghỉ, chơi tiếp nào!":"▶ Break time is over, let's play!","☀️ Nắng gắt · khát nhanh · ít nước":"☀️ Scorching sun · thirsty fast · little water","🐾 Xem cách thuần hoá thú bằng hình":"🐾 See how to tame animals in pictures","Có lửa, mọi người sẽ thấy chỗ mình.":"With a fire, everyone can see where we are.","Có sinh vật ở ô đó, không đặt được.":"Something is on that tile, can't place.","Cả nhóm đã hạ trùm! +3 🔥 Than Hồng.":"The team beat the boss! +3 🔥 Ember Coals.","Mưa thế này thì cá nhảy lên bờ mất!":"In rain like this, the fish might jump ashore!","Phòng đã đủ 4 người hoặc đang chơi.":"The room is full (4 players) or already playing.","giây nữa mới tạm nghỉ được lần nữa.":"sec until you can take a break again.","sẽ xuất hiện! Chuẩn bị lửa và giáo.":"will appear! Prepare fire and spears.",". Chọn nhân vật rồi bấm 🔑 Vào phòng.":". Pick a character, then tap 🔑 Join room.",": vùng an toàn và ánh sáng rộng hơn.":": wider safe zone and light.","Bão làm nhiễu tín hiệu. Vào chỗ trú!":"The storm jams the signal. Take cover!","Bình tĩnh. Tìm lối, giữ lửa, rồi đi.":"Stay calm. Find a way, keep the fire, then go.","Cần nước, để mình dò nguồn gần nhất.":"Need water, let me find the nearest source.","Như bản gốc, hợp người mới. Điểm ×1.":"Like the original, good for beginners. Score ×1.","Nấu nướng: cần đứng gần lửa hoặc bếp":"Cooking: stand near a fire or kitchen","Qua thêm một đêm. Mọi chỉ số vẫn ổn.":"Another night passed. All stats are fine.","Rừng có lá thuốc, mình không lo đâu.":"The forest has herbs, I'm not worried.","Trình duyệt không cho lưu tài khoản.":"The browser won't let us save the account.","Vùng sáng quanh bạn rộng hơn mỗi cấp":"The light around you grows each level","Vết thương nhỏ, mình tự sơ cứu được.":"Small wound, I can do first aid myself.","Đăng nhập để lưu cấp độ và nhiệm vụ.":"Sign in to save your level and missions.","! Bạn có thêm điểm nâng cấp nhân vật.":"! You got more character upgrade points.",". Về trại cất bớt vào rương hoặc lều.":". Go back to camp and store some in a chest or tent.","3 da + 2 sợi · mất nhiệt chậm hơn 40%":"3 hide + 2 fiber · lose heat 40% slower","4 gỗ · chặn sói; sói sẽ đập dần tường":"4 wood · blocks wolves; wolves will slowly break it",": đêm rét đậm, cần lửa, nhà và áo ấm.":": bitter cold nights, need fire, house and warm clothes.","Cứu người chỉ tính khi chơi một mình.":"Rescues only count in solo play.","Nhiệm vụ đang làm: chạm để xem tất cả":"Current mission: tap to see all","Nắng lên rồi, lá thuốc cũng tươi hơn.":"The sun is up, the herbs are fresher too.","Trận bắt đầu! Cùng nhau sinh tồn nào.":"Match started! Let's survive together.","Vào chơi Giữ Lửa cùng mình! Mã phòng:":"Come play Keep the Fire with me! Room code:","💪 Đã hồi sức, làm việc tiếp được rồi.":"💪 Rested, ready to work again.","🔒 (thắng bản 4 ngày ở vùng này trước)":"🔒 (win the 4-day game in this region first)","12 giây: sói và thú dữ gần bạn lùi xa.":"12 sec: wolves and beasts near you back off.","Không còn chỗ hoặc không có gì để cất.":"No room or nothing to store.","Không đăng ký được phòng, thử lại sau.":"Couldn't register the room, try again later.","Một câu nhận xét ngắn (không bắt buộc)":"A short comment (optional)","Thân nhiệt giảm về đêm, cần ở gần lửa.":"Body heat drops at night, stay near the fire.","Đi dã ngoại thôi! Mình chạy trước nha!":"Picnic time! I'll run ahead!","Đứng gần, bấm Làm việc (E) để ném thịt":"Stand close, press Work (E) to throw meat","☀️ Trời sáng, sói rút đi. An toàn rồi!":"☀️ Morning, the wolves retreat. Safe now!","Ban đêm thân nhiệt giảm, ở gần lửa nhé.":"Body heat drops at night, stay near the fire.","Bắt tín hiệu vệ tinh trước, rồi mới đi.":"Get a satellite signal first, then go.","GIỮ LỬA – Hành trình sinh tồn (offline)":"KEEP THE FIRE – A survival journey (offline)","Hãy quay mặt về một ô đất trống để đặt.":"Face an empty ground tile to place it.","Xoay ngang điện thoại để chơi rộng hơn.":"Turn your phone sideways for a wider view.","3 đá + 1 gỗ → 2 gạch · đứng gần lửa trại":"3 stone + 1 wood → 2 bricks · stand near a campfire","8 gạch + 4 gỗ · chắc nhất, hồi máu nhanh":"8 bricks + 4 wood · sturdiest, heals fast","Hãy đến gần rương chung ở chỗ xuất phát.":"Go near the shared chest at the starting point.","Trình duyệt không cho bật toàn màn hình.":"The browser won't allow fullscreen.","bắt đầu hành trình. Giữ lửa và sống sót!":"starts the journey. Keep the fire and survive!","⏸ Cả phòng đang dừng · chạm để chơi tiếp":"⏸ The whole room is paused · tap to play on","🤢 Nước sống trong bình làm bạn đau bụng.":"🤢 Raw water in the bottle gave you a tummy ache.",": thấp thì hồi sức chậm, cạn thì mất máu.":": low means slow stamina recovery, empty means losing HP.","Cần đứng cạnh nhà gỗ hoặc nhà gạch để đặt":"Stand next to a wooden or brick house to place it","Di chuyển · trên điện thoại dùng joystick":"Move · on phones use the joystick","Tin nhắn giọng dài quá, hãy nói ngắn hơn.":"The voice message is too long, keep it shorter.","Trong bộ nhớ tạm chưa có mã phòng 4–5 số.":"The clipboard has no 4–5 digit room code.","Đăng nhập hoặc tạo tài khoản để lưu game.":"Sign in or create an account to save games.","🔒 Thắng một ván mức Thường để mở mức Khó.":"🔒 Win a Normal game to unlock Hard.","🧶 Hay tiết kiệm nguyên liệu, dụ thú nhanh":"🧶 Often saves materials, lures animals fast","8 giây chạy nhanh gấp rưỡi, không mất sức.":"8 sec of running 1.5× faster, no stamina used.","Ghi chép đầu tiên: nước, lửa, cây ăn được.":"First notes: water, fire, edible plants.","Hồi 25 máu cho mình và đồng đội trong 3 ô.":"Heal 25 HP for you and teammates within 3 tiles.","Rương chung chỉ dùng khi chơi nhiều người.":"The shared chest is only for multiplayer.","Sói trong vùng nguy hiểm! Giữ khoảng cách.":"Wolves in the danger zone! Keep your distance.","Thú hoang chỉ thuần hóa khi chơi một mình.":"Wild animals can only be tamed in solo play.","🔒 Thắng một ván mức Khó để mở mức Ác mộng.":"🔒 Win a Hard game to unlock Nightmare.","Chơi nhiều người không dùng lưu / tải game.":"Multiplayer doesn't use save / load.","Cấp độ 2 · +5 🔥 Than Hồng để nâng trang bị.":"Level 2 · +5 🔥 Ember Coals to upgrade gear.","Không đọc được bộ nhớ tạm. Hãy gõ mã vào ô.":"Couldn't read the clipboard. Type the code in the box.","Trong phòng nhiều người không thể chơi lại.":"You can't restart in a multiplayer room.","⏸ Bạn đã dừng cả phòng. Bấm ▶ để chơi tiếp.":"⏸ You paused the whole room. Tap ▶ to play on.","12 giây: đánh mạnh thêm 2, ra đòn nhanh hơn.":"12 sec: hit 2 harder, attack faster.","3 gỗ + 1 đá · sói và thú giẫm phải bị thương":"3 wood + 1 stone · wolves and beasts stepping on it get hurt","Chưa có ai trên bảng. Hãy là người đầu tiên!":"No one on the board yet. Be the first!","Chưa có tin nhắn. Chạm câu nói nhanh để gửi.":"No messages yet. Tap a quick phrase to send.","Leo dây: đi nhanh hơn 10%, bắt đầu với 1 gỗ.":"Rope climbing: 10% faster, starts with 1 wood.","🐺 Có sói lảng vảng ở vùng xa trại. Cẩn thận!":"🐺 Wolves roam far from camp. Be careful!","📚 +25% kinh nghiệm, nước sống không đau bụng":"📚 +25% experience, raw water won't upset the tummy","📡 Đội cứu hộ đang tới! Trụ thêm 20 giây nữa.":"📡 The rescue team is coming! Hold on 20 more seconds.","🛡️ Đang tạm nghỉ an toàn · chạm để chơi tiếp":"🛡️ Safe break · tap to play on","+40 thể lực cho mình và đồng đội trong 3,5 ô.":"+40 stamina for you and teammates within 3.5 tiles.",". Chơi hết một ván, riêng hay chung đều được.":". Finish a game, solo or together.",". Nướng lên hoặc cất kho thóc để giữ lâu hơn.":". Grill it or store it in the granary to keep it longer.","Máy này chưa hỗ trợ ghi âm trong trình duyệt.":"This device doesn't support recording in the browser.","Quái rừng xuất hiện! Nó mạnh hơn mọi con sói.":"A forest monster appeared! It's stronger than any wolf.","🐺 Cả bầy tràn tới! Đứng gần lửa và chiến đấu!":"🐺 The whole pack is coming! Stay near the fire and fight!","💧 Đã đun sôi nước, uống bằng nút Ăn khi khát.":"💧 Water boiled, drink with the Eat button when thirsty.","3 gỗ + 2 sợi · bắt buộc để đào đá · bền 50 lần":"3 wood + 2 fiber · needed to mine stone · lasts 50 uses","XP, gỗ và quả có sẵn trong túi ở ván đầu tiên.":"XP, wood and berries already in your bag for the first game.","☀️ Trời sáng. Bạn đã ngủ đủ giấc, thể lực đầy.":"☀️ Morning. You slept well, stamina is full.","⛈ Bão đang đến! Hãy vào lều hoặc nhà để tránh.":"⛈ A storm is coming! Go into a tent or house to shelter.","Chờ bạn bè nhập mã phòng (cần ít nhất 2 người).":"Waiting for friends to enter the room code (needs at least 2 players).","Hồi 35 máu, khỏi đau bụng; đồng đội gần hồi 20.":"Heal 35 HP, cures tummy ache; nearby teammates heal 20.","Bắt đầu ván mới? Điểm phần đã chơi vẫn được ghi.":"Start a new game? The score for what you played is still recorded.","Lá thuốc: tự hồi 1 máu mỗi 8 giây, đói giảm 10%.":"Herbs: heal 1 HP every 8 sec, hunger 10% lower.","Đã thắp đủ 3 Đền Lửa của vùng này. +1 🔥 mỗi đền.":"All 3 Fire Shrines in this region are lit. +1 🔥 per shrine.","2 đá + 2 sợi + 1 gỗ · uống nước hồ không đau bụng":"2 stone + 2 fiber + 1 wood · lake water won't upset your tummy","Đã lưu trong máy. Chưa gửi được vì không có mạng.":"Saved on this device. Not sent yet because there's no internet.","Bão và thú dữ ban đêm, sương mù làm đói nhanh hơn.":"Storms and beasts at night, fog makes you hungry faster.","Chưa thấy con hoang nào. Chờ một lúc sẽ xuất hiện.":"No wild ones yet. Wait a bit and they'll appear.","Hết đồ ăn. Hái quả ở bụi cây, săn thú hoặc câu cá.":"Out of food. Pick berries from bushes, hunt, or fish.","Than còn đỏ. Chỉ cần có củi là mình nhóm được lửa.":"The coals are still red. With some firewood I can light a fire.","Đã đặt bẫy gai. Sói và thú giẫm phải sẽ bị thương.":"Spike trap placed. Wolves and beasts that step on it get hurt.","🎯 Điểm thử thách hôm nay đã gửi lên bảng xếp hạng.":"🎯 Today's challenge score was sent to the leaderboard.","2 gỗ + 1 sợi · mang theo 4 ngụm nước, hứng nước mưa":"2 wood + 1 fiber · carries 4 sips of water, catches rainwater","25 giây: chế tạo, xây dựng chỉ tốn nửa nguyên liệu.":"25 sec: crafting and building cost half the materials.","Bạn chưa mệt. Ban ngày chỉ ngủ khi thể lực dưới 75.":"You're not tired. In the daytime you can only sleep with stamina under 75.","Chưa có điểm nâng cấp. Hãy làm nhiệm vụ để lên cấp.":"No upgrade points yet. Do missions to level up.","Không kết nối được máy chủ phòng chơi. Thử lại sau.":"Couldn't connect to the game room server. Try again later.","Đã dựng lửa trại. Đêm đến, đứng gần lửa để an toàn.":"Campfire built. At night, stay near the fire to be safe.","Bé nghỉ chút nhé: uống nước, vươn vai rồi chơi tiếp!":"Take a little break: drink water, stretch, then play on!","Giữ nút lâu hơn một chút, hoặc chạm một lần rồi nói.":"Hold the button a bit longer, or tap once and then talk.","Lũ năm nay lâu hơn. Mình phải xây cao hơn, chắc hơn.":"The flood lasts longer this year. I must build higher and stronger.","Đảo rộng hơn mình tưởng. Phải giữ lửa cả tháng trời.":"The island is bigger than I thought. I must keep the fire a whole month.","🌙 Trời sắp tối rồi. Đi về gần lửa trại hoặc lều nhé!":"🌙 It's getting dark. Head back near the campfire or tent!","3 gỗ + 2 đá · đánh thú, sói mạnh gấp đôi · bền 40 lần":"3 wood + 2 stone · hits animals and wolves twice as hard · lasts 40 uses","Chủ phòng thấy mã ở phòng chờ, hoặc gửi bạn link mời.":"The host sees the code in the lobby, or sends you an invite link.","Đã chép link mời. Gửi cho bạn bè qua Zalo, Messenger…":"Invite link copied. Send it to friends via Zalo, Messenger…","Đợt sói lớn nhất trước khi đội cứu hộ đến cuối ngày 4.":"The biggest wolf wave before the rescue team arrives at the end of day 4.","☀️ Trời sáng. Ngủ ngoài trời chỉ hồi được nửa thể lực.":"☀️ Morning. Sleeping outdoors only restores half your stamina.","⚠ Đêm nay cả bầy sói sẽ tràn tới! Dựng tường, đặt bẫy.":"⚠ Tonight the whole wolf pack will come! Build walls, set traps.","Chưa có công cụ. Mở Chế tạo để làm cuốc, rìu, bình tre…":"No tools yet. Open Craft to make a pickaxe, axe, bamboo bottle…","Chặt / đập đá / săn thú / hái quả / lấy nước · mở rương":"Chop / break stone / hunt / pick berries / get water · open chests","và đồng loại sẽ tìm đến. Đêm 4 và 6, cả bầy tràn tới.":"and its kind will come. On nights 4 and 6, the whole pack rushes in.","4 gỗ + 2 đá · chặt gấp đôi, tốn nửa thể lực · bền 60 lần":"4 wood + 2 stone · chops twice as fast, half the stamina · lasts 60 uses","Máy hơi chậm: đã chuyển đồ hoạ sang chế độ nhẹ cho mượt.":"The device is a bit slow: switched graphics to light mode for smoothness.","Mùa lũ. Nước sông dâng từng ngày, ngập dần chân núi mây.":"Flood season. The river rises every day, slowly flooding the foot of Cloud Mountain.","Sương mù dày đặc: tầm nhìn giảm và cơ thể đói nhanh hơn.":"Thick fog: you see less and get hungry faster.","⚡ Điểm của bạn đã có trên bảng xếp hạng (mục trực tiếp).":"⚡ Your score is on the leaderboard (live section).","4 đá + 2 gỗ · đặt cạnh nhà · nấu nướng, đun nước, sưởi ấm":"4 stone + 2 wood · place next to a house · cook, boil water, keep warm","5 gỗ + 2 đá · sưởi ấm, hồi thể lực nhanh, xua sói, nấu ăn":"5 wood + 2 stone · keeps warm, restores stamina fast, scares wolves, cooks","8 gỗ + 4 đá · ấm cả đêm, cửa chặn sói, hồi máu, chống bão":"8 wood + 4 stone · warm all night, door blocks wolves, heals, storm-proof","Bảy ngày dưới lòng đất. Pin phải dùng thật tiết kiệm.":"Seven days underground. Batteries must be used very sparingly.","Không thể lưu game (bộ nhớ trình duyệt đầy hoặc bị chặn).":"Can't save the game (browser storage is full or blocked).","Một bầy sói đang rình rập quanh trại. Đêm nay sẽ khó hơn!":"A wolf pack is lurking around the camp. Tonight will be harder!",". Tìm ở Đền Lửa, hạ trùm, trụ vững mỗi 2 ngày (Cấp độ 2).":". Find them in Fire Shrines, by beating bosses, by holding out every 2 days (Level 2).","2 da + 2 sợi + 2 gỗ · ngủ hồi đủ sức, che mưa, cất 10 ô đồ":"2 hide + 2 fiber + 2 wood · full rest when sleeping, rain cover, stores 10 slots","Bơi khỏe, mang nhiều đồ: bắt đầu với 2 gỗ, chặt cây +1 gỗ.":"Strong swimmer, carries a lot: starts with 2 wood, chop +1 wood.","Chưa tải được bảng xếp hạng. Bảng có trên bản chơi online.":"Couldn't load the leaderboard. It's available in the online version.","giây: không mất máu, không đói khát. Bấm lại để chơi tiếp.":"sec: no HP loss, no hunger or thirst. Tap again to play on.","· đứng cạnh bếp để Nướng, Đun nước, Hun khói trong Chế tạo":"· stand next to a kitchen to Grill, Boil water, Smoke meat in Craft","Đồi thông chìm trong sương. Mất điện, gió lạnh thấu xương.":"The pine hills are lost in fog. The power is out, the wind is bitterly cold.","Đổi vật phẩm theo tỉ lệ cố định. Chỉ đổi đồ của chính bạn.":"Trade items at fixed rates. Only trade your own items.",". Gỗ, đá, quả, thịt có sẵn trong túi ở ván đầu tiên hôm nay.":". Wood, stone, berries and meat are in your bag for today's first game.","Bé ngủ một giấc rồi dậy bên lửa trại, đồ vẫn còn nguyên nhé!":"You took a nap and woke up by the campfire, your things are all still here!","2 gỗ + 3 sợi · bấm Làm việc ở mép nước để câu cá · bền 30 lần":"2 wood + 3 fiber · press Work at the water's edge to fish · lasts 30 uses",": hết là thua. Tự hồi khi no và đủ nước, nhanh hơn trong nhà.":": empty means you lose. Heals when fed and watered, faster indoors.","Lần này làng phải trụ cả tháng. Mỗi bức tường đều quan trọng.":"This time the village must hold out for a month. Every wall matters.","Lửa trại đang cháy. Đứng gần lửa sẽ an toàn khỏi sói ban đêm.":"The campfire is burning. Stay near it to be safe from wolves at night.","Nắng bảy ngày… mình sẽ tìm mọi bóng râm và mọi giọt nước.":"Seven days of sun… I'll find every bit of shade and every drop of water.","Chạm vào một thanh chỉ số trên màn hình để xem lại giải thích.":"Tap a stat bar on screen to see its explanation again.","Hồi 20 máu cho mình và đồng đội gần; chỉ nước và quả gần nhất.":"Heal 20 HP for you and nearby teammates; shows the nearest water and berries.","Mình mang lửa về rồi đây. Nhưng bầy thú cũng đang kéo về làng.":"I've brought the fire back. But the beasts are heading for the village too.","Rét kéo dài cả tháng. Da thú, lửa, và đừng đi xa khi trời tối.":"The cold lasts all month. Hides, fire, and don't go far after dark.","Thắng bản 4 ngày ở một vùng bất kỳ để mở Cấp độ 2 của vùng đó.":"Win the 4-day game in any region to unlock Level 2 of that region.","🎒 Túi đầy, còn đồ dưới đất. Về trại cất bớt rồi quay lại nhặt.":"🎒 Bag full, items left on the ground. Store some at camp, then come back for them.","Gần lửa · nước sống trong bình → nước sạch, uống không đau bụng":"Near a fire · raw water in bottle → clean water, no tummy ache","Lần này nước rút chậm lắm. Phải giữ mọi người an toàn cả tháng.":"This time the water recedes very slowly. I must keep everyone safe for a month.","Sói sợ lửa. Mình sẽ giữ đống lửa thật to, và có giáo trong tay.":"Wolves fear fire. I'll keep a big fire, and a spear in hand.","Đắp đá, dựng tường, ở chỗ cao. Lửa mà ướt thì không ai cứu nổi.":"Pile stones, build walls, stay on high ground. A wet fire can't save anyone.","đã mở bản 7 ngày (Cấp độ 2): bản đồ rộng hơn, đổi mùa và trùm.":"unlocked the 7-day version (Level 2): bigger map, changing seasons and bosses.","✨ Có một rương bí ẩn phát sáng đâu đó gần trại. Xem bản đồ nhỏ!":"✨ A glowing mystery chest is somewhere near camp. Check the mini map!","Thử thách hôm nay dành cho chế độ thường. Tắt chế độ bé để chơi.":"Today's challenge is for normal mode. Turn off kid mode to play.","Đứng gần lửa hoặc bếp · nướng hết thịt, cá sống · để được 5 ngày":"Stand near a fire or kitchen · grill all raw meat and fish · keeps 5 days","❤️ Máu: hết là thua. Hồi khi no và đủ nước, nhanh hơn trong nhà.":"❤️ HP: empty means you lose. Heals when fed and watered, faster indoors.","4 gỗ + 2 đá · đứng gần lửa · vùng an toàn rộng hơn (tối đa cấp 3)":"4 wood + 2 stone · stand near the fire · wider safe zone (max level 3)","Một hòm tiếp tế trôi dạt gần đâu đó trong rừng! Tìm và mở nó (E).":"A supply crate drifted ashore somewhere in the forest! Find it and open it (E).","Tường gỗ: 4 gỗ · Bẫy gai: 3 gỗ + 1 đá · Nâng cấp lửa: 4 gỗ + 2 đá":"Wooden wall: 4 wood · Spike trap: 3 wood + 1 stone · Upgrade fire: 4 wood + 2 stone","giây nữa trời tối, sói sẽ ra. Về lửa trại hoặc lều, nhớ thêm củi!":"sec until dark, wolves will come out. Back to the campfire or tent, add firewood!","🧸 Chế độ bé đang bật: không tính độ khó, không vào bảng xếp hạng.":"🧸 Kid mode is on: no difficulty, no leaderboard.",". Bạn bè trong phòng và bảng xếp hạng sẽ thấy đúng ngoại hình này.":". Friends in the room and the leaderboard will see exactly this look.","Mò cá giỏi: khi lấy nước có 50% ra cá (+1 thịt), đi nhanh hơn 10%.":"Great at hand-fishing: 50% chance of a fish (+1 meat) when getting water, 10% faster.","Một thương nhân lang thang đã đến gần trại. Đến gần (E) để đổi đồ.":"A wandering merchant has come near camp. Go close (E) to trade.","😮‍💨 Không đủ thể lực. Đứng nghỉ, ăn, ngồi gần lửa hoặc ngủ để hồi.":"😮‍💨 Not enough stamina. Rest, eat, sit near the fire or sleep to recover.","6 gỗ + 3 đá + 2 sợi · đặt cạnh nhà · 12 ô đồ ăn, cất vào không hỏng":"6 wood + 3 stone + 2 fiber · place next to a house · 12 food slots, stored food never spoils","Bấm giữ để nói, hoặc chạm một lần để bắt đầu và chạm lần nữa để gửi":"Hold to talk, or tap once to start and tap again to send","Không ai bị bỏ lại. Mình sẽ đến từng người, rồi cùng nhau chờ xuồng.":"No one gets left behind. I'll reach every person, then we'll wait for the boat together.","Không tải được thư viện mạng. Kiểm tra kết nối Internet rồi thử lại.":"Couldn't load the network library. Check your internet and try again.","😵 Kiệt sức! Không làm được việc nặng. Nghỉ, ăn hoặc ngủ cho lại sức.":"😵 Exhausted! Can't do heavy work. Rest, eat or sleep to recover.","🥩 Thịt, cá sống phải nướng bên lửa mới ăn được. Nước hồ nên đun sôi.":"🥩 Raw meat and fish must be grilled by the fire before eating. Lake water should be boiled.","Trồng trọt: đói giảm 15%, hái quả được thêm 1 quả, bắt đầu với 3 quả.":"Farming: hunger 15% lower, +1 extra berry when picking, starts with 3 berries.","💧 Khát: uống ở mép nước hoặc bằng bình. Nước hồ nên đun sôi hoặc lọc.":"💧 Thirst: drink at the water's edge or from a bottle. Lake water should be boiled or filtered.",". Bảy ngày, vùng đất rộng gấp rưỡi, thú dữ mạnh dần qua từng đêm.":". Seven days, a map 1.5× bigger, beasts get stronger every night.","Chưa được dùng micro. Hãy cho phép micro trong trình duyệt rồi thử lại.":"The microphone isn't allowed. Allow the microphone in the browser and try again.","Nước rút. Từ đỉnh núi, bạn nhìn thấy làn khói bếp của ngôi làng phía xa.":"The water recedes. From the mountain top, you see cooking smoke from a village far away.","Gần lửa · thịt nướng + gỗ (1 gỗ cho 2 phần) → thịt khô không bao giờ hỏng":"Near a fire · grilled meat + wood (1 wood for 2 portions) → dried meat that never spoils","Ngày cuối có đợt tấn công: thú dữ đông hơn. Dựng tường và bẫy quanh làng.":"On the last day attacks come: more beasts. Build walls and traps around the village.","Bạn chưa khát. Có bình tre thì mang nước theo, có cần câu thì câu được cá.":"You're not thirsty. A bamboo bottle carries water, a fishing rod catches fish.","Chơi chung chưa thuần hoá được thú. Hãy chơi một mình để có bạn đồng hành.":"Animals can't be tamed in multiplayer yet. Play solo to get a companion.","Uống xong rồi. Khi đã đỡ khát, bấm vào nước lần nữa để thả dưa gọi thuyền.":"Done drinking. Once you're less thirsty, tap the water again to drop a melon and call a boat.","🫗 Bình đã đầy nước sống. Đun bên lửa (Chế tạo → Đun nước) để uống an toàn.":"🫗 Bottle full of raw water. Boil it by the fire (Craft → Boil water) to drink safely.","Ba, vợ An, hái lá thuốc trong rừng và nấu những bữa ăn bổ dưỡng cho cả nhà.":"Ba, An's wife, picks herbs in the forest and cooks healthy meals for the whole family.","Nam là hướng dẫn viên hang động, quen leo dây và nhìn đường trong bóng tối.":"Nam is a cave guide, used to climbing ropes and finding the way in the dark.","Người trong rừng đồn: đêm thứ bảy, con quái rừng đầu đàn sẽ tự mình đi săn.":"Forest folk say: on the seventh night, the forest monster leader hunts by itself.","Rừng già sâu hun hút. Bầy thú ở đây không quên kẻ đã hạ thủ lĩnh của chúng.":"The old forest is deep and dark. The beasts here never forget who beat their leader.","Trạm canh rừng ở đâu đó trên đồi. Giữ ấm bằng lửa và da thú, rồi đi tìm nó.":"The forest ranger station is somewhere on the hill. Keep warm with fire and hides, then go find it.","Ban ngày núp bóng cây, chiều mát mới đi kiếm nước. Lửa để dành cho đêm lạnh.":"Hide in the shade by day, fetch water in the cool evening. Save the fire for the cold night.","Bạn chưa chơi thử thách hôm nay. Bấm 🎯 Thử thách hôm nay ở màn hình bắt đầu.":"You haven't played today's challenge. Tap 🎯 Today's challenge on the start screen.","Rừng đa cổ thụ che kín trời. Đêm xuống, những đôi mắt đỏ lấp lóe sau rễ cây.":"Ancient banyans cover the sky. At night, red eyes flicker behind the roots.","Từ ngày thứ sáu, chúng sẽ tấn công dồn dập. Dựng tường và bẫy quanh bếp lửa.":"From the sixth day they attack in waves. Build walls and traps around the fire.","🍗 Đói: ăn quả, thịt nướng, cá nướng. Cạn thì mất máu; thấp thì hồi sức chậm.":"🍗 Hunger: eat berries, grilled meat, grilled fish. Empty means losing HP; low means slow stamina recovery.","💡 Nước hồ chưa sạch, uống có thể đau bụng. Làm bình tre để mang nước về đun.":"💡 Lake water isn't clean and may upset your tummy. Make a bamboo bottle to bring water back and boil it.","😵 Kiệt sức! Bạn đi chậm và không làm được việc nặng cho tới khi hồi lại sức.":"😵 Exhausted! You move slowly and can't do heavy work until you recover.","Quái rừng gục xuống, cả bầy tan đi. Ánh lửa của bạn soi lối ra khỏi rừng già.":"The forest monster falls and the pack scatters. Your firelight shows the way out of the old forest.","💤 Ngủ ngoài trời: chỉ hồi nửa thể lực, mất nhiệt nhanh và dễ bị sói đánh lén.":"💤 Sleeping outdoors: only half stamina, lose heat fast, wolves may sneak up.","Chờ đã… có hơi ấm phía trước. Một chiếc nồi đất cũ, than bên trong vẫn còn đỏ?":"Wait… there's warmth ahead. An old clay pot, with coals still glowing inside?","Sanh học nghề rìu và cung từ bé. Sức khỏe hơn người, tiếng rìu vang khắp rừng.":"Sanh learned the axe and bow as a child. Stronger than most, his axe echoes through the forest.","🥩 Thịt, cá sống phải nướng mới ăn được. Đứng gần lửa trại hoặc bếp rồi bấm Ăn.":"🥩 Raw meat and fish must be grilled first. Stand near a campfire or kitchen, then press Eat.","Rìu và cung: chặt cây +1 gỗ mỗi nhát, đánh thú mạnh hơn (+1), bắt đầu với 2 gỗ.":"Axe and bow: chop +1 wood per hit, hits animals harder (+1), starts with 2 wood.","🥶 Bạn đang lạnh: thể lực hồi chậm. Ngồi gần lửa, vào lều/nhà hoặc may áo da ấm.":"🥶 You're cold: stamina recovers slowly. Sit near the fire, go into a tent/house or sew a warm coat.","15 giây chỉ đường tới nước, gỗ, đá, quả; khoanh vùng nguy hiểm; cắm mốc cho đội.":"15 sec: shows the way to water, wood, stone, berries; marks danger zones; places markers for the team.","Nhiều đời sau. Nhóm thám hiểm lạc sâu trong hang đá khổng lồ, đèn pin chập chờn.":"Many generations later. An exploring team is lost deep in a giant stone cave, flashlights flickering.","Chỉ ghi số sao, lời nhận xét ngắn và tên trên bảng xếp hạng. Không ghi đường link.":"Only stores the stars, a short comment and the leaderboard name. No links are stored.","Đồng lớn lên bên sông và biết mò cá. Chàng đi nhanh trên cát như đi trên đất bằng.":"Dong grew up by the river and can catch fish by hand. He walks on sand like on flat ground.","⛏️ Cần cuốc mới đào được đá. Mở Chế tạo: Cuốc = 3 gỗ + 2 sợi (sợi tuốt ở bụi cây).":"⛏️ You need a pickaxe to mine stone. Open Craft: Pickaxe = 3 wood + 2 fiber (fiber comes from bushes).","Ba Đền Lửa cổ ẩn trong vùng cất giữ trang bị huyền thoại. Mũi tên vàng sẽ chỉ đường.":"Three ancient Fire Shrines hidden in the region hold legendary gear. The gold arrow shows the way.","Mọi người trong phòng dùng chung rương này. Cất vật phẩm để chia sẻ, lấy ra khi cần.":"Everyone in the room shares this chest. Store items to share, take them out when needed.","Gió thổi bay lớp cát, lộ ra một giếng đá cổ. Ai đó đã đào nó, cho những người đi sau.":"The wind blows the sand away, revealing an old stone well. Someone dug it for those who came after.","Thuyền cập một bãi cát trắng mênh mông. Nắng trưa thiêu đốt, nước ngọt hiếm như vàng.":"The boat lands on a vast white beach. The noon sun burns, fresh water is as rare as gold.","Trong hang tối hẳn. Đèn và lửa là thứ duy nhất soi đường. Phá đá có thể tìm thấy pin.":"It's completely dark in the cave. Lamps and fire are the only light. Breaking stones may find batteries.","Đêm dài hơn, sói lảng vảng cả ban ngày, không có đồ khởi đầu, trùm rất mạnh. Điểm ×2.":"Longer nights, wolves roam in the daytime, no starting items, very strong bosses. Score ×2.",": tụt khi ở ngoài lúc đêm, mưa, bão. Lửa, lều, nhà, áo da giữ ấm. Quá lạnh sẽ mất máu.":": drops outdoors at night, in rain and storms. Fire, tents, houses, hide coats keep you warm. Too cold means losing HP.","Bão vừa qua, nước ngập cả phố biển. Trên những mái nhà, có người đang vẫy tay cầu cứu.":"The storm just passed, water floods the seaside town. On the rooftops, people are waving for help.","Nước lũ dâng dần mỗi ngày. Đứng gần tường hoặc đá để không bị ngập. Tránh xa mép nước.":"Flood water rises every day. Stay near walls or rocks so you don't get flooded. Keep away from the water's edge.","Dưới gốc đa nghìn năm, bạn thấy tro của một bếp lửa rất cũ. Đốm lửa đã từng đi qua đây.":"Under the thousand-year banyan, you find the ashes of a very old fire. The ember once passed through here.","Giáo: 3 gỗ + 2 đá · Lều da: 3 da + 2 gỗ · Nhà gỗ: 8 gỗ + 4 đá · Nhà gạch: 8 gạch + 4 gỗ":"Spear: 3 wood + 2 stone · Hide tent: 3 hide + 2 wood · Wooden house: 8 wood + 4 stone · Brick house: 8 bricks + 4 wood","Gió đổi chiều, mưa đầu mùa đổ xuống bãi cát. Bạn men theo dòng nước mới để vào đất liền.":"The wind turns, the first rain falls on the sand. You follow the new stream inland.","Sóng đánh thuyền vỡ tan. Bạn tỉnh dậy trên bãi cát, chiếc nồi đất vẫn ôm chặt trong tay.":"Waves smash the boat. You wake up on the sand, still holding the clay pot tightly.","Trên đảo có những dây dưa đỏ. Hái quả, ra mép biển và thả xuống: thuyền qua lại sẽ thấy.":"Red melon vines grow on the island. Pick melons, go to the sea's edge and drop them: passing boats will see.","Khôi là học sinh lớp 6, chạy nhanh nhất lớp và mê đi dã ngoại. Cậu hái quả nhanh như sóc.":"Khoi is a 6th grader, the fastest runner in class, and loves picnics. He picks berries as fast as a squirrel.","Ngày 1–2 làm quen · Ngày 3 khắc nghiệt · Ngày 4 càn quét · cuối ngày 4 đội cứu hộ đến":"Days 1–2 getting started · Day 3 harsh · Day 4 sweep · rescue team arrives at the end of day 4","Ánh sáng ban ngày lọt qua khe đá. Bạn ra khỏi hang, mang theo chiếc nồi lửa của người xưa.":"Daylight slips through the rocks. You leave the cave, carrying the fire pot of the ancestors.","Làng Trống Đồng hiện ra: nhà sàn, ruộng lúa, lũy tre. Bếp lửa chung của làng đã tắt từ lâu.":"Bronze Drum Village appears: stilt houses, rice fields, bamboo hedges. The village's shared fire went out long ago.","Trình duyệt này không hỗ trợ toàn màn hình. Trên iPhone: Chia sẻ → Thêm vào Màn hình chính.":"This browser doesn't support fullscreen. On iPhone: Share → Add to Home Screen.","Áo tơi đan bằng lá cọ trên núi mây. Mặc vào, mưa lũ không làm tắt được ngọn lửa trong lòng.":"A raincoat woven from palm leaves on Cloud Mountain. Wear it, and flood rain can't put out the fire inside you.","Minh học ngành nông lâm, sổ tay lúc nào cũng đầy ghi chép về cây ăn được và nguồn nước sạch.":"Minh studies forestry; his notebook is always full of notes on edible plants and clean water.","Mỗi vùng đất mở ra khi bạn vượt qua vùng trước. Hãy chọn người hợp vùng, và đừng để lửa tắt.":"Each land opens when you beat the one before. Pick someone who fits the region, and don't let the fire go out.","Nước rút để lộ một bậc đá dẫn lên đỉnh núi. Trên đó là dấu tay người, in vào đất sét còn ấm.":"The receding water reveals stone steps up the mountain. At the top, a human handprint in still-warm clay.","Đèn của trạm canh rừng bật sáng trong sương. Có tin báo: phố biển vừa hứng một trận bão lớn.":"The ranger station's light turns on in the fog. News comes in: the seaside town was just hit by a big storm.","Vy học ngành y và luôn mang theo túi sơ cứu. Cô biết cách giữ người bị thương không kiệt sức.":"Vy studies medicine and always carries a first-aid kit. She knows how to keep the injured from exhaustion.","Tuấn là lính cứu hộ, bơi khỏe và quen mang nặng. Anh tin rằng không ai nên bị bỏ lại phía sau.":"Tuan is a rescuer, a strong swimmer used to carrying heavy loads. He believes no one should be left behind.","Chọn vùng nào cũng được. Thắng bản 4 ngày ở vùng nào thì vùng đó mở Cấp độ 2 (7 ngày). Đã thắng":"Pick any region. Win the 4-day game in a region to unlock its Level 2 (7 days). Won","Lan là học sinh lớp 6, khéo tay nhất lớp thủ công. Thú nhỏ trong rừng cũng thấy hiền khi gặp cô.":"Lan is a 6th grader, the handiest in craft class. Even small forest animals feel calm around her.","Thắng bản 4 ngày ở vùng này để mở bản 7 ngày: bản đồ rộng hơn, đổi mùa, trùm vào đêm 3, 5, 7.":"Win the 4-day game in this region to unlock the 7-day version: bigger map, changing seasons, bosses on nights 3, 5, 7.","Trong trạm canh rừng bỏ hoang, cuốn sổ trực ghi: ai giữ được lửa qua mùa sương sẽ thấy hoa nở lại.":"In the abandoned ranger station, the logbook says: whoever keeps the fire through the foggy season will see the flowers bloom again.","Trên vách hang có những vạch than đếm ngày, kéo dài đến tận cuối hang. Có người đã đếm đủ bảy.":"On the cave wall are charcoal tally marks counting days, all the way to the end. Someone counted to seven.","🤢 Uống nước hồ chưa đun nên bị đau bụng: đói nhanh, hồi sức chậm. Đun nước bên lửa hoặc làm bộ lọc.":"🤢 Drinking unboiled lake water gave you a tummy ache: hungry faster, slow stamina. Boil water by the fire or make a filter.","Sói đông và khỏe hơn, có sói ban ngày, đói khát nhanh, ít cây đá, đồ mau hỏng, bão nhiều. Điểm ×1,5.":"More and stronger wolves, wolves by day, faster hunger and thirst, fewer trees and stones, food spoils faster, more storms. Score ×1.5.",". Nhân vật tự tạo không có đồ khởi đầu thêm và bị động yếu hơn nhân vật có sẵn một chút, để công bằng.":". Custom characters get no extra starting items and a slightly weaker passive than built-in ones, to keep it fair.","Bản nâng cấp của vùng đã thắng: 7 ngày, bản đồ rộng gấp rưỡi, đổi mùa, trùm vào đêm 3, 5, 7. Đã mở":"The upgraded version of a region you've won: 7 days, map 1.5× bigger, changing seasons, bosses on nights 3, 5, 7. Unlocked","Khang là kỹ sư đo đạc, đi khắp rừng núi với máy GNSS trên chân ba càng. Anh đọc địa hình như đọc sách.":"Khang is a survey engineer who travels forests and mountains with a GNSS receiver on a tripod. He reads terrain like a book.","🌡️ Thân nhiệt: tụt khi ở ngoài lúc đêm, mưa, bão. Lửa, lều, nhà, áo da ấm giữ ấm. Quá lạnh sẽ mất máu.":"🌡️ Body heat: drops outdoors at night, in rain and storms. Fire, tents, houses, warm coats keep you warm. Too cold means losing HP.","Chiếc nồi đất đã giữ đốm lửa qua nghìn năm, từ hòn đảo đến hang sâu. Than trong nồi chưa bao giờ nguội.":"The clay pot has kept the ember for a thousand years, from the island to the deep cave. The coals inside have never gone cold.","Một em bé đưa bạn bức vẽ: mọi người ngồi quanh đống lửa, trên mái nhà ngập nước. Em vẽ cả bạn trong đó.":"A child hands you a drawing: everyone sitting around a fire on a flooded rooftop. You're in it too.","Tiếng sáo trúc gọi trâu về chuồng lúc chiều. Nghe tiếng sáo, thú dữ chùn bước, người lạc tìm thấy nhau.":"The bamboo flute calls the buffalo home at dusk. Hearing it, beasts hesitate and lost people find each other.","An bị đày ra đảo hoang. Chàng biết trồng dưa, dưa chín thì no lâu, và dưa còn là món gọi thuyền qua lại.":"An was exiled to a deserted island. He knows how to grow melons; ripe melons keep you full, and they can call passing boats.","Trên vách đá, bạn thấy hình khắc một chiếc thuyền chở quả dưa đỏ. Người xưa đã từng ở đây, và đã sống sót.":"On the rock wall you see a carving of a boat carrying red melons. People lived here long ago, and they survived.","Nắng trưa làm mất máu khi đứng ngoài bóng cây, đá hoặc công trình. Ban ngày hãy đứng gần cây để tránh nắng.":"The noon sun hurts when you stand away from the shade of trees, rocks or buildings. Stay near trees in the daytime.","Chiếc bầu khô của ông lái thuyền đã chở An rời đảo. Ông chỉ uống một ngụm mỗi ngày mà vẫn chèo qua biển lớn.":"The dry gourd of the boatman who carried An off the island. He drank only one sip a day and still rowed across the open sea.","Lưỡi rìu đá mài từ hòn đá bên bếp lửa đầu tiên. Người xưa nói đá ấy giữ hơi ấm của tay người mẹ đã nhóm lửa.":"A stone axe blade ground from the rock beside the first fire. People say the stone keeps the warmth of the mother who lit it.","Trong hang tối hẳn, đèn pin mới soi được xa. Mỗi viên pin dùng khoảng 40 giây. Phá đá có thể ra pin dự phòng.":"It's completely dark in the cave; only the flashlight sees far. Each battery lasts about 40 sec. Breaking stones may give spare batteries.","Chọn người làm chủ phòng. Bản đồ, kho chung, thú và ngày giờ được giữ nguyên, mọi người chơi tiếp bình thường.":"Choose who becomes host. The map, shared chest, animals and time stay the same, and everyone keeps playing.","Cụ già trong làng kể: chiếc trống đồng chỉ đánh lên khi bếp lửa chung còn cháy. Hãy giữ cho tiếng trống còn vang.":"The village elder says: the bronze drum only sounds while the shared fire burns. Keep the drum sounding.","Chim khổng lồ có thể cướp đồ ban đêm. Đêm ngày 4, quái rừng (thú dữ mạnh hơn) sẽ xuất hiện. Bấm E gần sói để đánh.":"Giant birds may steal items at night. On night 4, the forest monster (a stronger beast) appears. Press E near wolves to fight.","Nước ngập phố. Tìm 3 người bị mắc kẹt, đứng gần rồi bấm E để cứu. Cứu đủ 3 người, xuồng sẽ đến. Tránh xa mép nước.":"The town is flooded. Find 3 trapped people, stand close and press E to rescue them. Rescue all 3 and the boat comes. Keep away from the water's edge.","Chơi một mình: ném thịt (E) 3 lần để thuần hóa thú hoang: chó, mèo, dê. Mỗi vùng mở khóa khi chinh phục vùng trước.":"Solo play: throw meat (E) 3 times to tame wild animals: dogs, cats, goats. Each region unlocks when you conquer the one before.","Mũi giáo đồng khắc hình sóng nước, rèn ở làng Trống Đồng. Nó chỉ sáng lên khi người cầm đứng chắn trước người khác.":"A bronze spear tip carved with waves, forged in Bronze Drum Village. It only glows when its holder stands in front to protect others.","Một cánh buồm hiện ra nơi chân trời, theo dấu những quả dưa trôi. Đốm lửa được đưa lên thuyền, tiếp tục hành trình.":"A sail appears on the horizon, following the drifting melons. The ember is carried onto the boat, and the journey goes on.",": tốn khi đi, chặt, đào, đánh, né. Hết thì đi chậm, không làm việc nặng. Đứng nghỉ, ngồi gần lửa, ăn hoặc ngủ để hồi.":": used when walking, chopping, digging, fighting, dodging. Empty means slow walking and no heavy work. Rest, sit near the fire, eat or sleep to recover.","Đêm rét đậm, thân nhiệt tụt rất nhanh: ngồi gần lửa, vào lều hoặc nhà, may áo da ấm. Tìm trạm canh rừng để thoát sớm.":"Bitter cold nights, body heat drops very fast: sit near the fire, go into a tent or house, sew a warm coat. Find the ranger station to escape early.","⚡ Thể lực: tốn khi đi, chặt, đào, đánh, né. Hết thì đi chậm, không làm việc nặng. Hồi khi đứng nghỉ, gần lửa, ăn, ngủ.":"⚡ Stamina: used when walking, chopping, digging, fighting, dodging. Empty means slow walking and no heavy work. Recovers when resting, near fire, eating, sleeping.","Tiếng trống vang lên khi trời sáng. Bếp lửa chung bừng cháy, cả làng đoàn tụ. Đốm lửa được cất vào nồi đất, chờ đời sau.":"The drum sounds at dawn. The shared fire blazes, the whole village is together again. The ember goes back into the clay pot, waiting for the next generation.","Mỗi loài có một con đồng hành. Ba chấm vàng trên đầu thú cho biết bạn đã dụ được mấy lần. Chỉ thuần hoá được khi chơi một mình.":"Each species has one companion. Three gold dots above an animal show how many times you've lured it. Taming only works in solo play.","Tin nhắn và giọng nói đi qua máy chủ công cộng, không mã hoá: ai biết mã phòng có thể đọc và nghe. Đừng gửi thông tin riêng tư.":"Messages and voice go through a public server, unencrypted: anyone with the room code can read and hear them. Don't send private info.","🪵 Gỗ: lửa, lều, công cụ. 🪨 Đá: rìu, giáo, nhà. 🧵 Sợi (tuốt ở bụi cây): cuốc, cần câu, túi, áo. 🟫 Da (săn thú): lều, áo ấm, túi.":"🪵 Wood: fire, tents, tools. 🪨 Stone: axe, spear, houses. 🧵 Fiber (from bushes): pickaxe, fishing rod, bag, coat. 🟫 Hide (from hunting): tent, warm coat, bag.","Xuồng cứu hộ cập vào. Đêm ấy, mọi người ngồi quanh đống lửa nhóm từ chiếc nồi đất cũ. Đốm lửa đã đi qua nghìn năm, và vẫn còn cháy.":"The rescue boat arrives. That night, everyone sits around a fire lit from the old clay pot. The ember has traveled a thousand years, and it still burns.","Bị động: chạy và làm việc tốn ít thể lực hơn 30%, hái quả được thêm 1 quả. Chủ động 👟 Chạy nước rút: 8 giây chạy nhanh, không mất sức.":"Passive: running and working use 30% less stamina, +1 extra berry when picking. Active 👟 Sprint: 8 sec of fast running, no stamina used.","Người xưa kể: khi trời đất còn lạnh, có một đốm lửa nhỏ không bao giờ tắt. Ai giữ được nó qua đêm dài thì sống, ai để nó tắt thì lạc lối.":"The ancestors say: when the world was still cold, there was a small ember that never went out. Whoever kept it through the long night lived; whoever let it die was lost.","Đồi Thông Sương mù. Mất điện, rừng thông lạnh giá, sương dày che khuất lối đi. Tìm đường về trạm canh rừng trước khi đêm xuống, và nhớ giữ ấm.":"Misty Pine Hills. The power is out, the pine forest is freezing, thick fog hides the paths. Find the way to the ranger station before nightfall, and keep warm.","Hái quả dưa (quả mọng) rồi đứng cạnh biển, bấm E để thả xuống. Thả đủ 5 quả, thuyền sẽ tới. Khi đang mang quả, bấm E vào nước sẽ thả quả thay vì uống.":"Pick melons (berries), stand by the sea and press E to drop them. Drop 5 and a boat will come. While carrying melons, pressing E on water drops a melon instead of drinking.","Nhóm thám hiểm lạc trong Hang Đá Khổng Lồ. Đèn pin đã hết pin, nước ngầm dâng dần. Hãy tìm đường ra. Lửa và đèn là thứ duy nhất giữ bạn khỏi bóng tối.":"An exploring team is lost in the Giant Stone Cave. The flashlights are out of battery, groundwater is rising. Find the way out. Fire and lamps are all that keep the dark away.","Nắng gắt trên Bãi Cát Trắng. Đồng mò cá ven sông để sống qua ngày. Nước là thứ quý nhất: hãy tìm bóng râm, dựng nơi trú và giữ cho mình khỏi kiệt sức.":"Scorching sun on White Sand Beach. Dong fishes by hand along the river to get by. Water is the most precious thing: find shade, build a shelter and don't get exhausted.","⛏️ Cuốc mới đào được đá. 🪓 Rìu chặt nhanh, đỡ mệt. 🎣 Cần câu bắt cá. 🧴 Bình tre mang nước. 🫙 Bộ lọc cho uống nước hồ an toàn. Công cụ dùng mãi sẽ gãy.":"⛏️ A pickaxe mines stone. 🪓 An axe chops fast with less effort. 🎣 A rod catches fish. 🧴 A bamboo bottle carries water. 🫙 A filter makes lake water safe. Tools break with use.","Trong rừng già Đa Cổ, đêm đến thú dữ rình rập quanh lửa, còn chim khổng lồ bay lượn trên đầu. Sanh giữ rìu và cung, còn bạn phải giữ lửa cháy suốt đêm.":"In the Ancient Banyan Forest, beasts lurk around the fire at night and giant birds circle overhead. Sanh holds the axe and bow; you must keep the fire burning all night.","Mùa lũ, nước sông dâng lên ngập chân núi. Hãy đắp đê bằng đá, dựng tường gỗ và giữ cho nơi trú cao ráo. Sống sót qua mùa lũ là bước đầu tiên để về làng.":"In flood season the river rises to the foot of the mountain. Build stone dikes, wooden walls and keep your shelter high and dry. Surviving the flood is the first step home.","Bão đi qua, lũ ngập cả phố. Bạn phải cứu người trên mái nhà và chờ xuồng cứu hộ. Nước lên từng giờ; hãy dựng chỗ cao, giữ liên lạc và không ai bị bỏ lại.":"The storm passed and the town is flooded. Rescue people from the rooftops and wait for the rescue boat. The water rises by the hour; build high, stay in touch, and leave no one behind.","Bị động: thấy thú dữ trên bản đồ nhỏ. Chủ động 📡 Đo GNSS: chỉ đường tới nước, gỗ, đá, quả gần nhất, khoanh vùng an toàn quanh thú dữ và cắm mốc cho cả đội.":"Passive: see beasts on the mini map. Active 📡 GNSS survey: shows the way to the nearest water, wood, stone and berries, marks safe zones around beasts and places markers for the team.","Bị động: chế tạo có 25% cơ hội được trả lại 1 nguyên liệu, dụ thú cưng chỉ cần 2 lần ném thịt. Chủ động ✂️ Khéo tay: 25 giây chế tạo chỉ tốn nửa nguyên liệu.":"Passive: 25% chance to get 1 material back when crafting, taming needs only 2 meat throws. Active ✂️ Handy: for 25 sec, crafting costs half the materials.","🎒 Túi có 8 ô, mỗi ô 20 món (túi da: 12 ô). Đầy thì đồ rơi xuống đất. Đồ ăn hỏng sau 2 đến 3 ngày; nướng để được 5 ngày, hun khói hoặc cất kho thóc thì không hỏng.":"🎒 The bag has 8 slots, 20 items each (hide bag: 12 slots). When full, items drop on the ground. Food spoils after 2 to 3 days; grilled keeps 5 days, smoked or in the granary never spoils.","Bị động: nhận thêm 25% kinh nghiệm, uống nước chưa đun không bị đau bụng. Chủ động 🩹 Băng bó: hồi 20 máu cho mình và đồng đội gần, chỉ ra nước và bụi quả gần nhất.":"Passive: +25% experience, unboiled water doesn't upset the tummy. Active 🩹 Bandage: heals 20 HP for you and nearby teammates, shows the nearest water and berry bushes.","Thuyền bị bão đánh dạt vào Đảo Dưa Đỏ. An nhớ lời cha dặn: đất nào cũng nuôi được người. Chàng trồng dưa, và khi dưa chín, chàng thả quả xuống biển để gọi thuyền qua lại.":"A storm wrecked the boat on Red Melon Island. An remembers his father's words: every land can feed people. He grows melons, and when they ripen, he drops them into the sea to call passing boats.","Làng Trống Đồng có nhà sàn, ruộng lúa và lũy tre. Mọi người chờ bạn về đoàn tụ, nhưng đợt tấn công cuối cùng sắp tới. Hãy bảo vệ làng và giữ vững tinh thần đến khi trời sáng.":"Bronze Drum Village has stilt houses, rice fields and bamboo hedges. Everyone waits for you to come home, but the final attack is coming. Protect the village and stay strong until morning.","💤 Ngoài trời: chỉ hồi nửa thể lực, lạnh nhanh, dễ bị sói đánh lén. ⛺ Lều: hồi đủ, che mưa, cất 10 ô đồ. 🏠 Nhà gỗ, nhà gạch: ấm cả đêm, cửa chặn sói, đặt thêm bếp và kho thóc.":"💤 Outdoors: only half stamina, cold fast, wolves may sneak up. ⛺ Tent: full rest, rain cover, stores 10 slots. 🏠 Wooden or brick house: warm all night, door blocks wolves, room for a kitchen and granary.","Phần hai · Hôm nay. Nhiều đời sau, nhóm thám hiểm Nam, Vy và Tuấn lạc trong một hang đá khổng lồ. Ở cuối hang, họ thấy chiếc nồi đất cũ, than bên trong vẫn còn ấm. Điện mất, bão về, phố ngập. Họ phải học lại điều người xưa biết: giữ lửa là giữ nhau.":"Part two · Today. Many generations later, explorers Nam, Vy and Tuan are lost in a giant stone cave. At the end they find the old clay pot, the coals inside still warm. The power is out, storms come, towns flood. They must relearn what the ancestors knew: keeping the fire is keeping each other.","Phần một · Thời xưa. An bị bão đánh dạt lên một hòn đảo hoang, trong tay chỉ còn chiếc nồi đất đựng than hồng. Từ đảo, An cùng Ba, Sanh và Đồng mang đốm lửa qua bãi cát nắng gắt, rừng già nhiều thú dữ, núi mây mùa lũ, để thắp lại bếp lửa chung của làng.":"Part one · Old times. A storm washed An onto a deserted island, with only a clay pot of glowing coals in hand. From the island, An, Ba, Sanh and Dong carry the ember across scorching sand, an old forest full of beasts, and Cloud Mountain in flood season, to relight the village's shared fire.","Chơi riêng hay chơi chung đều lên bảng. Điểm mới hiện ngay (⚡ trực tiếp); bảng lưu trên GitHub được gộp khoảng 5 phút một lần, có lúc GitHub chạy trễ hơn. Chỉ ghi tên bạn tự đặt, nhân vật, phụ kiện, vùng, cấp và điểm. Bảng tự làm mới mỗi ngày và mỗi thứ Hai (giờ Việt Nam).":"Solo and multiplayer both count. New scores show right away (⚡ live); the board saved on GitHub is merged about every 5 minutes, sometimes GitHub runs late. Only stores the name you chose, character, accessory, region, level and score. The board resets every day and every Monday (Vietnam time).","Nai":"Deer"};
+  Object.assign(I18N_EN, {
+    "🛠 Công cụ": "🛠 Tools", "🍖 Nấu": "🍖 Cook", "🏠 Xây": "🏠 Build", "Công cụ": "Tools", "Nấu": "Cook", "Xây": "Build",
+    "🔥 đứng gần lửa": "🔥 stand near a fire", "🏠 cạnh nhà": "🏠 next to a house", "✓ Đã có": "✓ Owned", "Đặt": "Place", "đang có": "owned", "còn": "left",
+    "đang ngủ. Chờ trời tối rồi": "is asleep. Wait for dark, then", "quy phục!": "submits!",
+    "đã quy phục và về trại chờ bạn.": "has submitted and waits for you at camp.", "vẫn chiến đấu cùng bạn.": "keeps fighting beside you.",
+    "đã thu phục và đi theo bạn.": "is tamed and follows you.", "đã vào bộ sưu tập: mang theo được trong hành trình Ultra.": "joined your collection: you can bring it on the Ultra journey.",
+    "về nghỉ ở trại nhà.": "goes home to rest.", "nhận cấp": "takes level", "đã dậy!": "is back up!",
+    "+1 🐟 (rùa bắt được)": "+1 🐟 (the turtle caught it)", "+8 Khát (lạc đà chia nước)": "+8 Thirst (the camel shares water)", "Đại bàng bổ xuống!": "The eagle dives!",
+    "Trâu húc!": "The buffalo charges!", "+2 🪵 (trâu kéo gỗ)": "+2 🪵 (the buffalo hauls wood)", "🦇 Dơi dò đường": "🦇 The bat scouts", "bị hạ, nghỉ 20 giây": "is down, resting 20 seconds",
+    "Bạn đồng hành": "Companion", "Thú cưng: chạm để xem cách thuần hoá": "Pets: tap to see how to tame",
+    "Mỗi vùng có một loài, mỗi loài một cách thu phục. Bộ sưu tập:": "Each region has one creature and its own way to tame it. Collection:",
+    "loài, mang theo 1 con vào hành trình Ultra.": "kinds; bring 1 on the Ultra journey.", "Thu phục:": "Tame:", "lần": "times", "đã": "done",
+    "Ngọn Lửa Mẹ ở bốn vùng phía tây đã tắt. Thú dữ và ma lửa tràn về bóng tối.": "The Mother Flame of the four western regions has gone out. Wild beasts and fire wisps pour out of the dark.",
+    "Bạn mang theo đốm than cuối cùng. Mỗi vùng có một đèn hiệu cũ: thu phục thú của vùng, hạ thần gác, rồi thắp đèn để mở đường.": "You carry the last ember. Each region has an old beacon: tame the region's creature, defeat the guardian, then light the beacon to open the way.",
+    "🔥 Lửa mang theo cần gỗ để cháy. Ở lại càng lâu, vùng càng nguy hiểm. Cả hành trình không quá 30 phút.": "🔥 Your carried flame needs wood to burn. The longer you stay, the more dangerous a region gets. The whole journey lasts 30 minutes at most.",
+    "Bãi Cát Trắng. Gió nóng thổi tắt mọi ngọn lửa, chỉ lạc đà biết chỗ có nước.": "White Sand Dunes. Hot wind blows out every flame; only the camel knows where water is.",
+    "Cho lạc đà uống nước để nó dẫn đường. Thần gác cát nằm trong hang đá đỏ.": "Give the camel water and it will guide you. The sand guardian lies in the red rock den.",
+    "Rừng Đa Cổ. Một con đại bàng mắc lưới thợ săn trên cây đa, kêu suốt đêm.": "Ancient Banyan Forest. An eagle caught in a hunter's net cries all night.",
+    "Gỡ lưới cứu nó. Sâu trong rừng có quái gác giữ đèn hiệu.": "Untangle the net to free it. Deep in the forest, a guardian beast keeps the beacon.",
+    "Núi Mây mùa lũ. Trâu rừng đứng trên gò cao, đói vì cỏ ngập hết.": "Cloud Mountain in flood season. A wild buffalo stands on a mound, hungry because the grass is under water.",
+    "Mang cỏ khô cho trâu. Sói lũ đen canh lối lên đèn hiệu.": "Bring the buffalo dry grass. Black flood wolves guard the way to the beacon.",
+    "Hang Đá Khổng Lồ. Không ánh mặt trời, chỉ có lửa của bạn và đàn dơi trên trần hang.": "Giant Stone Cave. No sunlight, only your flame and the bats on the cave roof.",
+    "Dơi chỉ xuống ăn quả trong bóng tối. Đèn hiệu cuối cùng nằm sau ổ của Bóng Hang Sâu.": "Bats only come down for fruit in the dark. The last beacon lies past the den of the Deep Cave Shadow.",
+    "Đèn hiệu cuối cùng bừng sáng. Từ Hang Đá, ánh lửa nối về Núi Mây, Rừng Đa Cổ và Bãi Cát Trắng. Ngọn Lửa Mẹ đã cháy lại.": "The last beacon blazes. From the Stone Cave, the light links back to Cloud Mountain, the Banyan Forest and the White Sand Dunes. The Mother Flame burns again.",
+    "trống": "empty", "Ultra 1 · Hành trình": "Ultra 1 · Journey", "Đi qua 4 vùng:": "Cross 4 regions:",
+    "Mỗi vùng: thu phục thú, hạ thần gác, thắp đèn hiệu. Tối đa 30 phút, không lưu giữa chừng.": "In each: tame the creature, defeat the guardian, light the beacon. 30 minutes at most, no saving midway.",
+    "🎒 Hành trang mang theo:": "🎒 Pack you bring:", "(dùng hết khi lên đường).": "(all used up when you set out).", "🏁 Kỷ lục:": "🏁 Best:", "/4 vùng": "/4 regions", "thắng trong": "won in",
+    "Thắng một ván luyện tập (Cấp 1 hoặc 2) để mở Ultra. Thú thu phục và đồ mang ra từ luyện tập sẽ theo bạn vào hành trình.": "Win a practice game (Level 1 or 2) to open Ultra. Creatures you tame and items you bring out of practice go with you on the journey.",
+    "Chưa có thú đồng hành: thu phục thú ở các vùng luyện tập để mang theo.": "No companion yet: tame creatures in the practice regions to bring one.",
+    "Bạn đồng hành:": "Companion:", "✓ Đã thu phục": "✓ Tamed", "Tiếp theo: hạ thần gác ở ổ (mũi tên vàng).": "Next: defeat the guardian at its den (yellow arrow).",
+    "Thần gác": "Guardian", "lao ra khỏi ổ!": "bursts out of its den!", "🔥 +1 🪵 vào lửa": "🔥 +1 🪵 into the flame",
+    "🔥 Lửa mang theo sắp tắt! Nhặt gỗ hoặc đứng cạnh lửa trại.": "🔥 Your flame is about to go out! Pick up wood or stand by a campfire.",
+    "ngọn lửa mang theo đã tắt": "the carried flame went out", "⏱ Còn 5 phút cho cả hành trình!": "⏱ 5 minutes left for the whole journey!", "⏱ Còn 1 phút! Lửa sắp tàn.": "⏱ 1 minute left! The flame is dying.",
+    "hết 30 phút, lửa tàn": "30 minutes ran out and the flame died",
+    "⚠ Bạn ở vùng này đã lâu: thú dữ bắt đầu săn cả ban ngày.": "⚠ You've stayed here a long time: beasts now hunt by day too.",
+    "⚠ Bóng tối dày lên quanh bạn. Hoàn thành nhiệm vụ rồi đi tiếp!": "⚠ The dark is thickening around you. Finish the tasks and move on!",
+    "Ổ của thần gác. Thu phục thú của vùng trước đã.": "The guardian's den. Tame the region's creature first.",
+    "Thần gác đã gục. +2 🔥 Than Hồng, +2 🍖.": "The guardian has fallen. +2 🔥 Embers, +2 🍖.",
+    "Mang 6 🪵 gỗ và 3 🪨 đá đến đèn hiệu để thắp lửa.": "Bring 6 🪵 wood and 3 🪨 stone to the beacon to light it.",
+    "🗼 Đèn hiệu chưa nhận lửa: thu phục": "🗼 The beacon won't take the flame yet: tame", "trước.": "first.",
+    "🗼 Thần gác còn canh đèn hiệu. Hạ nó ở ổ trước.": "🗼 The guardian still watches the beacon. Defeat it at its den first.",
+    "🗼 Cần 6 🪵 và 3 🪨 để thắp đèn hiệu (đang có": "🗼 Lighting the beacon takes 6 🪵 and 3 🪨 (you have",
+    "Đèn hiệu": "Beacon", "bừng sáng (": "blazes (", "/4). Lửa mang theo đầy lại.": "/4). Your flame is full again.", "Đường tới": "The way to", "đã mở.": "is open.",
+    "HÀNH TRÌNH HOÀN THÀNH!": "JOURNEY COMPLETE!", "Bạn thắp đủ 4 đèn hiệu trong": "You lit all 4 beacons in", "Ultra 2 «Chinh phục» sắp mở.": "Ultra 2 «Conquest» is coming soon.",
+    "LỬA ĐÃ TẮT": "THE FLAME WENT OUT", "Hành trình dừng ở": "The journey ended at", "vùng": "region", "Đã thắp": "Beacons lit:",
+    "/4 đèn hiệu.": "/4.", "Luyện tập thêm để có thú mạnh hơn và hành trang đầy hơn.": "Practice more for a stronger companion and a fuller pack.",
+    "/4 đèn hiệu": "/4 beacons", "thần gác": "guardians", "quái": "monsters",
+    "Đập đá lấy 🪨, ra chỗ có tảng đá": "Break rocks for 🪨; go to a boulder", "Chặt cây nhanh gấp đôi, đỡ mệt": "Chops trees twice as fast, less tiring",
+    "Đánh sói, săn thú mạnh gấp đôi": "Hits wolves and game twice as hard", "Ra mép nước, bấm Làm việc để câu 🐟": "Go to the water's edge and press Work to fish 🐟",
+    "Múc 4 ngụm nước ở sông, hồ, hứng mưa": "Holds 4 sips from rivers, lakes or rain", "Bình": "Flask",
+    "Uống nước hồ, sông không đau bụng": "Drink lake and river water without a stomach ache", "Lọc nước": "Filter",
+    "Đỡ rét ban đêm, mất nhiệt chậm 40%": "Warmer at night, lose heat 40% slower", "Áo da": "Coat", "Túi rộng từ 8 lên 12 ô": "Bag grows from 8 to 12 slots",
+    "Thịt, cá sống thành món chín, no lâu hơn": "Raw meat and fish become cooked food that fills you longer", "Nướng": "Roast",
+    "Thịt nướng thành thịt khô, không bao giờ hỏng": "Cooked meat becomes jerky that never spoils", "Hun khói": "Smoke",
+    "Nước sống trong bình thành nước sạch": "Raw water in the flask becomes clean water", "Đun nước": "Boil",
+    "Đá thành gạch để xây nhà gạch": "Stone becomes bricks for a brick house", "Nung gạch": "Fire bricks",
+    "Sưởi ấm, xua sói, nấu ăn; đặt ở ô trước mặt": "Warms you, scares wolves, cooks; placed in front of you", "Lửa trại": "Campfire",
+    "Lửa to hơn, vùng an toàn rộng hơn (tối đa cấp 3)": "Bigger fire, wider safe zone (up to level 3)", "Nâng lửa": "Fire up",
+    "Ngủ hồi sức, che mưa, cất 10 ô đồ": "Sleep to recover, keeps rain off, stores 10 slots", "Lều": "Tent", "Cất 16 ô đồ ở trại": "Stores 16 slots at camp", "Rương": "Chest",
+    "Ấm cả đêm, cửa chặn sói, hồi máu, chống bão": "Warm all night, door stops wolves, heals, storm-proof", "Nhà gỗ": "Wood house",
+    "Nhà chắc nhất, hồi máu nhanh": "The sturdiest house, heals fast", "Nấu ăn, đun nước ngay cạnh nhà": "Cook and boil right by the house", "Bếp": "Stove",
+    "Cất 12 ô đồ ăn, không bị hỏng": "Stores 12 slots of food that never spoils", "Kho thóc": "Granary", "Chặn sói; sói sẽ đập dần": "Blocks wolves; they slowly break it", "Tường": "Wall",
+    "Sói, thú giẫm phải bị thương": "Wolves and beasts that step on it get hurt", "Bẫy gai": "Spike trap",
+    "Rùa Biển": "Sea Turtle", "Lạc Đà": "Camel", "Đại Bàng": "Eagle", "Trâu Rừng": "Wild Buffalo", "Dơi Hang": "Cave Bat",
+    "Ném thịt": "Toss meat", "thịt sống": "raw meat", "Cho cá": "Feed fish", "Cho cỏ khô": "Feed hay", "sợi cỏ": "grass fiber", "Cho dưa, quả": "Feed melon or fruit",
+    "Cho uống nước": "Give water", "nước trong bình": "water in a flask", "Gỡ lưới": "Untangle the net", "Cho cỏ": "Feed grass", "Cho quả": "Feed fruit",
+    "Mỗi 40 giây bắt về 1 cá; trong Ultra rất trâu bò": "Catches 1 fish every 40 seconds; very tough in Ultra", "Mỗi 35 giây chia nước, +8 khát": "Shares water every 35 seconds, +8 thirst",
+    "Bãi Cát Trắng (Ultra)": "White Sand Dunes (Ultra)", "Bổ xuống sói từ xa": "Dives on wolves from afar", "Rừng Đa Cổ (Ultra), mắc trong lưới bẫy": "Ancient Banyan Forest (Ultra), caught in a net",
+    "Húc sói, kéo về 2 gỗ mỗi 40 giây": "Charges wolves, hauls 2 wood every 40 seconds", "Núi Mây mùa lũ (Ultra)": "Cloud Mountain in flood (Ultra)",
+    "Dò đường tới nước và bụi quả": "Scouts the way to water and berry bushes", "Hang Đá Khổng Lồ (Ultra), chỉ dậy lúc tối": "Giant Stone Cave (Ultra), only awake in the dark",
+    "Phố Biển (Ultra 2)": "Seaside Town (Ultra 2)", "-15 🔥 ma lửa": "-15 🔥 fire wisp", "ma lửa": "fire wisp", "sói bóng tấn công": "a shadow wolf attacked",
+    "Đã hạ": "Defeated", "Đã dập một đốm ma lửa.": "Snuffed out a fire wisp.", "Đã hạ một sói bóng.": "Defeated a shadow wolf.",
+    "🔥 Ultra · Vùng": "🔥 Ultra · Region", "🎒 Cất vào hành trang Ultra:": "🎒 Added to your Ultra pack:",
+    "Ultra không lưu giữa chừng: cả hành trình tối đa 30 phút.": "Ultra can't be saved midway: the whole journey is 30 minutes at most.",
+    "Ultra · Hành trình 4 vùng · ⏱ tối đa 30 phút": "Ultra · 4-region journey · ⏱ 30 min max",
+    "Thử thách thật: 4 vùng nối nhau, quái đêm, không lưu giữa chừng. Mang thú đã thu phục và hành trang từ luyện tập.": "The real challenge: 4 linked regions, night monsters, no saving midway. Bring your tamed creatures and your pack from practice.",
+    "Luyện tập ở 3 vùng: thu phục thú, gom đồ vào hành trang. Thắng bản 4 ngày ở vùng nào thì mở Cấp độ 2 vùng đó và mở Ultra. Đã thắng": "Practice in 3 regions: tame creatures and fill your pack. Winning the 4-day game in a region opens its Level 2 and opens Ultra. Won",
+    "Thắng một ván luyện tập (Cấp 1 hoặc 2) để mở Ultra.": "Win a practice game (Level 1 or 2) to open Ultra.",
+    "Quái đêm": "Night monsters", "Ma lửa": "Fire wisps", "Ultra 2 «Chinh phục» sắp mở": "Ultra 2 «Conquest» coming soon", "+40 ❤ · +2 🍖 kho tiếp tế": "+40 ❤ · +2 🍖 supply cache", "Thời gian:": "Time:", "Nguyên nhân:": "Cause:", "Rìu & cung": "Axe & bow", "cấp": "level", "phút": "min", "giây": "sec"
+  });
   Object.assign(I18N_EN, {
     "Máy này không hỗ trợ mã hoá. Hãy mở bản online qua https.": "This device can't encrypt. Please open the online version over https.",
     "Cần nhập tên đầy đủ kèm 4 số, ví dụ: Lan #4821": "Type the full name with its 4 digits, for example: Lan #4821",
@@ -12545,6 +13438,10 @@ body.kid .joinBox { display: none !important; }
     if (s.mys) out.push({ x: s.mys.x + 0.5, y: s.mys.y + 0.5, k: "goal" });
     for (const sv of s.survivors || []) if (!sv.saved) out.push({ x: sv.x + 0.5, y: sv.y + 0.5, k: "goal" });
     if (s.l2 && s.l2.shrines) for (const sh of s.l2.shrines) if (!sh.used) out.push({ x: sh.x + 0.5, y: sh.y + 0.5, k: "goal" });
+    if (s.u && s.u.lair) {
+      if (s.u.boss < 2) out.push({ x: s.u.lair.x + 0.5, y: s.u.lair.y + 0.5, k: "beast" });
+      out.push({ x: s.u.beacon.x + 0.5, y: s.u.beacon.y + 0.5, k: s.u.lit ? "fire" : "goal" });
+    }
     if (s.sk) for (const st of s.sk.stakes) out.push({ x: st.x, y: st.y, k: "stake" });
     if (charById(s.char).beastSense || (s.sk && s.sk.rings > 0)) {
       for (const w of s.wolves) out.push({ x: w.x, y: w.y, k: "beast" });
@@ -12776,9 +13673,14 @@ body.kid .joinBox { display: none !important; }
 
   // ----- Thuần hoá thú trực quan -----
   const PET_INFO = {
-    dog: { ic: "🐕", what: "Cắn sói ở gần bạn", where: "hay ở bìa rừng" },
-    cat: { ic: "🐈", what: "Mỗi 30 giây mang về 1 thịt", where: "hay ở gần bụi cây" },
-    goat: { ic: "🐐", what: "Mỗi 45 giây cho sữa, +8 no", where: "hay ở bãi cỏ trống" }
+    dog: { ic: "🐕", what: "Cắn sói ở gần bạn", where: "Làng Trống Đồng" },
+    cat: { ic: "🐈", what: "Mỗi 30 giây mang về 1 thịt", where: "Phố Biển (Ultra 2)" },
+    goat: { ic: "🐐", what: "Mỗi 45 giây cho sữa, +8 no", where: "Đồi Thông Sương" },
+    turtle: { ic: "🐢", what: "Mỗi 40 giây bắt về 1 cá; trong Ultra rất trâu bò", where: "Đảo Dưa Đỏ" },
+    camel: { ic: "🐪", what: "Mỗi 35 giây chia nước, +8 khát", where: "Bãi Cát Trắng (Ultra)" },
+    eagle: { ic: "🦅", what: "Bổ xuống sói từ xa", where: "Rừng Đa Cổ (Ultra), mắc trong lưới bẫy" },
+    buffalo: { ic: "🐃", what: "Húc sói, kéo về 2 gỗ mỗi 40 giây", where: "Núi Mây mùa lũ (Ultra)" },
+    bat: { ic: "🦇", what: "Dò đường tới nước và bụi quả", where: "Hang Đá Khổng Lồ (Ultra), chỉ dậy lúc tối" }
   };
   function petCanvas(kind, tame) {
     const cv = document.createElement("canvas");
@@ -12797,26 +13699,28 @@ body.kid .joinBox { display: none !important; }
     const box = $("petList");
     box.innerHTML = "";
     const inGame = !!(s && screen === "play");
-    const have = inGame && !mp ? s.pets.length : 0;
+    const tamed = prog.tamed || {};
+    const nT = PET_KINDS.filter(function (k) { return tamed[k]; }).length;
     $("petCount").textContent = mp ? "Chơi chung chưa thuần hoá được thú. Hãy chơi một mình để có bạn đồng hành."
-      : inGame ? "Bạn đang có " + have + "/3 thú cưng · trong túi có " + (s.inv.meat || 0) + " 🍖 thịt" : "Vào trận để đếm thú cưng của bạn.";
+      : "Mỗi vùng có một loài, mỗi loài một cách thu phục. Bộ sưu tập: " + nT + "/" + PET_KINDS.length + " loài, mang theo 1 con vào hành trình Ultra.";
     for (const k of PET_KINDS) {
       const info = PET_INFO[k];
+      const t = tameDef(k);
       const own = inGame && !mp && s.pets.some(function (p) { return p.kind === k; });
       const wild = inGame && !mp ? s.animals.filter(function (a) { return a.kind === k; }) : [];
       const card = document.createElement("div");
-      card.className = "petCard" + (own ? " own" : "");
-      card.appendChild(petCanvas(k, own));
+      card.className = "petCard" + (own || tamed[k] ? " own" : "");
+      card.appendChild(petCanvas(k, own || !!tamed[k]));
       const b = document.createElement("div"); b.className = "petBody";
-      const nm = document.createElement("div"); nm.className = "petName"; nm.textContent = info.ic + " " + ANIMALS[k].name;
+      const nm = document.createElement("div"); nm.className = "petName"; nm.textContent = info.ic + " " + ANIMALS[k].name + (tamed[k] ? " · ✅ cấp " + ((prog.petLv && prog.petLv[k]) || 1) : "");
       const w = document.createElement("div"); w.className = "petWhat"; w.textContent = info.what;
-      const need = document.createElement("div"); need.className = "petNeed"; need.textContent = "Cần: 🍖🍖🍖 (ném 3 lần) · " + info.where;
+      const need = document.createElement("div"); need.className = "petNeed"; need.textContent = "Thu phục: " + t.verb + " " + t.n + " lần (" + t.ic + ") · " + info.where;
       const st = document.createElement("div"); st.className = "petState";
       if (own) st.textContent = "✅ Đang đi theo bạn";
       else if (wild.length) {
         const best = wild.reduce(function (a, c) { return (c.tame || 0) > (a.tame || 0) ? c : a; }, wild[0]);
-        st.textContent = "🌿 Có " + wild.length + " con hoang trên bản đồ (dấu 🐾)" + (best.tame ? " · đã dụ " + best.tame + "/3" : "");
-      } else st.textContent = inGame ? "Chưa thấy con hoang nào. Chờ một lúc sẽ xuất hiện." : "Chưa có";
+        st.textContent = "🌿 Có " + wild.length + " con hoang trên bản đồ (dấu 🐾)" + (best.tame ? " · đã " + best.tame + "/" + tameNeedOf(k) : "");
+      } else st.textContent = tamed[k] ? "Đã có trong bộ sưu tập" : "Chưa có";
       b.appendChild(nm); b.appendChild(w); b.appendChild(need); b.appendChild(st);
       card.appendChild(b);
       box.appendChild(card);
@@ -12827,22 +13731,30 @@ body.kid .joinBox { display: none !important; }
   function drawTameHint(a, now) {
     if (mp || !state || !ANIMALS[a.kind] || !ANIMALS[a.kind].pet) return;
     const p = state.player;
+    const t = tameDef(a.kind);
+    const need = tameNeedOf(a.kind);
     const near = Math.hypot(a.x - p.x, a.y - p.y) < 5;
-    const x = a.x * TILE, y = a.y * TILE - 24 + Math.sin(now * 4) * 1.5;
+    const x = a.x * TILE, y = a.y * TILE - 26 + Math.sin(now * 4) * 1.5;
     if (a.tame) {
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < need; i++) {
         ctx.fillStyle = i < a.tame ? "#ffd447" : "rgba(255,255,255,0.45)";
         ctx.strokeStyle = "rgba(60,40,0,0.7)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(x - 8 + i * 8, y, 3, 0, PI2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x - (need - 1) * 4 + i * 8, y, 3, 0, PI2); ctx.fill(); ctx.stroke();
       }
-    } else if (near && state.inv.meat > 0) {
+    } else if (near) {
       ctx.font = "12px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("🍖?", x, y);
+      ctx.globalAlpha = tameHave(t) > 0 ? 1 : 0.55;
+      ctx.fillText(t.ic + "?", x, y);
+      ctx.globalAlpha = 1;
     }
   }
   function petChip() {
     if (mp || !state) return "";
-    return '<span class="chip petChip" title="Thú cưng: chạm để xem cách thuần hoá">🐾<b>' + state.pets.length + "/3</b></span>";
+    if (state.u) {
+      const pt = state.pets[0];
+      return '<span class="chip petChip" title="Bạn đồng hành">' + (pt ? (PET_INFO[pt.kind] || {}).ic + "<b>" + (pt.down > 0 ? "💤" : Math.ceil(pt.hp)) + "</b><small>c" + pt.lv + "</small>" : "🐾<b>0</b>") + "</span>";
+    }
+    return '<span class="chip petChip" title="Thú cưng: chạm để xem cách thuần hoá">🐾<b>' + state.pets.length + "/1</b></span>";
   }
 
   // ----- Bảng xếp hạng: bục 1-2-3 -----
@@ -13453,6 +14365,7 @@ body.kid .joinBox { display: none !important; }
     const mapId = m.mapId || $("mapSelect").value;
     const seed = Math.floor(Math.random() * 1e9) + 1;
     DIFF = diffForStart();
+    UMODE = false;
     applyMode(!!m.l2);
     setMap(mapId);
     state = newState(seed, mapId, selectedChar, null);
@@ -13779,6 +14692,7 @@ body.kid .joinBox { display: none !important; }
       grid.push(c);
     }
     DIFF = KID ? "n" : validDiff(w.df);
+    UMODE = false;
     applyMode(!!w.l2);
     setMap(map.id);
     if (grid.length !== MAP_W * MAP_H) { applyMode(false); setMap(map.id); return; }
@@ -14402,7 +15316,8 @@ body.kid .joinBox { display: none !important; }
   function drawGoalArrow(camX, camY) {
     const s = state, p = s.player;
     let tgt = null;
-    if (RULE.goal === "station" && s.station) tgt = { x: s.station.x + 0.5, y: s.station.y + 0.5 };
+    if (s.u) tgt = ultraTarget();
+    else if (RULE.goal === "station" && s.station) tgt = { x: s.station.x + 0.5, y: s.station.y + 0.5 };
     else if (RULE.goal === "rescue") {
       let bd = 1e9;
       for (const sv of s.survivors) {
@@ -14468,7 +15383,8 @@ body.kid .joinBox { display: none !important; }
       const o = document.createElement("option");
       o.value = m.id;
       const open = mapOpen(i);
-      o.disabled = !open;
+      o.disabled = !open || !isPractice(m.id);
+      o.hidden = !isPractice(m.id);
       o.textContent = m.name + (open ? "" : " 🔒 (thắng bản 4 ngày ở vùng này trước)");
       sel.appendChild(o);
     });
@@ -14540,12 +15456,16 @@ body.kid .joinBox { display: none !important; }
     }
   }
   function showMapCard(i, silent) {
-    mapIdx = (i + MAPS.length) % MAPS.length;
+    if (ULTRA) return ultraCard();
+    const PL = practiceIdx();
+    i = (i + MAPS.length) % MAPS.length;
+    if (PL.indexOf(i) < 0) i = PL[0];
+    mapIdx = i;
     const m = MAPS[mapIdx];
     const open = mapOpen(mapIdx);
     if (open) $("mapSelect").value = m.id;
     drawMapThumb(m, !open);
-    $("mapCardName").textContent = (open ? (MAP_EMBLEM[m.id] || "") + " " : "🔒 ") + m.name + "  (" + (mapIdx + 1) + "/" + MAPS.length + ")";
+    $("mapCardName").textContent = (open ? (MAP_EMBLEM[m.id] || "") + " " : "🔒 ") + m.name + "  (" + (PL.indexOf(mapIdx) + 1) + "/" + PL.length + ")";
     const r = MAP_RULES[m.id];
     $("mapStory").textContent = open
       ? m.story + (r && r.hint ? "\n\nCơ chế: " + r.hint : "")
@@ -14586,10 +15506,13 @@ body.kid .joinBox { display: none !important; }
     const s = state;
     if (!s) return null;
     const i = MAPS.findIndex(function (m) { return m.id === s.mapId; });
-    return i >= 0 && i + 1 < MAPS.length ? i + 1 : null;
+    if (s.u) return null;
+    const PL = practiceIdx();
+    const k = PL.indexOf(i);
+    return k >= 0 && k + 1 < PL.length ? PL[k + 1] : null;
   }
-  bindButton("mapPrev", function () { showMapCard(mapIdx - 1); });
-  bindButton("mapNext", function () { showMapCard(mapIdx + 1); });
+  bindButton("mapPrev", function () { mapStep(-1); });
+  bindButton("mapNext", function () { mapStep(1); });
   bindButton("btnNext", function () {
     const i = nextMapId();
     if (i === null || mp) return;
@@ -14606,8 +15529,8 @@ body.kid .joinBox { display: none !important; }
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
       x0 = null;
-      if (dx > 40) showMapCard(mapIdx - 1);
-      else if (dx < -40) showMapCard(mapIdx + 1);
+      if (dx > 40) mapStep(-1);
+      else if (dx < -40) mapStep(1);
     });
   })();
 
@@ -14775,6 +15698,7 @@ body.kid .joinBox { display: none !important; }
   bindButton("btnCloseCraft", closeCraft);
   bindButton("btnSave", function () {
     if (screen !== "play") return;
+    if (state && state.u) return toast("Ultra không lưu giữa chừng: cả hành trình tối đa 30 phút.");
     openSlots("save");
   });
   bindButton("btnLoad", function () { openSlots("load"); });
@@ -14816,10 +15740,14 @@ body.kid .joinBox { display: none !important; }
   bindButton("btnGear", openGear);
   bindButton("btnGearHud", function () { setMenu(false); openGear(); });
   bindButton("btnGearClose", function () { $("gearModal").classList.add("hidden"); });
-  bindButton("btnMode1", function () { applyMode(false); refreshModeUI(); buildMapList(); });
+  bindButton("btnMode1", function () { ULTRA = false; applyMode(false); refreshModeUI(); buildMapList(); });
+  bindButton("btnMode3", function () {
+    if (!ultraUnlocked()) { toast("Thắng một ván luyện tập (Cấp 1 hoặc 2) để mở Ultra."); return; }
+    ULTRA = true; applyMode(false); refreshModeUI(); buildMapList();
+  });
   bindButton("btnMode2", function () {
     if (!l2Unlocked()) { toast("Thắng bản 4 ngày ở một vùng bất kỳ để mở Cấp độ 2 của vùng đó."); return; }
-    applyMode(true); refreshModeUI(); buildMapList();
+    ULTRA = false; applyMode(true); refreshModeUI(); buildMapList();
   });
   bindButton("btnProgHud", openProg);
   bindButton("btnProgClose", function () { $("progModal").classList.add("hidden"); });
@@ -14938,7 +15866,7 @@ body.kid .joinBox { display: none !important; }
     get mp() { return mp; }, stashMove: stashMove, stashTarget: stashTarget, guestHitWolf: guestHitWolf, attackWolf: attackWolf, lbRecord: lbRecord, dayKeyVN: dayKeyVN, weekKeyVN: weekKeyVN,
     lbPid: lbPid, openLb: openLb, renderLb: renderLb, set lbData(v) { lbData = v; }, get myAcc() { return myAcc; }, packStores: packStores, spawnL2Boss: spawnL2Boss,
     get chatLog() { return chatLog; }, get mp() { return mp; }, mpHandoff: mpHandoff, openHandoff: openHandoff, get talking() { return talking; }, chatSend: chatSend, toggleChat: toggleChat, openBigMap: openBigMap, openPets: openPets, get fps() { return fpsNow; }, setGfx: setGfx, get gfxLow() { return gfxLow; },
-    curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet, Sound: Sound,
+    curMission: curMission, get mTgt() { return mTgt; }, refreshCodeBoxes: refreshCodeBoxes, colorOf: colorOf, chatClean: chatClean, get chatBub() { return chatBub; }, voiceRecv: voiceRecv, tamePet: tamePet, Sound: Sound, startUltra: startUltra, ultraLight: ultraLight, ultraSpawnWisp: ultraSpawnWisp, ultraShade: ultraShade, kitMerge: kitMerge, set ULTRA(v) { ULTRA = v; }, get ULTRA() { return ULTRA; },
     tick: function (dt, n) { let k = 0; for (; k < n; k++) { if (screen !== "play" || !state || gamePaused()) break; update(dt); } return k; },
     input: input, analog: analog, craftRecipe: craftRecipe, tileAt: tileAt, get RULE() { return RULE; }, get WIN() { return WIN_TIME; }, get MH() { return MAP_H; }, get MOD() { return MOD; },
     shelterAt: shelterAt, nearFire: nearFire, nearestAnimal: nearestAnimal, nearestWolf: nearestWolf, doInteract: doInteract, get life() { return prog.life; },
